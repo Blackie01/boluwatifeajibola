@@ -14,6 +14,7 @@ const navLinks = [
   { name: "Research & Development", href: "/research-and-development" },
   { name: "Impact & Engagement", href: "/impact-and-engagement" },
   { name: "Speaking & Events", href: "/speaking-and-events" },
+  { name: "RICA Platform", href: "/rica-platform" },
   { name: "Work With Me", href: "/work-with-me" },
 ];
 
@@ -106,7 +107,12 @@ const pageContentMap: Record<
   },
 };
 
-const pathsWithPrefooterDisabled = ["/contact"]
+const pathsWithPrefooterDisabled = [
+  "/contact",
+  "/rica-platform",
+  "/rica-platform/ideas-forum",
+  "/rica-platform/notebook",
+]
 
 export default function Footer() {
   const pathname = usePathname() || "/";

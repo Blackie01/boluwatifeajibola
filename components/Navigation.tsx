@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 const MENU_ITEMS = [
   { name: "Home", href: "/", children: [] },
@@ -28,7 +29,7 @@ const MENU_ITEMS = [
       { name: "Poetry", href: "/creative-practice/poems" },
     ],
   },
-  { name: "RICA Platform", href: "", children: [] },
+  { name: "RICA Platform", href: "/rica-platform", children: [] },
 
   {
     name: "Work with me",
@@ -41,10 +42,14 @@ const MENU_ITEMS = [
 ];
 
 export default function Navigation() {
+  const pathname = usePathname() || "/";
   const [isOpen, setIsOpen] = useState(false);
   const [hoveredTab, setHoveredTab] = useState<string | null>(null);
   const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
   const [isLightBg, setIsLightBg] = useState(false);
+
+  const isActiveLink = (href: string) =>
+    href !== "" && (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
 
   useEffect(() => {
     let ticking = false;
@@ -84,10 +89,13 @@ export default function Navigation() {
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    checkBackground();
+    const rafId = window.requestAnimationFrame(checkBackground);
 
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [pathname]);
 
   // To handle the popover state smoothly
   const handleMouseLeave = () => {
@@ -145,7 +153,15 @@ export default function Navigation() {
                     <Link
                       key={item.name}
                       href={item.href}
-                      className="relative px-5 py-1.5 cursor-pointer text-sm text-[#a0a0a0] hover:text-white transition-colors capitalize whitespace-nowrap z-10 flex items-center h-full"
+                      onClick={() => {
+                        if (item.href) {
+                          setIsOpen(false);
+                          setHoveredTab(null);
+                        }
+                      }}
+                      className={`relative px-5 py-1.5 cursor-pointer text-sm hover:text-white transition-colors capitalize whitespace-nowrap z-10 flex items-center h-full ${
+                        isActiveLink(item.href) ? "text-white font-medium" : "text-[#a0a0a0]"
+                      }`}
                       onMouseEnter={() => setHoveredTab(item.name)}
                     >
                       {item.name}
