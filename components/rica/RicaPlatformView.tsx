@@ -2,8 +2,9 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import ActionText from "@/components/ActionText";
+import HeroDotSwarm from "./HeroDotSwarm";
 import {
   RICA_FORUM_VOICES,
   RICA_LAUNCH_EVENT,
@@ -49,7 +50,7 @@ function CloseIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 export default function RicaPlatformView() {
   const prefersReducedMotion = useReducedMotion();
-  const [selectedLens, setSelectedLens] = useState<RicaLensId>("research");
+  const [isHeroHovered, setIsHeroHovered] = useState(false);
   const [hoveredLens, setHoveredLens] = useState<RicaLensId | null>(null);
 
   const launchDialogRef = useRef<HTMLDialogElement>(null);
@@ -59,9 +60,9 @@ export default function RicaPlatformView() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
 
-  const activeLensId = hoveredLens ?? selectedLens;
-  const activeLens =
-    RICA_LENSES.find((lens) => lens.id === activeLensId) ?? RICA_LENSES[0];
+  const activeLens = hoveredLens
+    ? (RICA_LENSES.find((lens) => lens.id === hoveredLens) ?? null)
+    : null;
 
   const openLaunchDialog = () => {
     launchDialogRef.current?.showModal();
@@ -143,271 +144,116 @@ export default function RicaPlatformView() {
   return (
     <div className="w-full overflow-x-clip">
       {/* =====================================================================
-          SECTION 1: HERO — ARCHITECTURAL SPLIT & INTERACTIVE RICA MATRIX
+          SECTION 1: HERO — CENTRALIZED HORIZONTAL HEADLINE & MAGNETIC DOT SWARM
          ===================================================================== */}
-      <section className="relative w-full bg-[#0C0C0C] text-white pt-32 md:pt-40 lg:pt-44 pb-20 md:pb-28 overflow-hidden">
-        {/* Subtle Vercel-style architectural grid masked radially */}
+      <section
+
+        className="relative w-full min-h-[78svh] sm:min-h-[84svh] bg-[#0C0C0C] text-white pt-32 sm:pt-36 md:pt-44 pb-24 md:pb-32 flex items-center justify-center overflow-hidden"
+      >
+        {/* Subtle centered radial ambient glow (intensifies gently on hover or lens focus) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-100"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[520px] md:w-[680px] h-[340px] sm:h-[420px] rounded-full blur-[130px] transition-all duration-700"
           style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(255,255,255,0.032) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.032) 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-            maskImage:
-              "radial-gradient(ellipse 75% 65% at 50% 35%, black 15%, transparent 80%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 75% 65% at 50% 35%, black 15%, transparent 80%)",
+            backgroundColor: activeLens
+              ? activeLens.glow
+              : "rgba(255, 255, 255, 0.05)",
+            opacity: isHeroHovered || activeLens ? 1 : 0.45,
           }}
         />
 
-        {/* Ambient radial spotlight synchronized with the active RICA lens */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-[-10%] lg:right-[4%] w-[520px] h-[520px] rounded-full blur-[130px] transition-colors duration-700"
-          style={{ backgroundColor: activeLens.glow }}
+        {/* Responsive Magnetic Swarm of Dots: spread at rest, converges inward on hero hover */}
+        <HeroDotSwarm
+          converged={isHeroHovered}
+          accentHex={activeLens?.accent ?? null}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
-            {/* Left Column: Editorial Headline + Narrative + CTAs */}
-            <div className="lg:col-span-7 flex flex-col items-start">
-              {/* Eyebrow Pill */}
-              <motion.div
-                {...fadeUp(0.05)}
-                className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] mb-8"
-              >
-                <span aria-hidden="true" className="flex items-center gap-1.5">
-                  {RICA_LENSES.map((lens) => (
-                    <span
-                      key={lens.id}
-                      className="w-1.5 h-1.5 rounded-full transition-transform duration-300"
-                      style={{
-                        backgroundColor: lens.accent,
-                        transform:
-                          activeLensId === lens.id ? "scale(1.35)" : "scale(1)",
-                      }}
-                    />
-                  ))}
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#b3b3b3]">
-                  The RICA Platform
-                </span>
-              </motion.div>
-
-              {/* Stacked Display Headline */}
-              <motion.h1
-                {...fadeUp(0.12)}
-                className="text-[46px] sm:text-[60px] lg:text-[72px] font-medium leading-[1.02] tracking-[-0.038em] mb-7"
-                style={{ fontFamily: "var(--font-outfit), sans-serif" }}
-              >
-                {RICA_LENSES.map((lens) => {
-                  const isDimmed = hoveredLens !== null && hoveredLens !== lens.id;
-                  const isFocused = hoveredLens === lens.id;
-                  return (
-                    <span
-                      key={lens.id}
-                      onMouseEnter={() => setHoveredLens(lens.id)}
-                      onMouseLeave={() => setHoveredLens(null)}
-                      onClick={() => setSelectedLens(lens.id)}
-                      className="block w-fit cursor-default transition-all duration-300"
-                      style={{
-                        color: lens.accent,
-                        opacity: isDimmed ? 0.42 : 1,
-                        transform:
-                          isFocused && !prefersReducedMotion
-                            ? "translateX(6px)"
-                            : "translateX(0px)",
-                      }}
-                    >
-                      {lens.name}.
-                    </span>
-                  );
-                })}
-              </motion.h1>
-
-              {/* Value Proposition Copy */}
-              <motion.p
-                {...fadeUp(0.2)}
-                className="text-[#a0a0a0] text-base sm:text-lg font-light leading-relaxed max-w-xl mb-10"
-              >
-                Conversations, reflections and practical resources on how ideas
-                develop, what happens when different kinds of knowledge interact,
-                and how ideas become change.
-              </motion.p>
-
-              {/* Primary + Secondary CTAs */}
-              <motion.div
-                {...fadeUp(0.28)}
-                className="flex flex-wrap items-center gap-3.5"
-              >
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("two-ways-in")}
-                  className="group inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-full bg-white text-[#0C0C0C] text-sm font-medium tracking-[-0.01em] hover:bg-[#ededed] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
-                >
-                  <span>Explore the RICA Platform</span>
-                  <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={openLaunchDialog}
-                  className="inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-full border border-white/15 bg-white/[0.03] text-white/90 text-sm font-normal hover:border-white/30 hover:bg-white/[0.07] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="w-1.5 h-1.5 rounded-full bg-[#d4af37]"
-                  />
-                  <span>Join the launch event</span>
-                </button>
-              </motion.div>
-            </div>
-
-            {/* Right Column: Interactive 2x2 Architectural R-I-C-A Matrix */}
-            <motion.div
-              {...fadeUp(0.22)}
-              className="lg:col-span-5 relative"
+        <div 
+                onMouseEnter={() => setIsHeroHovered(true)}
+        onMouseLeave={() => {
+          setIsHeroHovered(false);
+          setHoveredLens(null);
+        }}
+        onFocus={() => setIsHeroHovered(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) {
+            setIsHeroHovered(false);
+          }
+        }}
+        className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12">
+          <div className="flex flex-col items-center text-center pt-8">
+            {/* Eyebrow Pill */}
+            {/* <motion.div
+              {...fadeUp(0.05)}
+              className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-white/10 bg-[#0C0C0C]/70 backdrop-blur-sm mb-7 sm:mb-8"
             >
-              {/* Vercel-style corner registration marks */}
-              <div className="relative p-3 sm:p-4 border border-white/[0.07] rounded-[24px] bg-[#0F0F0F]/80 backdrop-blur-sm shadow-[0_32px_90px_-24px_rgba(0,0,0,0.9)]">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-2.5 -left-2.5 text-white/25 font-mono text-xs select-none"
-                >
-                  +
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-2.5 -right-2.5 text-white/25 font-mono text-xs select-none"
-                >
-                  +
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-2.5 -left-2.5 text-white/25 font-mono text-xs select-none"
-                >
-                  +
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-2.5 -right-2.5 text-white/25 font-mono text-xs select-none"
-                >
-                  +
-                </span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#b3b3b3]">
+                The RICA Platform
+              </span>
+            </motion.div> */}
 
-                {/* 2x2 Hairline Divided Grid */}
-                <div
-                  role="group"
-                  aria-label="RICA four lenses selector"
-                  className="grid grid-cols-2 gap-px bg-white/[0.08] rounded-2xl overflow-hidden border border-white/[0.08]"
-                >
-                  {RICA_LENSES.map((lens) => {
-                    const isActive = activeLensId === lens.id;
-                    return (
-                      <button
-                        key={lens.id}
-                        type="button"
-                        aria-pressed={selectedLens === lens.id}
-                        onMouseEnter={() => setHoveredLens(lens.id)}
-                        onMouseLeave={() => setHoveredLens(null)}
-                        onFocus={() => setSelectedLens(lens.id)}
-                        onClick={() => setSelectedLens(lens.id)}
-                        className="group relative aspect-square sm:aspect-[1.06/1] bg-[#111111] p-5 sm:p-6 flex flex-col justify-between text-left transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-white"
-                      >
-                        {/* Top specular edge highlight when active */}
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-x-0 top-0 h-[1px] transition-opacity duration-500"
-                          style={{
-                            opacity: isActive ? 1 : 0,
-                            background: `linear-gradient(90deg, transparent 0%, ${lens.accent} 50%, transparent 100%)`,
-                          }}
-                        />
+            {/* Four Big Words — Horizontal on md+, balanced 2×2 on mobile */}
+            <motion.h1
+              {...fadeUp(0.12)}
+              className="flex flex-wrap md:flex-nowrap items-baseline justify-center max-w-[360px] sm:max-w-[520px] md:max-w-none gap-x-3 sm:gap-x-4 lg:gap-x-5 gap-y-1.5 text-[32px] sm:text-[42px] md:text-[clamp(2rem,4.1vw,4rem)] font-medium leading-[1.08] tracking-[-0.035em] mb-6 sm:mb-7"
+              style={{ fontFamily: "var(--font-outfit), sans-serif" }}
+            >
+              {RICA_LENSES.map((lens) => {
+                const isDimmed = hoveredLens !== null && hoveredLens !== lens.id;
+                const isFocused = hoveredLens === lens.id;
+                return (
+                  <span
+                    key={lens.id}
+                    onMouseEnter={() => setHoveredLens(lens.id)}
+                    onMouseLeave={() => setHoveredLens(null)}
+                    className="inline-block whitespace-nowrap cursor-default transition-all duration-300"
+                    style={{
+                      color: lens.accent,
+                      opacity: isDimmed ? 0.38 : 1,
+                      transform:
+                        isFocused && !prefersReducedMotion
+                          ? "translateY(-3px)"
+                          : "translateY(0px)",
+                    }}
+                  >
+                    {lens.name}.
+                  </span>
+                );
+              })}
+            </motion.h1>
 
-                        {/* Corner radial sheen */}
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 transition-opacity duration-500"
-                          style={{
-                            opacity: isActive ? 1 : 0.28,
-                            background: `radial-gradient(circle at 18% 18%, ${lens.glow}, transparent 68%)`,
-                          }}
-                        />
+            {/* Value Proposition Copy */}
+            <motion.p
+              {...fadeUp(0.2)}
+              className="text-[#a0a0a0] text-base sm:text-lg font-light leading-relaxed max-w-2xl mb-9 sm:mb-10"
+            >
+              Conversations, reflections and practical resources on how ideas
+              develop, what happens when different kinds of knowledge interact,
+              and how ideas become change.
+            </motion.p>
 
-                        {/* Top metadata row */}
-                        <div className="relative z-10 flex items-center justify-between w-full">
-                          <span className="font-mono text-[11px] tracking-[0.18em] text-white/40">
-                            {lens.index}
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className="w-2 h-2 rounded-full transition-all duration-300"
-                            style={{
-                              backgroundColor: lens.accent,
-                              boxShadow: isActive
-                                ? `0 0 12px ${lens.accent}`
-                                : "none",
-                              opacity: isActive ? 1 : 0.55,
-                            }}
-                          />
-                        </div>
+            {/* Primary + Secondary CTAs */}
+            <motion.div
+              {...fadeUp(0.28)}
+              className="flex flex-wrap items-center justify-center gap-3.5"
+            >
+              <button
+                type="button"
+                onClick={() => scrollToSection("two-ways-in")}
+                className="group inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-sm bg-white text-[#0C0C0C] text-sm font-medium tracking-[-0.01em] hover:bg-[#ededed] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+              >
+                <span>Explore the RICA Platform</span>
+                <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </button>
 
-                        {/* Center/Bottom Monogram + Verb */}
-                        <div className="relative z-10 mt-auto">
-                          <span
-                            className="block text-[54px] sm:text-[66px] leading-[0.9] font-medium tracking-tight mb-3 transition-transform duration-300 group-hover:-translate-y-0.5"
-                            style={{
-                              fontFamily: "var(--font-outfit), sans-serif",
-                              color: lens.accent,
-                            }}
-                          >
-                            {lens.letter}
-                          </span>
-                          <span className="block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-white/75">
-                            {lens.verb}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Live Contextual Lens Caption Strip */}
-                <div className="mt-3 rounded-xl border border-white/[0.07] bg-[#131313] px-4 py-3.5 min-h-[78px] flex items-center">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeLens.id}
-                      initial={
-                        prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 4 }
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={
-                        prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -4 }
-                      }
-                      transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
-                      className="w-full"
-                    >
-                      <div className="flex items-center gap-2 mb-1">
-                        <span
-                          aria-hidden="true"
-                          className="w-1.5 h-1.5 rounded-full"
-                          style={{ backgroundColor: activeLens.accent }}
-                        />
-                        <span
-                          className="font-mono text-[10px] uppercase tracking-[0.2em]"
-                          style={{ color: activeLens.accent }}
-                        >
-                          {activeLens.index} · {activeLens.name}
-                        </span>
-                      </div>
-                      <p className="text-xs sm:text-[13px] text-[#a0a0a0] font-light leading-relaxed">
-                        {activeLens.description}
-                      </p>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </div>
+              {/* <button
+                type="button"
+                onClick={openLaunchDialog}
+                className="inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-full border border-white/15 bg-[#0C0C0C]/70 backdrop-blur-sm text-white/90 text-sm font-normal hover:border-white/30 hover:bg-white/[0.08] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+              >
+                <span>Join the launch event</span>
+              </button> */}
+              <ActionText text="Join the launch event"/>
             </motion.div>
           </div>
         </div>
@@ -419,32 +265,34 @@ export default function RicaPlatformView() {
       <section
         id="launch-event"
         aria-label="Launch event announcement"
-        className="relative w-full bg-[#111111] text-white border-y border-white/[0.09]"
+        className="relative w-full bg-[#111111] text-white"
       >
         {/* Top subtle accent shimmer */}
-        <div
+        {/* <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[1px]"
           style={{
             background:
               "linear-gradient(90deg, transparent 5%, rgba(212,175,55,0.45) 35%, rgba(147,173,255,0.35) 65%, transparent 95%)",
           }}
-        />
+        /> */}
 
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 text-sm">
-            <span className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 font-mono text-[10px] uppercase tracking-[0.2em] text-[#e5c76b]">
+        <div className="max-w-7xl mx-auto w-max px-6 md:px-12 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center gap-12">
+          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 text-sm text-[#a0a0a0]">
+            {/* <span className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 font-mono text-[10px] uppercase tracking-[0.2em] text-[#e5c76b]">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-[#d4af37] opacity-75" />
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#d4af37]" />
               </span>
               {RICA_LAUNCH_EVENT.badge}
-            </span>
+            </span> */}
 
-            <p className="text-white/90 font-normal">
-              Watch the launch event:{" "}
-              <span className="text-white font-medium">
-                {RICA_LAUNCH_EVENT.title}
+            <p className="font-normal">
+              <span className="underline cursor-pointer">
+              Watch the launch event:
+              </span>
+              <span className="font-medium">
+                {" "}{RICA_LAUNCH_EVENT.title}
               </span>
             </p>
 
@@ -452,19 +300,19 @@ export default function RicaPlatformView() {
               ·
             </span>
 
-            <span className="font-mono text-xs text-[#a0a0a0]">
+            <span className="font-mono text-xs">
               {RICA_LAUNCH_EVENT.dateLabel}
             </span>
           </div>
 
-          <button
+          {/* <button
             type="button"
             onClick={openLaunchDialog}
             className="group inline-flex items-center gap-2 self-start sm:self-auto min-h-[36px] text-sm font-medium text-white hover:text-[#e5c76b] transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
           >
             <span>Watch event recording</span>
             <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </button>
+          </button> */}
         </div>
       </section>
 
@@ -485,7 +333,7 @@ export default function RicaPlatformView() {
               className="text-[34px] sm:text-[42px] md:text-[50px] leading-[1.08] tracking-[-0.032em] font-medium text-[#0a0a0a] mb-6"
               style={{ fontFamily: "var(--font-outfit), sans-serif" }}
             >
-              Join the conversation. Take the ideas away.
+              Join the conversation.
             </h2>
             <div className="h-[1px] w-16 bg-[#0a0a0a]/25" />
           </motion.div>
@@ -495,7 +343,7 @@ export default function RicaPlatformView() {
             {/* Gateway 1: RICA Ideas Forum (Dark Obsidian Card) */}
             <motion.article
               {...revealUp(0.06)}
-              className="group relative rounded-2xl bg-[#0C0C0C] text-white border border-black/10 p-8 sm:p-10 lg:p-11 flex flex-col justify-between overflow-hidden shadow-[0_24px_60px_-24px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1"
+              className="group relative rounded-sm bg-[#0C0C0C] text-white border border-black/10 p-8 sm:p-10 lg:p-11 flex flex-col justify-between overflow-hidden shadow-[0_24px_60px_-24px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1"
             >
               {/* Subtle top ambient light */}
               <div
@@ -510,9 +358,9 @@ export default function RicaPlatformView() {
                   <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#a0a0a0]">
                     Conversations &amp; Exchange
                   </span>
-                  <span className="font-mono text-[11px] tracking-[0.16em] text-white/35">
+                  {/* <span className="font-mono text-[11px] tracking-[0.16em] text-white/35">
                     01 / FORUM
-                  </span>
+                  </span> */}
                 </div>
 
                 {/* Title & Copy */}
@@ -528,7 +376,7 @@ export default function RicaPlatformView() {
                 </p>
 
                 {/* Architectural Dialogue Visual Inset */}
-                <div className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-5 mb-10">
+                {/* <div className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-5 mb-10">
                   <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-white/[0.07]">
                     <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
                       Convening Across Perspectives
@@ -557,18 +405,19 @@ export default function RicaPlatformView() {
                       </li>
                     ))}
                   </ul>
-                </div>
+                </div> */}
               </div>
 
               {/* Footer Action Row */}
               <div className="relative z-10 flex items-center justify-between gap-4 pt-2">
-                <Link
+                {/* <Link
                   href="/rica-platform/ideas-forum"
                   className="inline-flex items-center gap-2.5 min-h-[44px] px-5 py-2.5 rounded-full bg-white text-[#0C0C0C] text-sm font-medium hover:bg-[#eaeaea] transition-colors duration-200 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
                 >
                   <span>Enter the Ideas Forum</span>
                   <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
+                </Link> */}
+                <ActionText text="Enter the Ideas Forum" href="/rica-platform/ideas-forum"/>
                 <span
                   aria-hidden="true"
                   className="hidden sm:inline font-mono text-[11px] text-white/30"
@@ -578,70 +427,78 @@ export default function RicaPlatformView() {
               </div>
             </motion.article>
 
-            {/* Gateway 2: The RICA Notebook (Crisp White Editorial Card) */}
+            {/* Gateway 2: The RICA Notebook (Dark Obsidian Card) */}
             <motion.article
               {...revealUp(0.14)}
-              className="group relative rounded-2xl bg-white text-[#0a0a0a] border border-black/[0.09] p-8 sm:p-10 lg:p-11 flex flex-col justify-between overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.03),0_20px_50px_-24px_rgba(0,0,0,0.12)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-black/20"
+              className="group relative rounded-sm bg-[#0C0C0C] text-white border border-black/10 p-8 sm:p-10 lg:p-11 flex flex-col justify-between overflow-hidden shadow-[0_24px_60px_-24px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1"
             >
+              {/* Subtle top ambient light */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-25 group-hover:opacity-45 transition-opacity duration-700 blur-[90px]"
+                style={{ backgroundColor: "#F5B26B" }}
+              />
+
               <div className="relative z-10">
                 {/* Eyebrow Row */}
                 <div className="flex items-center justify-between gap-4 mb-8">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#666666]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#a0a0a0]">
                     Reflections &amp; Resources
                   </span>
-                  <span className="font-mono text-[11px] tracking-[0.16em] text-black/35">
+                  {/* <span className="font-mono text-[11px] tracking-[0.16em] text-white/35">
                     02 / NOTEBOOK
-                  </span>
+                  </span> */}
                 </div>
 
                 {/* Title & Copy */}
                 <h3
-                  className="text-3xl sm:text-[34px] leading-[1.12] tracking-[-0.025em] font-medium text-[#0a0a0a] mb-4"
+                  className="text-3xl sm:text-[34px] leading-[1.12] tracking-[-0.025em] font-medium text-white mb-4"
                   style={{ fontFamily: "var(--font-outfit), sans-serif" }}
                 >
                   The RICA Notebook
                 </h3>
-                <p className="text-[#555555] text-base leading-relaxed font-light max-w-md mb-8">
+                <p className="text-[#a0a0a0] text-base leading-relaxed font-light max-w-md mb-8">
                   Reflections, notes and practical tools for researchers,
                   practitioners and changemakers working across boundaries.
                 </p>
 
                 {/* Latest Entry Editorial Preview Inset */}
-                <div className="rounded-xl border border-black/[0.08] bg-[#FAFAFA] p-5 mb-10 transition-colors duration-300 group-hover:border-black/15">
-                  <div className="flex items-center justify-between gap-3 mb-3 pb-3 border-b border-black/[0.06]">
-                    <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#666666]">
+                {/* <div className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-5 mb-10 transition-colors duration-300 group-hover:border-white/15">
+                  <div className="flex items-center justify-between gap-3 mb-3 pb-3 border-b border-white/[0.07]">
+                    <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#e5c76b]">
                       <span
                         aria-hidden="true"
                         className="w-1.5 h-1.5 rounded-full bg-[#d4af37]"
                       />
                       Latest Entry
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#888888]">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
                       Essay · Tool
                     </span>
                   </div>
                   <p
-                    className="text-lg sm:text-[19px] leading-snug text-[#0a0a0a] font-medium italic"
+                    className="text-lg sm:text-[19px] leading-snug text-white/95 font-medium italic"
                     style={{ fontFamily: "var(--font-outfit), sans-serif" }}
                   >
                     &ldquo;How do you create research impact in uncertain
                     times?&rdquo;
                   </p>
-                </div>
+                </div> */}
               </div>
 
               {/* Footer Action Row */}
               <div className="relative z-10 flex items-center justify-between gap-4 pt-2">
-                <Link
+                {/* <Link
                   href="/rica-platform/notebook"
-                  className="inline-flex items-center gap-2.5 min-h-[44px] px-5 py-2.5 rounded-full bg-[#0C0C0C] text-white text-sm font-medium hover:bg-[#222222] transition-colors duration-200 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#0C0C0C]"
+                  className="inline-flex items-center gap-2.5 min-h-[44px] px-5 py-2.5 rounded-full bg-white text-[#0C0C0C] text-sm font-medium hover:bg-[#eaeaea] transition-colors duration-200 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
                 >
                   <span>Open the Notebook</span>
                   <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
+                </Link> */}
+                <ActionText text="Open the Notebook" href="/rica-platform/notebook"/>
                 <span
                   aria-hidden="true"
-                  className="hidden sm:inline font-mono text-[11px] text-black/35"
+                  className="hidden sm:inline font-mono text-[11px] text-white/30"
                 >
                   /notebook
                 </span>
@@ -670,14 +527,14 @@ export default function RicaPlatformView() {
               </h2>
             </motion.div>
 
-            <motion.p
+            {/* <motion.p
               {...revealUp(0.08)}
               className="lg:col-span-5 text-[#a0a0a0] text-base font-light leading-relaxed lg:pb-1"
             >
               Each lens offers a distinct way of seeing and acting. Together,
               they form a shared language for moving between scholarship,
               practice, imagination and public life.
-            </motion.p>
+            </motion.p> */}
           </div>
 
           {/* 4-Column Linear Bento Grid */}
@@ -689,13 +546,13 @@ export default function RicaPlatformView() {
                 className="group relative rounded-2xl bg-[#111111] border border-white/[0.08] p-7 lg:p-8 flex flex-col justify-between min-h-[290px] overflow-hidden transition-colors duration-500 hover:border-white/20"
               >
                 {/* Hover top color hairline */}
-                <span
+                {/* <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[1px] opacity-40 group-hover:opacity-100 transition-opacity duration-500"
                   style={{
                     background: `linear-gradient(90deg, ${lens.accent} 0%, transparent 85%)`,
                   }}
-                />
+                /> */}
 
                 {/* Hover radial spotlight */}
                 <span
@@ -741,7 +598,7 @@ export default function RicaPlatformView() {
                 </div>
 
                 {/* Footer domain tag */}
-                <div className="relative z-10 mt-8 pt-4 border-t border-white/[0.07] flex items-center justify-between">
+                {/* <div className="relative z-10 mt-8 pt-4 border-t border-white/[0.07] flex items-center justify-between">
                   <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
                     {lens.domain}
                   </span>
@@ -750,7 +607,7 @@ export default function RicaPlatformView() {
                     className="w-1.5 h-1.5 rounded-full opacity-70"
                     style={{ backgroundColor: lens.accent }}
                   />
-                </div>
+                </div> */}
               </motion.article>
             ))}
           </div>
@@ -758,9 +615,9 @@ export default function RicaPlatformView() {
           {/* Subtle Convergence Strip */}
           <motion.div
             {...revealUp(0.16)}
-            className="mt-6 rounded-xl border border-white/[0.07] bg-white/[0.02] px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+            className="mt-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
           >
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
+            {/* <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
               {RICA_LENSES.map((lens, idx) => (
                 <React.Fragment key={lens.id}>
                   {idx > 0 && (
@@ -778,7 +635,7 @@ export default function RicaPlatformView() {
                   </span>
                 </React.Fragment>
               ))}
-            </div>
+            </div> */}
             <p className="text-xs sm:text-[13px] text-[#8a8a8a] font-light">
               Turning ideas into public value and social change.
             </p>
@@ -812,7 +669,7 @@ export default function RicaPlatformView() {
               {/* Left Copy */}
               <div className="lg:col-span-6">
                 <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#d4af37] mb-4">
-                  Platform Updates
+                  RICA Platform Updates
                 </p>
                 <h2
                   className="text-3xl sm:text-4xl md:text-[42px] leading-[1.1] tracking-[-0.03em] font-medium text-white mb-4"
@@ -849,12 +706,12 @@ export default function RicaPlatformView() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@organisation.org"
                       aria-describedby="rica-updates-status"
-                      className="flex-1 min-h-[48px] rounded-full bg-[#0C0C0C] border border-white/15 px-5 text-sm text-white placeholder:text-white/35 focus:border-white/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors"
+                      className="flex-1 min-h-[48px] rounded-sm bg-[#0C0C0C] border border-white/15 px-5 text-sm text-white placeholder:text-white/35 focus-visible:outline-0 transition-colors"
                     />
                     <button
                       type="submit"
                       disabled={status === "submitting"}
-                      className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-white text-[#0C0C0C] text-sm font-medium hover:bg-[#eaeaea] disabled:opacity-60 transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+                      className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-sm bg-white text-[#0C0C0C] text-sm font-medium hover:bg-[#eaeaea] disabled:opacity-60 transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-0"
                     >
                       <span>
                         {status === "submitting"
@@ -879,7 +736,7 @@ export default function RicaPlatformView() {
                         </span>
                       )}
                     </span>
-                    {status === "idle" && (
+                    {/* {status === "idle" && (
                       <span className="text-white/45 font-light">
                         Or{" "}
                         <ActionText
@@ -889,7 +746,7 @@ export default function RicaPlatformView() {
                         />
                         .
                       </span>
-                    )}
+                    )} */}
                   </div>
                 </form>
               </div>

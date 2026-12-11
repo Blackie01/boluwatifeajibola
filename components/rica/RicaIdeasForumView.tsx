@@ -593,7 +593,7 @@ export default function RicaIdeasForumView() {
       <section className="w-full bg-[#FAFAFA] text-[#0a0a0a] py-24 md:py-32 border-t border-black/[0.06]">
         <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-24">
           {/* Block A: What Brings Us Together */}
-          <div>
+          {/* <div>
             <motion.div
               {...revealUp(0)}
               className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10"
@@ -624,7 +624,7 @@ export default function RicaIdeasForumView() {
                   {...revealUp(idx * 0.06)}
                   className="group relative rounded-2xl bg-white border border-black/[0.08] p-6 sm:p-7 overflow-hidden transition-all duration-300 hover:border-black/20 hover:shadow-[0_14px_36px_-20px_rgba(0,0,0,0.12)]"
                 >
-                  {/* Top subtle color indicator bar */}
+        
                   <div
                     aria-hidden="true"
                     className="h-[2px] w-8 mb-6 origin-left transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-150"
@@ -652,7 +652,7 @@ export default function RicaIdeasForumView() {
                 </motion.article>
               ))}
             </div>
-          </div>
+          </div> */}
 
           {/* Block B: After The Event — Recordings, Highlights & Resources */}
           <div id="after-the-event" className="pt-12 border-t border-black/[0.08]">
