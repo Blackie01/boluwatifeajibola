@@ -359,26 +359,37 @@ export default function RicaIdeasForumView() {
          ===================================================================== */}
       <section className="w-full bg-[#FAFAFA] text-[#0a0a0a] py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          {/* Two-Column Editorial Split */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-16 md:mb-24">
-            <motion.div {...revealUp(0)} className="lg:col-span-6">
+          {/* Editorial Brand Lockup + Manifesto Split */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start lg:items-center mb-16 md:mb-24">
+            <motion.div
+              {...revealUp(0)}
+              className="lg:col-span-5 flex items-center"
+            >
+              <Image
+                src="/speak/rica-idea-forum-logo.png"
+                alt="The RICA Ideas Forum — Research, Impact, Creativity, Activism"
+                width={1136}
+                height={743}
+                sizes="(max-width: 640px) 220px, (max-width: 1024px) 260px, 290px"
+                className="w-[210px] sm:w-[250px] lg:w-[290px] h-auto block select-none"
+              />
+            </motion.div>
+
+            <motion.div {...revealUp(0.08)} className="lg:col-span-7">
+              <div className="h-[1.5px] w-full bg-[#0a0a0a]/85 mb-6" />
+              <p
+                className="text-2xl sm:text-[28px] leading-[1.24] tracking-[-0.024em] font-medium text-[#0a0a0a] mb-6"
+                style={{ fontFamily: "var(--font-outfit), sans-serif" }}
+              >
+                This moment and the future it precedes demand fresh
+                conversations across disciplines, sectors, and ideologies.
+              </p>
               <p className="text-base sm:text-[17px] text-[#444444] leading-[1.75] font-light">
                 What happens when different ways of knowing, thinking and doing
                 come into conversation? The Forum engages and hosts researchers,
                 practitioners, policymakers, creatives and civic actors to
                 explore knowledge creation, the evolution of ideas, and what it
                 takes for these to create change.
-              </p>
-            </motion.div>
-
-            <motion.div {...revealUp(0.08)} className="lg:col-span-6">
-              <div className="h-[1.5px] w-full bg-[#0a0a0a]/85 mb-6" />
-              <p
-                className="text-2xl sm:text-[28px] leading-[1.24] tracking-[-0.024em] font-medium text-[#0a0a0a]"
-                style={{ fontFamily: "var(--font-outfit), sans-serif" }}
-              >
-                This moment and the future it precedes demand fresh
-                conversations across disciplines, sectors, and ideologies.
               </p>
             </motion.div>
           </div>
