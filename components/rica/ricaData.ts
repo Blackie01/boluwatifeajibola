@@ -128,21 +128,21 @@ export const INAUGURAL_CONVERSATION = {
 export const FORUM_TENSIONS = [
   {
     index: "01",
-    title: "Ideas that struggle to find support",
+    title: "Many ideas increasingly struggle to find support",
     tag: "Support & Sustenance",
     accent: "#93ADFF",
     tintBg: "rgba(147, 173, 255, 0.08)",
   },
   {
     index: "02",
-    title: "Evidence that never reaches the people who could act on it",
+    title: "Some evidence fail to get to the people with the relevant lever to take action",
     tag: "Translation & Reach",
     accent: "#F5B26B",
     tintBg: "rgba(245, 178, 107, 0.09)",
   },
   {
     index: "03",
-    title: "Creative work that challenges assumptions and goes unrecognised",
+    title: "Creative work with potential to challenge assumptions often goes unrecognised",
     tag: "Visibility & Credit",
     accent: "#C9A4FF",
     tintBg: "rgba(201, 164, 255, 0.08)",

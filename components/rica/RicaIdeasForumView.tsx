@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import ActionText from "@/components/ActionText";
 import {
@@ -70,12 +71,15 @@ export default function RicaIdeasForumView() {
 
   // Forum updates signup state
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
   const [statusMessage, setStatusMessage] = useState("");
 
   const activeQualifier =
-    INAUGURAL_CONVERSATION.qualifiers.find((q) => q.id === selectedQualifierId) ??
-    INAUGURAL_CONVERSATION.qualifiers[0];
+    INAUGURAL_CONVERSATION.qualifiers.find(
+      (q) => q.id === selectedQualifierId,
+    ) ?? INAUGURAL_CONVERSATION.qualifiers[0];
 
   const openRecordingDialog = () => {
     recordingDialogRef.current?.showModal();
@@ -144,7 +148,11 @@ export default function RicaIdeasForumView() {
   const fadeUp = (delay = 0) => ({
     initial: prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: prefersReducedMotion ? 0 : 0.75, delay, ease: EASE },
+    transition: {
+      duration: prefersReducedMotion ? 0 : 0.75,
+      delay,
+      ease: EASE,
+    },
   });
 
   const revealUp = (delay = 0) => ({
@@ -159,7 +167,7 @@ export default function RicaIdeasForumView() {
       {/* =====================================================================
           SECTION 1: HERO — THE RICA IDEAS FORUM (DARK OBSIDIAN)
          ===================================================================== */}
-      <section className="relative w-full bg-[#0C0C0C] text-white pt-32 md:pt-40 lg:pt-44 pb-20 md:pb-28 overflow-hidden">
+      <section className="relative w-full bg-[#0C0C0C] text-white pt-32 md:pt-40 lg:pt-64 pb-20 md:pb-28 overflow-hidden">
         {/* Subtle architectural hairline grid */}
         <div
           aria-hidden="true"
@@ -184,7 +192,7 @@ export default function RicaIdeasForumView() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
           {/* Breadcrumb */}
-          <motion.nav
+          {/* <motion.nav
             {...fadeUp(0)}
             aria-label="Breadcrumb"
             className="mb-10"
@@ -205,13 +213,13 @@ export default function RicaIdeasForumView() {
                 Ideas Forum
               </li>
             </ol>
-          </motion.nav>
+          </motion.nav> */}
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
             {/* Left Column: Headline & CTAs */}
             <div className="lg:col-span-8 flex flex-col items-start">
               {/* Eyebrow */}
-              <motion.div
+              {/* <motion.div
                 {...fadeUp(0.06)}
                 className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] mb-7"
               >
@@ -222,7 +230,7 @@ export default function RicaIdeasForumView() {
                 <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#b3b3b3]">
                   Conversations &amp; Exchange
                 </span>
-              </motion.div>
+              </motion.div> */}
 
               {/* Main Heading */}
               <motion.h1
@@ -252,16 +260,16 @@ export default function RicaIdeasForumView() {
                 <button
                   type="button"
                   onClick={() => scrollToSection("forum-updates")}
-                  className="group inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-full bg-white text-[#0C0C0C] text-sm font-medium tracking-[-0.01em] hover:bg-[#ededed] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+                  className="group inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-sm bg-white text-[#0C0C0C] text-sm font-medium tracking-[-0.01em] hover:bg-[#ededed] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
                 >
-                  <span>Get Forum updates</span>
+                  <span>Get forum updates</span>
                   <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => scrollToSection("inaugural-conversation")}
-                  className="inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-full border border-white/15 bg-white/[0.03] text-white/90 text-sm font-normal hover:border-white/30 hover:bg-white/[0.07] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+                  className="inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-sm border border-white/15 bg-white/[0.03] text-white/90 text-sm font-normal hover:border-white/30 hover:bg-white/[0.07] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
                 >
                   <span>Inaugural conversation</span>
                 </button>
@@ -274,7 +282,7 @@ export default function RicaIdeasForumView() {
               aria-label="Forum overview"
               className="lg:col-span-4 relative"
             >
-              <div className="relative rounded-2xl border border-white/[0.08] bg-[#111111]/85 backdrop-blur-sm p-6 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]">
+              <div className="min-w-max relative rounded-2xl border border-white/[0.08] bg-[#111111]/85 backdrop-blur-sm p-6 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-2.5 -left-2.5 text-white/25 font-mono text-xs select-none"
@@ -328,7 +336,7 @@ export default function RicaIdeasForumView() {
                     {RICA_FORUM_VOICES.map((voice) => (
                       <li
                         key={voice.label}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/[0.08] bg-white/[0.03] text-[11px] text-white/80 font-light"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-white/[0.08] bg-white/[0.03] text-[11px] text-white/80 font-light"
                       >
                         <span
                           aria-hidden="true"
@@ -375,133 +383,126 @@ export default function RicaIdeasForumView() {
             </motion.div>
           </div>
 
-          {/* Featured Dark Obsidian Card: Inaugural Conversation */}
+          {/* Featured Dark Obsidian Card: Inaugural Conversation + Banner */}
           <motion.article
             id="inaugural-conversation"
             {...revealUp(0.12)}
-            className="relative rounded-2xl bg-[#0C0C0C] text-white border border-black/10 p-8 sm:p-11 lg:p-14 overflow-hidden shadow-[0_30px_80px_-28px_rgba(0,0,0,0.4)]"
+            className="relative rounded-sm bg-[#0C0C0C] text-white border border-black/10 overflow-hidden shadow-[0_24px_60px_-24px_rgba(0,0,0,0.35)]"
           >
-            {/* Subtle top specular hairline */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[1px]"
-              style={{
-                background:
-                  "linear-gradient(90deg, transparent 5%, rgba(212,175,55,0.5) 35%, rgba(147,173,255,0.4) 70%, transparent 95%)",
-              }}
-            />
+            <h2 className="sr-only">{INAUGURAL_CONVERSATION.title}</h2>
 
-            {/* Soft corner glow */}
+            {/* Soft ambient glow matching RICA Platform dark cards */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-28 -right-24 w-96 h-96 rounded-full blur-[120px] opacity-30"
+              className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-25 blur-[90px]"
               style={{ backgroundColor: "#93ADFF" }}
             />
 
-            <div className="relative z-10 max-w-4xl">
-              {/* Top Meta Row */}
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
-                <span className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#e5c76b]">
-                  <span
-                    aria-hidden="true"
-                    className="w-1.5 h-1.5 rounded-full bg-[#d4af37]"
-                  />
-                  {INAUGURAL_CONVERSATION.eyebrow} ·{" "}
-                  {INAUGURAL_CONVERSATION.dateLabel}
-                </span>
-
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/35">
-                  Session 01
-                </span>
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              {/* Left Side: Event Banner Graphic (full 4:5 poster, zero cropping) */}
+              <div className="lg:col-span-5 bg-[#160824] flex items-center justify-center border-b lg:border-b-0 lg:border-r border-white/[0.08]">
+                <Image
+                  src="/speak/rica-forum.jpg"
+                  alt="The Inaugural RICA Ideas Forum — Beyond Ideas: Turning Knowledge into Change in an Uncertain World, 17th December 2026, 12PM to 1:15PM GMT"
+                  width={1280}
+                  height={1600}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="w-full h-auto block object-contain"
+                />
               </div>
 
-              {/* Session Title */}
-              <h2
-                className="text-3xl sm:text-4xl lg:text-[46px] leading-[1.08] tracking-[-0.03em] font-medium text-white mb-6"
-                style={{ fontFamily: "var(--font-outfit), sans-serif" }}
-              >
-                {INAUGURAL_CONVERSATION.title}
-              </h2>
-
-              {/* Guiding Question */}
-              <p className="text-base sm:text-lg text-[#c2c2c2] font-light leading-relaxed max-w-2xl mb-7">
-                {INAUGURAL_CONVERSATION.question}
-              </p>
-
-              {/* 5 Interactive Qualifier Pills */}
-              <div className="mb-7">
-                <div
-                  role="group"
-                  aria-label="What promising ideas need to become change"
-                  className="flex flex-wrap gap-2.5 mb-3.5"
+              {/* Right Side: Focused Editorial Copy & Actions */}
+              <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 xl:p-14 flex flex-col justify-center">
+                {/* Guiding Question */}
+                <p
+                  className="text-2xl sm:text-[28px] lg:text-[32px] leading-[1.2] tracking-[-0.025em] font-medium text-white mb-8"
+                  style={{ fontFamily: "var(--font-outfit), sans-serif" }}
                 >
-                  {INAUGURAL_CONVERSATION.qualifiers.map((q) => {
-                    const isSelected = q.id === selectedQualifierId;
-                    return (
-                      <button
-                        key={q.id}
-                        type="button"
-                        aria-pressed={isSelected}
-                        onClick={() => setSelectedQualifierId(q.id)}
-                        onMouseEnter={() => setSelectedQualifierId(q.id)}
-                        className={`min-h-[36px] px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium tracking-[-0.01em] transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                          isSelected
-                            ? "bg-white text-[#0C0C0C] shadow-[0_0_24px_rgba(255,255,255,0.18)]"
-                            : "bg-white/[0.05] text-white/80 border border-white/15 hover:bg-white/[0.1] hover:text-white"
-                        }`}
+                  {INAUGURAL_CONVERSATION.question}
+                </p>
+
+                {/* 5 Interactive Qualifiers */}
+                <div className="mb-8">
+                  <div
+                    role="group"
+                    aria-label="What promising ideas need to become change"
+                    className="flex flex-wrap gap-2 mb-3.5"
+                  >
+                    {INAUGURAL_CONVERSATION.qualifiers.map((q) => {
+                      const isSelected = q.id === selectedQualifierId;
+                      return (
+                        <button
+                          key={q.id}
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() => setSelectedQualifierId(q.id)}
+                          onMouseEnter={() => setSelectedQualifierId(q.id)}
+                          className={`min-h-[34px] px-3.5 py-1.5 rounded-sm text-xs sm:text-[13px] font-medium tracking-[-0.01em] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                            isSelected
+                              ? "bg-white text-[#0C0C0C]"
+                              : "bg-white/[0.04] text-white/75 border border-white/15 hover:bg-white/[0.09] hover:text-white"
+                          }`}
+                        >
+                          {q.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Concise Contextual Note for Active Qualifier */}
+                  <div className="min-h-[24px] flex items-center">
+                    <AnimatePresence mode="wait">
+                      <motion.p
+                        key={activeQualifier.id}
+                        initial={
+                          prefersReducedMotion
+                            ? { opacity: 1 }
+                            : { opacity: 0, y: 3 }
+                        }
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={
+                          prefersReducedMotion
+                            ? { opacity: 1 }
+                            : { opacity: 0, y: -3 }
+                        }
+                        transition={{
+                          duration: prefersReducedMotion ? 0 : 0.18,
+                        }}
+                        className="text-xs text-white/55"
                       >
-                        {q.label}
-                      </button>
-                    );
-                  })}
+                        {/* <span className="text-white/90">{activeQualifier.label}:</span>{" "} */}
+                        {activeQualifier.note}
+                      </motion.p>
+                    </AnimatePresence>
+                  </div>
                 </div>
 
-                {/* Concise Contextual Note for Active Qualifier */}
-                <div className="min-h-[26px] flex items-center">
-                  <AnimatePresence mode="wait">
-                    <motion.p
-                      key={activeQualifier.id}
-                      initial={
-                        prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 3 }
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={
-                        prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -3 }
-                      }
-                      transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
-                      className="font-mono text-xs text-white/55"
-                    >
-                      <span className="text-[#e5c76b]">{activeQualifier.label}:</span>{" "}
-                      {activeQualifier.note}
-                    </motion.p>
-                  </AnimatePresence>
+                {/* Follow-up Body */}
+                <p className="text-sm sm:text-base text-[#a0a0a0] font-light leading-relaxed mb-10">
+                  {INAUGURAL_CONVERSATION.body}
+                </p>
+
+                {/* CTA Row */}
+                <div className="flex flex-wrap items-center gap-6">
+                  <button
+                    type="button"
+                    onClick={openRecordingDialog}
+                    className="group inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-sm bg-white text-[#0C0C0C] text-sm font-medium tracking-[-0.01em] hover:bg-[#ededed] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+                  >
+                    <PlayIcon className="w-3.5 h-3.5" />
+                    <span>Watch the recording</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("after-the-event")}
+                    className="group relative pb-1 text-sm text-[#a0a0a0] hover:text-white transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+                  >
+                    <span>See post-event outputs</span>
+                    <span className="absolute left-0 bottom-0 w-full h-[1px] bg-[#a0a0a0]" />
+                    <span className="absolute left-0 bottom-0 w-0 h-[1px] bg-white transition-all duration-300 ease-out group-hover:w-full" />
+                  </button>
                 </div>
-              </div>
-
-              {/* Follow-up Body */}
-              <p className="text-sm sm:text-base text-[#a0a0a0] font-light leading-relaxed max-w-2xl mb-9">
-                {INAUGURAL_CONVERSATION.body}
-              </p>
-
-              {/* CTA Row */}
-              <div className="flex flex-wrap items-center gap-5">
-                <button
-                  type="button"
-                  onClick={openRecordingDialog}
-                  className="group inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-full bg-white text-[#0C0C0C] text-sm font-medium hover:bg-[#eaeaea] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
-                >
-                  <PlayIcon className="w-3.5 h-3.5" />
-                  <span>Watch the recording</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("after-the-event")}
-                  className="inline-flex items-center gap-2 min-h-[40px] text-sm text-[#a0a0a0] hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white rounded-sm"
-                >
-                  <span>See post-event outputs</span>
-                  <ArrowRightIcon className="w-3.5 h-3.5" />
-                </button>
               </div>
             </div>
           </motion.article>
@@ -536,7 +537,7 @@ export default function RicaIdeasForumView() {
               <motion.article
                 key={item.index}
                 {...revealUp(idx * 0.08)}
-                className="group relative rounded-2xl bg-[#FAFAFA] border border-black/[0.08] p-7 sm:p-8 flex flex-col justify-between min-h-[215px] overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-black/20 hover:bg-white hover:shadow-[0_20px_50px_-24px_rgba(0,0,0,0.12)]"
+                className="group relative rounded-sm bg-[#FAFAFA] border border-black/[0.08] p-7 sm:p-8 flex flex-col justify-between min-h-[215px] overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-black/20 hover:bg-white hover:shadow-[0_20px_50px_-24px_rgba(0,0,0,0.12)]"
               >
                 {/* Hover ambient color wash */}
                 <span
@@ -548,13 +549,13 @@ export default function RicaIdeasForumView() {
                 />
 
                 {/* Top color hairline */}
-                <span
+                {/* <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
                   style={{ backgroundColor: item.accent }}
-                />
+                /> */}
 
-                <div className="relative z-10 flex items-center justify-between mb-8">
+                <div className="relative z-10 flex items-center justify-end mb-8 gap-4">
                   <span className="font-mono text-[11px] tracking-[0.18em] text-[#666666]">
                     {item.index}
                   </span>
@@ -655,7 +656,7 @@ export default function RicaIdeasForumView() {
           </div> */}
 
           {/* Block B: After The Event — Recordings, Highlights & Resources */}
-          <div id="after-the-event" className="pt-12 border-t border-black/[0.08]">
+          <div id="after-the-event">
             <motion.div
               {...revealUp(0)}
               className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10"
@@ -716,119 +717,131 @@ export default function RicaIdeasForumView() {
          ===================================================================== */}
       <section
         id="forum-updates"
-        className="w-full bg-[#0C0C0C] text-white py-24 md:py-32 border-t border-white/[0.08]"
+        className="w-full bg-[#0C0C0C] text-white pt-24 md:pt-32 border-t border-white/[0.08]"
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left Narrative */}
-            <motion.div {...revealUp(0)} className="lg:col-span-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#d4af37] mb-4">
-                Open Invitation
-              </p>
-              <h2
-                className="text-3xl sm:text-4xl md:text-[46px] leading-[1.08] tracking-[-0.032em] font-medium text-white mb-6"
-                style={{ fontFamily: "var(--font-outfit), sans-serif" }}
-              >
-                We are getting started
-              </h2>
-              <p className="text-[#a0a0a0] text-base sm:text-[17px] font-light leading-relaxed mb-8">
-                We will continue to take up questions from research, practice,
-                policy, creative expression and public life, shaped by the
-                people who take part. Researchers, students, practitioners,
-                policymakers, creatives and community organisers are all
-                welcome.
-              </p>
+        <section
+          id="platform-updates"
+          className="w-full bg-[#0C0C0C] text-white pb-24 md:pb-28"
+        >
+          <div className="max-w-7xl mx-auto px-6 md:px-12">
+            <motion.div
+              {...revealUp(0)}
+              className="relative rounded-2xl border border-white/[0.09] bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-8 sm:p-12 lg:p-16 overflow-hidden"
+            >
+              {/* Subtle top hairline glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[1px]"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent 10%, rgba(255,255,255,0.28) 50%, transparent 90%)",
+                }}
+              />
 
-              {/* Cross-Platform Navigation */}
-              <div className="pt-6 border-t border-white/10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
-                <ActionText
-                  text="Back to RICA Platform"
-                  href="/rica-platform"
-                  theme="dark"
-                />
-                <ActionText
-                  text="Explore The RICA Notebook"
-                  href="/rica-platform/notebook"
-                  theme="dark"
-                />
-              </div>
-            </motion.div>
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                {/* Left Copy */}
+                <div className="lg:col-span-6">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#d4af37] mb-4">
+                    Idea Forum Updates
+                  </p>
+                  <h2
+                    className="text-3xl sm:text-4xl md:text-[42px] leading-[1.1] tracking-[-0.03em] font-medium text-white mb-4"
+                    style={{ fontFamily: "var(--font-outfit), sans-serif" }}
+                  >
+                    We are getting started.
+                  </h2>
+                  <p className="text-[#a0a0a0] text-base font-light leading-relaxed max-w-lg">
+                    We will continue to take up questions from research,
+                    practice, policy, creative expression and public life,
+                    shaped by the people who take part. Researchers, students,
+                    practitioners, policymakers, creatives and community
+                    organisers are all welcome.
+                  </p>
+                </div>
 
-            {/* Right Elevated White Signup Card */}
-            <motion.div {...revealUp(0.1)} className="lg:col-span-6">
-              <div className="rounded-2xl bg-white text-[#0a0a0a] p-7 sm:p-9 lg:p-10 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)]">
-                <h3
-                  className="text-xl sm:text-2xl font-medium tracking-tight text-[#0a0a0a] mb-2"
-                  style={{ fontFamily: "var(--font-outfit), sans-serif" }}
-                >
-                  Get Forum updates
-                </h3>
-                <p className="text-sm text-[#555555] font-light leading-relaxed mb-6">
-                  Updates on upcoming discussions, ways to contribute, and
-                  selected resources.
-                </p>
-
-                <form onSubmit={handleForumSignup} className="flex flex-col gap-4">
-                  <div className="flex flex-col gap-2">
+                {/* Right Updates Form */}
+                <div className="lg:col-span-6">
+                  <h3
+                    className="text-xl sm:text-2xl font-medium tracking-tight text-[#fff] mb-2"
+                    style={{ fontFamily: "var(--font-outfit), sans-serif" }}
+                  >
+                    Get forum updates
+                  </h3>
+                  <p className="text-sm text-[#a0a0a0] font-light leading-relaxed mb-6">
+                    Updates on upcoming discussions, ways to contribute, and
+                    selected resources.
+                  </p>
+                  <form
+                    // onSubmit={handleUpdatesSubmit}
+                    className="flex flex-col gap-3"
+                  >
                     <label
-                      htmlFor="forum-updates-email"
-                      className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#555555]"
+                      htmlFor="rica-updates-email"
+                      className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#a0a0a0]"
                     >
                       Email address
                     </label>
-                    <input
-                      id="forum-updates-email"
-                      name="email"
-                      type="email"
-                      required
-                      autoComplete="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@example.com"
-                      aria-describedby="forum-updates-status"
-                      className="w-full min-h-[48px] rounded-xl bg-[#FAFAFA] border border-black/15 px-4 text-sm text-[#0a0a0a] placeholder:text-black/35 focus:border-[#0a0a0a] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a0a0a] transition-colors"
-                    />
-                  </div>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <input
+                        id="rica-updates-email"
+                        name="email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@organisation.org"
+                        aria-describedby="rica-updates-status"
+                        className="flex-1 min-h-[48px] rounded-sm bg-[#0C0C0C] border border-white/15 px-5 text-sm text-white placeholder:text-white/35 focus-visible:outline-0 transition-colors"
+                      />
+                      <button
+                        type="submit"
+                        disabled={status === "submitting"}
+                        className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-sm bg-white text-[#0C0C0C] text-sm font-medium hover:bg-[#eaeaea] disabled:opacity-60 transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-0"
+                      >
+                        <span>
+                          {status === "submitting"
+                            ? "Joining..."
+                            : "Get forum updates"}
+                        </span>
+                        <ArrowRightIcon className="w-4 h-4" />
+                      </button>
+                    </div>
 
-                  <div className="flex flex-wrap items-center gap-4 pt-1">
-                    <button
-                      type="submit"
-                      disabled={status === "submitting"}
-                      className="inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-2.5 rounded-full bg-[#0C0C0C] text-white text-sm font-medium hover:bg-[#222222] disabled:opacity-60 transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#0C0C0C]"
-                    >
-                      <span>
-                        {status === "submitting" ? "Signing up..." : "Sign up"}
+                    <div className="min-h-[20px] text-xs flex flex-wrap items-center gap-x-1.5 gap-y-1">
+                      <span id="rica-updates-status" aria-live="polite">
+                        {status === "success" && (
+                          <span className="text-emerald-400">
+                            {statusMessage}
+                          </span>
+                        )}
+                        {status === "error" && (
+                          <span className="text-rose-400">{statusMessage}</span>
+                        )}
+                        {status === "idle" && (
+                          <span className="text-white/45 font-light">
+                            Occasional updates only.
+                          </span>
+                        )}
                       </span>
-                      <ArrowRightIcon className="w-4 h-4" />
-                    </button>
-
-                    <span
-                      id="forum-updates-status"
-                      aria-live="polite"
-                      className="text-xs"
-                    >
-                      {status === "success" && (
-                        <span className="text-emerald-700 font-medium">
-                          {statusMessage}
-                        </span>
-                      )}
-                      {status === "error" && (
-                        <span className="text-rose-600 font-medium">
-                          {statusMessage}
-                        </span>
-                      )}
-                      {status === "idle" && (
-                        <span className="text-[#777777] font-light">
-                          No noise — only Forum dates and resources.
-                        </span>
-                      )}
-                    </span>
-                  </div>
-                </form>
+                      {/* {status === "idle" && (
+                            <span className="text-white/45 font-light">
+                              Or{" "}
+                              <ActionText
+                                text="reach out directly"
+                                href="/contact"
+                                theme="dark"
+                              />
+                              .
+                            </span>
+                          )} */}
+                    </div>
+                  </form>
+                </div>
               </div>
             </motion.div>
           </div>
-        </div>
+        </section>
       </section>
 
       {/* =====================================================================
@@ -905,7 +918,7 @@ export default function RicaIdeasForumView() {
               }}
               className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-full bg-white text-[#0C0C0C] text-sm font-medium hover:bg-[#eaeaea] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span>Get Forum updates</span>
+              <span>Get forum updates</span>
               <ArrowRightIcon className="w-4 h-4" />
             </button>
           </div>

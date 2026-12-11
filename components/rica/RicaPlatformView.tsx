@@ -716,7 +716,7 @@ export default function RicaPlatformView() {
                       <span>
                         {status === "submitting"
                           ? "Joining..."
-                          : "Get Platform updates"}
+                          : "Get platform updates"}
                       </span>
                       <ArrowRightIcon className="w-4 h-4" />
                     </button>
