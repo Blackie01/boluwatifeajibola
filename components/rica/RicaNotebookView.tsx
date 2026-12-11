@@ -299,7 +299,7 @@ export default function RicaNotebookView() {
               aria-label="Notebook overview"
               className="lg:col-span-4 relative"
             >
-              <div className="relative rounded-sm min-w-max border border-white/[0.08] bg-[#111111]/85 backdrop-blur-sm p-6 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]">
+              <div className="relative rounded-sm min-w-min border border-white/[0.08] bg-[#111111]/85 backdrop-blur-sm p-6 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-2.5 -left-2.5 text-white/25 font-mono text-xs select-none"
