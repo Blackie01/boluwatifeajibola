@@ -232,7 +232,7 @@ export interface NotebookReflection {
 
 export interface NotebookResource {
   id: string;
-  kind: "Guide" | "Checklist" | "Reading list";
+  kind: "Guide" | "Toolkit" | "Reading list";
   actionLabel: "Download" | "Open";
   lenses: RicaLensId[];
   title: string;
@@ -268,9 +268,9 @@ export const MORE_REFLECTIONS: NotebookReflection[] = [
     lens: "research",
     lensLabel: "Research",
     accent: "#93ADFF",
-    title: "Investigating the spaces between study and lived reality",
+    title: "'Who research help?' Prevailing assumptions about the value and future of academic research.",
     summary:
-      "Notes on designing inquiry that stays rigorous while remaining attentive to everyday civic and institutional contexts.",
+      "",
     dateLabel: "Forthcoming",
     readTime: "Essay",
     status: "coming-soon",
@@ -280,9 +280,9 @@ export const MORE_REFLECTIONS: NotebookReflection[] = [
     lens: "creativity",
     lensLabel: "Creativity",
     accent: "#C9A4FF",
-    title: "Story, rhythm and imagination as public method",
+    title: "What can music teach us about collaboration? A reflection on how music elements can be adapted to how we create meaningful outcomes",
     summary:
-      "Reflections on how poetry, performance and creative communication help complex ideas reach audiences beyond academia.",
+      "",
     dateLabel: "Forthcoming",
     readTime: "Essay",
     status: "coming-soon",
@@ -292,9 +292,9 @@ export const MORE_REFLECTIONS: NotebookReflection[] = [
     lens: "activism",
     lensLabel: "Activism",
     accent: "#FF8DA1",
-    title: "When collective questions reshape institutional habits",
+    title: "Celebrating changemakers: Tributes to lives that reveal what is possible",
     summary:
-      "Notes on civic mobilisation, constructive friction, and what happens when movements and evidence converse.",
+      "",
     dateLabel: "Forthcoming",
     readTime: "Essay",
     status: "coming-soon",
@@ -309,19 +309,19 @@ export const NOTEBOOK_RESOURCES: NotebookResource[] = [
     lenses: ["impact", "research"],
     title: "Research Impact Planning Guide",
     summary:
-      "A practical walkthrough for mapping pathways from evidence to policy and public value.",
+      "A practical tool for designing impact into research",
     status: "coming-soon",
     previewDetail:
       "A concise PDF guide covering stakeholder mapping, impact pathways, and evidencing change for grant proposals and research teams.",
   },
   {
     id: "public-engagement-checklist",
-    kind: "Checklist",
+    kind: "Toolkit",
     actionLabel: "Download",
     lenses: ["research", "creativity", "impact"],
-    title: "Ideas-to-Action Readiness Checklist",
+    title: "Ideas translation toolkit:",
     summary:
-      "Quick prompts to test whether your idea is credible, communicable, adaptable, and useful.",
+      " For navigating translational processes between ideas and change ",
     status: "coming-soon",
     previewDetail:
       "A one-page diagnostic checklist designed for researchers, practitioners, and civic leaders preparing a brief, workshop, or funding bid.",

@@ -833,21 +833,11 @@ export default function RicaNotebookView() {
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <motion.div
             {...revealUp(0)}
-            className="relative rounded-sm border border-[#C9A4FF]/45 bg-gradient-to-r from-[#F6F0FF] via-[#FAF7FF] to-[#F3ECFF] p-8 sm:p-10 lg:p-12 overflow-hidden shadow-[0_20px_50px_-28px_rgba(91,62,150,0.22)]"
+            className="relative rounded-sm border border-black/10 bg-white p-8 sm:p-10 lg:p-12 overflow-hidden shadow-[0_12px_36px_-24px_rgba(0,0,0,0.12)]"
           >
-            {/* Subtle top violet accent rule */}
-            {/* <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
-              style={{
-                background:
-                  "linear-gradient(90deg, #C9A4FF 0%, #93ADFF 50%, #FF8DA1 100%)",
-              }}
-            /> */}
-
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
               <div className="max-w-2xl">
-                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#5B3E96] mb-3">
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#666666] mb-3">
                   From the Ideas Forum
                 </p>
                 <h2
