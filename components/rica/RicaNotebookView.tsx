@@ -173,7 +173,11 @@ export default function RicaNotebookView() {
   const fadeUp = (delay = 0) => ({
     initial: prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: prefersReducedMotion ? 0 : 0.75, delay, ease: EASE },
+    transition: {
+      duration: prefersReducedMotion ? 0 : 0.75,
+      delay,
+      ease: EASE,
+    },
   });
 
   const revealUp = (delay = 0) => ({
@@ -188,7 +192,7 @@ export default function RicaNotebookView() {
       {/* =====================================================================
           SECTION 1: HERO — THE RICA NOTEBOOK (DARK OBSIDIAN)
          ===================================================================== */}
-      <section className="relative w-full bg-[#0C0C0C] text-white pt-32 md:pt-40 lg:pt-44 pb-20 md:pb-28 overflow-hidden">
+      <section className="relative w-full bg-[#0C0C0C] text-white pt-32 md:pt-40 lg:pt-64 pb-20 md:pb-28 overflow-hidden">
         {/* Architectural hairline grid */}
         <div
           aria-hidden="true"
@@ -207,13 +211,13 @@ export default function RicaNotebookView() {
         {/* Warm amber ambient glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 right-[5%] w-[460px] h-[460px] rounded-full blur-[130px] opacity-35"
+          className="pointer-events-none absolute -top-28 right-[5%] w-[460px] h-[460px] rounded-full blur-[130px] opacity-40"
           style={{ backgroundColor: "rgba(245, 178, 107, 0.24)" }}
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
           {/* Breadcrumb */}
-          <motion.nav {...fadeUp(0)} aria-label="Breadcrumb" className="mb-10">
+          {/* <motion.nav {...fadeUp(0)} aria-label="Breadcrumb" className="mb-10">
             <ol className="flex items-center gap-2.5 font-mono text-xs text-[#8a8a8a]">
               <li>
                 <Link
@@ -230,12 +234,12 @@ export default function RicaNotebookView() {
                 Notebook
               </li>
             </ol>
-          </motion.nav>
+          </motion.nav> */}
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Column: Title & Subcopy */}
             <div className="lg:col-span-8 flex flex-col items-start">
-              <motion.div
+              {/* <motion.div
                 {...fadeUp(0.06)}
                 className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] mb-7"
               >
@@ -246,7 +250,7 @@ export default function RicaNotebookView() {
                 <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#b3b3b3]">
                   Reflections &amp; Resources
                 </span>
-              </motion.div>
+              </motion.div> */}
 
               <motion.h1
                 {...fadeUp(0.12)}
@@ -273,7 +277,7 @@ export default function RicaNotebookView() {
                 <button
                   type="button"
                   onClick={openReflectionDialog}
-                  className="group inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-full bg-white text-[#0C0C0C] text-sm font-medium tracking-[-0.01em] hover:bg-[#ededed] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+                  className="group inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-sm bg-white text-[#0C0C0C] text-sm font-medium tracking-[-0.01em] hover:bg-[#ededed] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
                 >
                   <span>Read latest reflection</span>
                   <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -282,7 +286,7 @@ export default function RicaNotebookView() {
                 <button
                   type="button"
                   onClick={() => scrollToSection("practical-resources")}
-                  className="inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-full border border-white/15 bg-white/[0.03] text-white/90 text-sm font-normal hover:border-white/30 hover:bg-white/[0.07] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+                  className="inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-sm border border-white/15 bg-white/[0.03] text-white/90 text-sm font-normal hover:border-white/30 hover:bg-white/[0.07] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
                 >
                   <span>Practical resources</span>
                 </button>
@@ -295,7 +299,7 @@ export default function RicaNotebookView() {
               aria-label="Notebook overview"
               className="lg:col-span-4 relative"
             >
-              <div className="relative rounded-2xl border border-white/[0.08] bg-[#111111]/85 backdrop-blur-sm p-6 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]">
+              <div className="relative rounded-sm min-w-max border border-white/[0.08] bg-[#111111]/85 backdrop-blur-sm p-6 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-2.5 -left-2.5 text-white/25 font-mono text-xs select-none"
@@ -313,7 +317,7 @@ export default function RicaNotebookView() {
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
                     Notebook Index
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5B26B]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#e5c76b]">
                     Issue 01
                   </span>
                 </div>
@@ -341,11 +345,11 @@ export default function RicaNotebookView() {
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mb-3">
                     Filter by lens below
                   </p>
-                  <div className="flex flex-wrap gap-1.5">
+                  <ul className="flex flex-wrap gap-1.5" role="list">
                     {RICA_LENSES.map((lens) => (
-                      <span
+                      <li
                         key={lens.id}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/[0.08] bg-white/[0.03] text-[11px] text-white/80 font-light"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-white/[0.08] bg-white/[0.03] text-[11px] text-white/80 font-light"
                       >
                         <span
                           aria-hidden="true"
@@ -353,9 +357,9 @@ export default function RicaNotebookView() {
                           style={{ backgroundColor: lens.accent }}
                         />
                         {lens.name}
-                      </span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               </div>
             </motion.aside>
@@ -436,11 +440,11 @@ export default function RicaNotebookView() {
                           : "bg-white text-[#333333] border border-black/12 hover:border-black/30"
                       }`}
                     >
-                      <span
+                      {/* <span
                         aria-hidden="true"
                         className="w-2 h-2 rounded-full"
                         style={{ backgroundColor: lens.accent }}
-                      />
+                      /> */}
                       <span>{lens.name}</span>
                     </button>
                   );
@@ -450,9 +454,9 @@ export default function RicaNotebookView() {
 
             {/* Live Count & Reset */}
             <div className="flex items-center gap-4 text-xs font-mono text-[#666666]">
-              <span aria-live="polite">
+              {/* <span aria-live="polite">
                 {totalVisibleCount} {totalVisibleCount === 1 ? "item" : "items"}
-              </span>
+              </span> */}
               {hasActiveFilter && (
                 <button
                   type="button"
@@ -469,7 +473,7 @@ export default function RicaNotebookView() {
           {showFeaturedReflection && (
             <motion.article
               {...revealUp(0)}
-              className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-black/[0.09] shadow-[0_24px_64px_-28px_rgba(0,0,0,0.18)] mb-20"
+              className="grid grid-cols-1 lg:grid-cols-12 rounded-sm overflow-hidden  shadow-[0_24px_64px_-28px_rgba(0,0,0,0.18)] mb-20"
             >
               {/* Left Editorial Panel (Warm Ivory/Amber Tint) */}
               <div
@@ -480,14 +484,14 @@ export default function RicaNotebookView() {
                 }}
               >
                 {/* Top Amber Accent Hairline */}
-                <span
+                {/* <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[#F5B26B]"
-                />
+                /> */}
 
                 <div>
                   {/* Tags */}
-                  <div className="flex flex-wrap items-center gap-2 mb-7">
+                  {/* <div className="flex flex-wrap items-center gap-2 mb-7">
                     <span className="px-3 py-1 rounded-full bg-[#0C0C0C] text-white font-mono text-[10px] uppercase tracking-[0.18em]">
                       Reflection
                     </span>
@@ -498,7 +502,7 @@ export default function RicaNotebookView() {
                       />
                       {FEATURED_REFLECTION.lensLabel}
                     </span>
-                  </div>
+                  </div> */}
 
                   {/* Title */}
                   <h2
@@ -519,7 +523,7 @@ export default function RicaNotebookView() {
                   <button
                     type="button"
                     onClick={openReflectionDialog}
-                    className="group inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-full bg-[#0C0C0C] text-white text-sm font-medium hover:bg-[#222222] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#0C0C0C]"
+                    className="group inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-sm bg-[#0C0C0C] text-white text-sm font-medium hover:bg-[#222222] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#0C0C0C]"
                   >
                     <span>Read the reflection</span>
                     <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -544,28 +548,28 @@ export default function RicaNotebookView() {
                   style={{ backgroundColor: "#F5B26B" }}
                 />
 
-                <div className="relative z-10 flex items-center justify-between mb-10">
+                {/* <div className="relative z-10 flex items-center justify-between mb-10">
                   <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
                     Featured Excerpt
                   </span>
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5B26B]">
                     01 / Impact
                   </span>
-                </div>
+                </div> */}
 
-                <blockquote className="relative z-10 my-auto">
+                <blockquote className="relative z-10 ">
                   <p
-                    className="text-2xl sm:text-3xl lg:text-[34px] leading-[1.18] tracking-[-0.028em] font-medium text-[#F5B26B]"
+                    className="text-2xl sm:text-3xl lg:text-[34px] leading-[1.18] tracking-[-0.028em] font-medium text-[#fff]"
                     style={{ fontFamily: "var(--font-outfit), sans-serif" }}
                   >
                     &ldquo;{FEATURED_REFLECTION.pullQuote}&rdquo;
                   </p>
                 </blockquote>
 
-                <div className="relative z-10 mt-10 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/45 font-mono">
+                {/* <div className="relative z-10 mt-10 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/45 font-mono">
                   <span>Bolu Ajibola</span>
                   <span>The RICA Notebook</span>
-                </div>
+                </div> */}
               </div>
             </motion.article>
           )}
@@ -604,23 +608,23 @@ export default function RicaNotebookView() {
                     <motion.article
                       key={item.id}
                       {...revealUp(idx * 0.06)}
-                      className="group relative rounded-2xl bg-white border border-black/[0.08] p-7 flex flex-col justify-between min-h-[240px] overflow-hidden transition-all duration-300 hover:border-black/20 hover:shadow-[0_18px_44px_-24px_rgba(0,0,0,0.12)]"
+                      className="group relative rounded-sm bg-white border border-black/[0.08] p-7 flex flex-col justify-between min-h-[240px] overflow-hidden transition-all duration-300 hover:border-black/20 hover:shadow-[0_18px_44px_-24px_rgba(0,0,0,0.12)]"
                     >
                       {/* Top Color-Coded Bar */}
-                      <span
+                      {/* <span
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
                         style={{ backgroundColor: item.accent }}
-                      />
+                      /> */}
 
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-5">
                           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAFAFA] border border-black/[0.08] font-mono text-[10px] uppercase tracking-[0.18em] text-[#333333]">
-                            <span
+                            {/* <span
                               aria-hidden="true"
                               className="w-1.5 h-1.5 rounded-full"
                               style={{ backgroundColor: item.accent }}
-                            />
+                            /> */}
                             {item.lensLabel}
                           </span>
                           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#888888]">
@@ -646,11 +650,11 @@ export default function RicaNotebookView() {
                         <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#777777]">
                           Coming soon
                         </span>
-                        <span
+                        {/* <span
                           aria-hidden="true"
                           className="w-1.5 h-1.5 rounded-full opacity-75"
                           style={{ backgroundColor: item.accent }}
-                        />
+                        /> */}
                       </div>
                     </motion.article>
                   ))}
@@ -677,7 +681,8 @@ export default function RicaNotebookView() {
           {!showReflectionsSection && (
             <div className="flex items-center justify-between gap-4 text-sm text-[#555555] font-light">
               <p>
-                Showing <span className="text-[#0a0a0a] font-medium">Resources</span>{" "}
+                Showing{" "}
+                <span className="text-[#0a0a0a] font-medium">Resources</span>{" "}
                 below.
               </p>
               <button
@@ -707,7 +712,7 @@ export default function RicaNotebookView() {
               className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14"
             >
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#d4af37] mb-3">
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#fff] mb-3">
                   Take Away and Use
                 </p>
                 <h2
@@ -746,7 +751,7 @@ export default function RicaNotebookView() {
                     <div>
                       {/* Kind Badge + Status */}
                       <div className="flex items-center justify-between gap-3 mb-6">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 font-mono text-[10px] uppercase tracking-[0.18em] text-[#e5c76b]">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#fff]/30 bg-[#fff]/10 font-mono text-[10px] uppercase tracking-[0.18em] text-white/35">
                           {resource.kind}
                         </span>
 
@@ -783,7 +788,7 @@ export default function RicaNotebookView() {
                       </button>
 
                       {/* Lens indicator dots */}
-                      <span
+                      {/* <span
                         aria-hidden="true"
                         className="flex items-center gap-1.5"
                       >
@@ -798,7 +803,7 @@ export default function RicaNotebookView() {
                             />
                           );
                         })}
-                      </span>
+                      </span> */}
                     </div>
                   </motion.article>
                 ))}
@@ -828,17 +833,17 @@ export default function RicaNotebookView() {
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <motion.div
             {...revealUp(0)}
-            className="relative rounded-2xl border border-[#C9A4FF]/45 bg-gradient-to-r from-[#F6F0FF] via-[#FAF7FF] to-[#F3ECFF] p-8 sm:p-10 lg:p-12 overflow-hidden shadow-[0_20px_50px_-28px_rgba(91,62,150,0.22)]"
+            className="relative rounded-sm border border-[#C9A4FF]/45 bg-gradient-to-r from-[#F6F0FF] via-[#FAF7FF] to-[#F3ECFF] p-8 sm:p-10 lg:p-12 overflow-hidden shadow-[0_20px_50px_-28px_rgba(91,62,150,0.22)]"
           >
             {/* Subtle top violet accent rule */}
-            <span
+            {/* <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
               style={{
                 background:
                   "linear-gradient(90deg, #C9A4FF 0%, #93ADFF 50%, #FF8DA1 100%)",
               }}
-            />
+            /> */}
 
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
               <div className="max-w-2xl">
@@ -856,7 +861,7 @@ export default function RicaNotebookView() {
               <div className="shrink-0">
                 <Link
                   href="/rica-platform/ideas-forum"
-                  className="group inline-flex items-center gap-2.5 min-h-[48px] px-6 py-3 rounded-full bg-[#0C0C0C] text-white text-sm font-medium hover:bg-[#222222] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#0C0C0C]"
+                  className="group inline-flex items-center gap-2.5 min-h-[48px] px-6 py-3 rounded-sm bg-[#0C0C0C] text-white text-sm font-medium hover:bg-[#222222] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#0C0C0C]"
                 >
                   <span>Visit the Ideas Forum</span>
                   <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -871,106 +876,119 @@ export default function RicaNotebookView() {
           SECTION 5: CLOSING INBOX SUBSCRIPTION (CRISP WHITE)
          ===================================================================== */}
       <section
-        id="notebook-updates"
-        className="w-full bg-white text-[#0a0a0a] py-24 md:py-28 border-t border-black/[0.08]"
+        id="forum-updates"
+        className="w-full bg-[#0C0C0C] text-white pt-24 md:pt-32 border-t border-white/[0.08]"
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left Copy */}
-            <motion.div {...revealUp(0)} className="lg:col-span-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#666666] mb-4">
-                Notebook Dispatch
-              </p>
-              <h2
-                className="text-3xl sm:text-4xl md:text-[44px] leading-[1.08] tracking-[-0.03em] font-medium text-[#0a0a0a] mb-5"
-                style={{ fontFamily: "var(--font-outfit), sans-serif" }}
-              >
-                New reflections and resources, in your inbox.
-              </h2>
-              <p className="text-base sm:text-[17px] text-[#555555] font-light leading-relaxed max-w-md mb-8">
-                No schedule pressure: you hear from me when there is something
-                worth reading.
-              </p>
+        <section
+          id="platform-updates"
+          className="w-full bg-[#0C0C0C] text-white pb-24 md:pb-28"
+        >
+          <div className="max-w-7xl mx-auto px-6 md:px-12">
+            <motion.div
+              {...revealUp(0)}
+              className="relative rounded-2xl border border-white/[0.09] bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-8 sm:p-12 lg:p-16 overflow-hidden"
+            >
+              {/* Subtle top hairline glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[1px]"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent 10%, rgba(255,255,255,0.28) 50%, transparent 90%)",
+                }}
+              />
 
-              <div className="pt-6 border-t border-black/10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
-                <ActionText
-                  text="Back to RICA Platform"
-                  href="/rica-platform"
-                  theme="light"
-                />
-                <ActionText
-                  text="Explore the Ideas Forum"
-                  href="/rica-platform/ideas-forum"
-                  theme="light"
-                />
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                {/* Left Copy */}
+                <div className="lg:col-span-6">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#d4af37] mb-4">
+                    Notebook Dispatch
+                  </p>
+                  <h2
+                    className="text-3xl sm:text-4xl md:text-[42px] leading-[1.1] tracking-[-0.03em] font-medium text-white mb-4"
+                    style={{ fontFamily: "var(--font-outfit), sans-serif" }}
+                  >
+                    New reflections and resources, in your inbox.
+                  </h2>
+                  <p className="text-[#a0a0a0] text-base font-light leading-relaxed max-w-lg">
+                    No schedule pressure: you hear from me when there is
+                    something worth reading.
+                  </p>
+                </div>
+
+                {/* Right Updates Form */}
+                <div className="lg:col-span-6">
+                  <form
+                    // onSubmit={handleUpdatesSubmit}
+                    className="flex flex-col gap-3"
+                  >
+                    <label
+                      htmlFor="rica-updates-email"
+                      className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#a0a0a0]"
+                    >
+                      Email address
+                    </label>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <input
+                        id="rica-updates-email"
+                        name="email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@organisation.org"
+                        aria-describedby="rica-updates-status"
+                        className="flex-1 min-h-[48px] rounded-sm bg-[#0C0C0C] border border-white/15 px-5 text-sm text-white placeholder:text-white/35 focus-visible:outline-0 transition-colors"
+                      />
+                      <button
+                        type="submit"
+                        disabled={status === "submitting"}
+                        className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-sm bg-white text-[#0C0C0C] text-sm font-medium hover:bg-[#eaeaea] disabled:opacity-60 transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-0"
+                      >
+                        <span>
+                          {status === "submitting"
+                            ? "Subscribing..."
+                            : "Subscribe"}
+                        </span>
+                        <ArrowRightIcon className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    <div className="min-h-[20px] text-xs flex flex-wrap items-center gap-x-1.5 gap-y-1">
+                      <span id="rica-updates-status" aria-live="polite">
+                        {status === "success" && (
+                          <span className="text-emerald-400">
+                            {statusMessage}
+                          </span>
+                        )}
+                        {status === "error" && (
+                          <span className="text-rose-400">{statusMessage}</span>
+                        )}
+                        {status === "idle" && (
+                          <span className="text-white/45 font-light">
+                            Unsubscribe any time.
+                          </span>
+                        )}
+                      </span>
+                      {/* {status === "idle" && (
+                            <span className="text-white/45 font-light">
+                              Or{" "}
+                              <ActionText
+                                text="reach out directly"
+                                href="/contact"
+                                theme="dark"
+                              />
+                              .
+                            </span>
+                          )} */}
+                    </div>
+                  </form>
+                </div>
               </div>
             </motion.div>
-
-            {/* Right Clean Subscription Form */}
-            <motion.div {...revealUp(0.08)} className="lg:col-span-6 lg:pt-8">
-              <form
-                onSubmit={handleSubscribe}
-                className="rounded-2xl border border-black/[0.09] bg-[#FAFAFA] p-7 sm:p-9 flex flex-col gap-4"
-              >
-                <div className="flex flex-col gap-2">
-                  <label
-                    htmlFor="notebook-updates-email"
-                    className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#555555]"
-                  >
-                    Email address
-                  </label>
-                  <input
-                    id="notebook-updates-email"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    aria-describedby="notebook-updates-status"
-                    className="w-full min-h-[48px] rounded-xl bg-white border border-black/15 px-4 text-sm text-[#0a0a0a] placeholder:text-black/35 focus:border-[#0a0a0a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a0a0a] transition-colors"
-                  />
-                </div>
-
-                <div className="flex flex-wrap items-center gap-4 pt-1">
-                  <button
-                    type="submit"
-                    disabled={status === "submitting"}
-                    className="inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-2.5 rounded-full bg-[#0C0C0C] text-white text-sm font-medium hover:bg-[#222222] disabled:opacity-60 transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#0C0C0C]"
-                  >
-                    <span>
-                      {status === "submitting" ? "Subscribing..." : "Subscribe"}
-                    </span>
-                    <ArrowRightIcon className="w-4 h-4" />
-                  </button>
-
-                  <span
-                    id="notebook-updates-status"
-                    aria-live="polite"
-                    className="text-xs"
-                  >
-                    {status === "success" && (
-                      <span className="text-emerald-700 font-medium">
-                        {statusMessage}
-                      </span>
-                    )}
-                    {status === "error" && (
-                      <span className="text-rose-600 font-medium">
-                        {statusMessage}
-                      </span>
-                    )}
-                    {status === "idle" && (
-                      <span className="text-[#777777] font-light">
-                        Unsubscribe any time.
-                      </span>
-                    )}
-                  </span>
-                </div>
-              </form>
-            </motion.div>
           </div>
-        </div>
+        </section>
       </section>
 
       {/* =====================================================================
@@ -997,7 +1015,8 @@ export default function RicaNotebookView() {
                   ·
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
-                  {FEATURED_REFLECTION.dateLabel} · {FEATURED_REFLECTION.readTime}
+                  {FEATURED_REFLECTION.dateLabel} ·{" "}
+                  {FEATURED_REFLECTION.readTime}
                 </span>
               </div>
               <h2
