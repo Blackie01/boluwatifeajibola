@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import ActionText from "@/components/ActionText";
 import {
   FEATURED_REFLECTION,
   MORE_REFLECTIONS,
@@ -14,8 +13,6 @@ import {
 } from "./ricaData";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-
-type ContentTypeFilter = "all" | "reflections" | "resources";
 
 function ArrowRightIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -54,7 +51,6 @@ function CloseIcon({ className = "w-4 h-4" }: { className?: string }) {
 export default function RicaNotebookView() {
   const prefersReducedMotion = useReducedMotion();
 
-  const [typeFilter, setTypeFilter] = useState<ContentTypeFilter>("all");
   const [lensFilter, setLensFilter] = useState<RicaLensId | null>(null);
 
   const reflectionDialogRef = useRef<HTMLDialogElement>(null);
@@ -70,30 +66,36 @@ export default function RicaNotebookView() {
   >("idle");
   const [statusMessage, setStatusMessage] = useState("");
 
-  const showReflectionsSection = typeFilter !== "resources";
-  const showResourcesSection = typeFilter !== "reflections";
+  const activeLens = useMemo(
+    () =>
+      lensFilter
+        ? (RICA_LENSES.find((l) => l.id === lensFilter) ?? null)
+        : null,
+    [lensFilter],
+  );
 
   const showFeaturedReflection =
-    showReflectionsSection &&
-    (lensFilter === null || lensFilter === FEATURED_REFLECTION.lens);
+    lensFilter === null || lensFilter === FEATURED_REFLECTION.lens;
 
-  const filteredMoreReflections = MORE_REFLECTIONS.filter(
-    (item) => lensFilter === null || item.lens === lensFilter,
+  const filteredMoreReflections = useMemo(
+    () =>
+      lensFilter === null
+        ? MORE_REFLECTIONS
+        : MORE_REFLECTIONS.filter((item) => item.lens === lensFilter),
+    [lensFilter],
   );
 
-  const filteredResources = NOTEBOOK_RESOURCES.filter(
-    (res) => lensFilter === null || res.lenses.includes(lensFilter),
+  const filteredResources = useMemo(
+    () =>
+      lensFilter === null
+        ? NOTEBOOK_RESOURCES
+        : NOTEBOOK_RESOURCES.filter((res) => res.lenses.includes(lensFilter)),
+    [lensFilter],
   );
 
-  const totalVisibleCount =
-    (showFeaturedReflection ? 1 : 0) +
-    (showReflectionsSection ? filteredMoreReflections.length : 0) +
-    (showResourcesSection ? filteredResources.length : 0);
-
-  const hasActiveFilter = typeFilter !== "all" || lensFilter !== null;
+  const hasActiveFilter = lensFilter !== null;
 
   const resetFilters = () => {
-    setTypeFilter("all");
     setLensFilter(null);
   };
 
@@ -372,43 +374,26 @@ export default function RicaNotebookView() {
          ===================================================================== */}
       <section className="w-full bg-[#FAFAFA] text-[#0a0a0a] py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          {/* Dual-Axis Interactive Filter Bar */}
+          {/* Lens Interactive Filter Bar */}
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-10 mb-12 border-b border-black/[0.08]">
-            <div className="flex flex-wrap items-center gap-2.5">
-              {/* Type Group */}
-              <div
-                role="group"
-                aria-label="Filter by content type"
-                className="flex flex-wrap items-center gap-2"
+            <div
+              role="group"
+              aria-label="Filter Notebook by RICA lens"
+              className="flex flex-wrap items-center gap-2.5"
+            >
+              {/* All Button (Left of Divider) */}
+              <button
+                type="button"
+                aria-pressed={lensFilter === null}
+                onClick={resetFilters}
+                className={`min-h-[36px] px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a0a0a] ${
+                  lensFilter === null
+                    ? "bg-[#0C0C0C] text-white"
+                    : "bg-white text-[#444444] border border-black/12 hover:border-black/30 hover:text-[#0a0a0a]"
+                }`}
               >
-                {(
-                  [
-                    { id: "all", label: "All" },
-                    { id: "reflections", label: "Reflections" },
-                    { id: "resources", label: "Resources" },
-                  ] as const
-                ).map((item) => {
-                  const isSelected = typeFilter === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-pressed={isSelected}
-                      onClick={() => {
-                        setTypeFilter(item.id);
-                        if (item.id === "all") setLensFilter(null);
-                      }}
-                      className={`min-h-[36px] px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a0a0a] ${
-                        isSelected
-                          ? "bg-[#0C0C0C] text-white"
-                          : "bg-white text-[#444444] border border-black/12 hover:border-black/30 hover:text-[#0a0a0a]"
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  );
-                })}
-              </div>
+                All
+              </button>
 
               {/* Divider */}
               <span
@@ -416,12 +401,8 @@ export default function RicaNotebookView() {
                 className="hidden sm:inline-block w-[1px] h-5 bg-black/12 mx-1.5"
               />
 
-              {/* RICA Lens Filter Group */}
-              <div
-                role="group"
-                aria-label="Filter by RICA lens"
-                className="flex flex-wrap items-center gap-2"
-              >
+              {/* RICA Lens Filters (Right of Divider) */}
+              <div className="flex flex-wrap items-center gap-2">
                 {RICA_LENSES.map((lens) => {
                   const isSelected = lensFilter === lens.id;
                   return (
@@ -440,11 +421,6 @@ export default function RicaNotebookView() {
                           : "bg-white text-[#333333] border border-black/12 hover:border-black/30"
                       }`}
                     >
-                      {/* <span
-                        aria-hidden="true"
-                        className="w-2 h-2 rounded-full"
-                        style={{ backgroundColor: lens.accent }}
-                      /> */}
                       <span>{lens.name}</span>
                     </button>
                   );
@@ -452,18 +428,15 @@ export default function RicaNotebookView() {
               </div>
             </div>
 
-            {/* Live Count & Reset */}
+            {/* Reset Control */}
             <div className="flex items-center gap-4 text-xs font-mono text-[#666666]">
-              {/* <span aria-live="polite">
-                {totalVisibleCount} {totalVisibleCount === 1 ? "item" : "items"}
-              </span> */}
               {hasActiveFilter && (
                 <button
                   type="button"
                   onClick={resetFilters}
                   className="text-[#0a0a0a] underline underline-offset-4 hover:opacity-70 transition-opacity cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a0a0a] rounded-sm"
                 >
-                  Reset filters
+                  Reset filter
                 </button>
               )}
             </div>
@@ -473,7 +446,9 @@ export default function RicaNotebookView() {
           {showFeaturedReflection && (
             <motion.article
               {...revealUp(0)}
-              className="grid grid-cols-1 lg:grid-cols-12 rounded-sm overflow-hidden  shadow-[0_24px_64px_-28px_rgba(0,0,0,0.18)] mb-20"
+              className={`grid grid-cols-1 lg:grid-cols-12 rounded-sm overflow-hidden shadow-[0_24px_64px_-28px_rgba(0,0,0,0.18)] ${
+                filteredMoreReflections.length > 0 ? "mb-20" : ""
+              }`}
             >
               {/* Left Editorial Panel (Warm Ivory/Amber Tint) */}
               <div
@@ -559,23 +534,22 @@ export default function RicaNotebookView() {
 
                 <blockquote className="relative z-10 ">
                   <p
-                    className="text-2xl sm:text-3xl lg:text-[34px] leading-[1.18] tracking-[-0.028em] font-medium text-[#fff]"
+                    className="text-[20px] lg:text-[24px] leading-[1.18] tracking-[-0.028em] font-medium text-[#fff]"
                     style={{ fontFamily: "var(--font-outfit), sans-serif" }}
                   >
                     &ldquo;{FEATURED_REFLECTION.pullQuote}&rdquo;
                   </p>
                 </blockquote>
 
-                {/* <div className="relative z-10 mt-10 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/45 font-mono">
+                <div className="relative z-10 mt-10 pt-4 border-t border-white/10 flex items-center justify-end text-xs font-mono text-xs ">
                   <span>Bolu Ajibola</span>
-                  <span>The RICA Notebook</span>
-                </div> */}
+                </div>
               </div>
             </motion.article>
           )}
 
-          {/* More Reflections Grid */}
-          {showReflectionsSection && (
+          {/* More Reflections Grid (hidden when a lens like Impact only displays its featured banner) */}
+          {filteredMoreReflections.length > 0 && (
             <div>
               <div className="flex items-end justify-between gap-4 mb-8">
                 <div>
@@ -590,10 +564,10 @@ export default function RicaNotebookView() {
                   </h2>
                 </div>
 
-                {lensFilter !== null && (
+                {hasActiveFilter && (
                   <button
                     type="button"
-                    onClick={() => setLensFilter(null)}
+                    onClick={resetFilters}
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0a0a0a] hover:opacity-70 transition-opacity cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#0a0a0a] rounded-sm"
                   >
                     <span>View all</span>
@@ -602,96 +576,55 @@ export default function RicaNotebookView() {
                 )}
               </div>
 
-              {filteredMoreReflections.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-                  {filteredMoreReflections.map((item, idx) => (
-                    <motion.article
-                      key={item.id}
-                      {...revealUp(idx * 0.06)}
-                      className="group relative rounded-sm bg-white border border-black/[0.08] p-7 flex flex-col justify-between min-h-[240px] overflow-hidden transition-all duration-300 hover:border-black/20 hover:shadow-[0_18px_44px_-24px_rgba(0,0,0,0.12)]"
-                    >
-                      {/* Top Color-Coded Bar */}
-                      {/* <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
-                        style={{ backgroundColor: item.accent }}
-                      /> */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+                {filteredMoreReflections.map((item, idx) => (
+                  <motion.article
+                    key={item.id}
+                    initial={
+                      prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }
+                    }
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: prefersReducedMotion ? 0 : 0.45,
+                      delay: idx * 0.05,
+                      ease: EASE,
+                    }}
+                    className="group relative rounded-sm bg-white border border-black/[0.08] p-7 flex flex-col justify-between min-h-[240px] overflow-hidden transition-all duration-300 hover:border-black/20 hover:shadow-[0_18px_44px_-24px_rgba(0,0,0,0.12)]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-5">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAFAFA] border border-black/[0.08] font-mono text-[10px] uppercase tracking-[0.18em] text-[#333333]">
+                          {item.lensLabel}
+                        </span>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#888888]">
+                          {item.readTime}
+                        </span>
+                      </div>
 
-                      <div>
-                        <div className="flex items-center justify-between gap-2 mb-5">
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAFAFA] border border-black/[0.08] font-mono text-[10px] uppercase tracking-[0.18em] text-[#333333]">
-                            {/* <span
-                              aria-hidden="true"
-                              className="w-1.5 h-1.5 rounded-full"
-                              style={{ backgroundColor: item.accent }}
-                            /> */}
-                            {item.lensLabel}
-                          </span>
-                          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#888888]">
-                            {item.readTime}
-                          </span>
-                        </div>
+                      <h3
+                        className="text-xl leading-snug tracking-[-0.02em] font-medium text-[#0a0a0a] mb-3"
+                        style={{
+                          fontFamily: "var(--font-outfit), sans-serif",
+                        }}
+                      >
+                        {item.title}
+                      </h3>
 
-                        <h3
-                          className="text-xl leading-snug tracking-[-0.02em] font-medium text-[#0a0a0a] mb-3"
-                          style={{
-                            fontFamily: "var(--font-outfit), sans-serif",
-                          }}
-                        >
-                          {item.title}
-                        </h3>
-
+                      {item.summary.trim().length > 0 && (
                         <p className="text-sm text-[#555555] font-light leading-relaxed">
                           {item.summary}
                         </p>
-                      </div>
+                      )}
+                    </div>
 
-                      <div className="mt-7 pt-4 border-t border-black/[0.06] flex items-center justify-between">
-                        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#777777]">
-                          Coming soon
-                        </span>
-                        {/* <span
-                          aria-hidden="true"
-                          className="w-1.5 h-1.5 rounded-full opacity-75"
-                          style={{ backgroundColor: item.accent }}
-                        /> */}
-                      </div>
-                    </motion.article>
-                  ))}
-                </div>
-              ) : (
-                <div className="rounded-2xl border border-dashed border-black/15 bg-white/70 p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                  <p className="text-sm text-[#555555] font-light">
-                    The featured Impact reflection is shown above. More
-                    reflections across all four lenses are on the way.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setLensFilter(null)}
-                    className="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2 rounded-full bg-[#0C0C0C] text-white text-xs font-medium hover:bg-[#222222] transition-colors cursor-pointer"
-                  >
-                    <span>Show all lenses</span>
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* If Resources-only filter is active, hint gently down to resources */}
-          {!showReflectionsSection && (
-            <div className="flex items-center justify-between gap-4 text-sm text-[#555555] font-light">
-              <p>
-                Showing{" "}
-                <span className="text-[#0a0a0a] font-medium">Resources</span>{" "}
-                below.
-              </p>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="font-mono text-xs uppercase tracking-[0.16em] text-[#0a0a0a] underline underline-offset-4 cursor-pointer"
-              >
-                Show reflections too
-              </button>
+                    <div className="mt-7 pt-4 border-t border-black/[0.06] flex items-center justify-between">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#777777]">
+                        Coming soon
+                      </span>
+                    </div>
+                  </motion.article>
+                ))}
+              </div>
             </div>
           )}
         </div>
@@ -700,131 +633,116 @@ export default function RicaNotebookView() {
       {/* =====================================================================
           SECTION 3: TAKE AWAY AND USE — PRACTICAL RESOURCES (DARK OBSIDIAN)
          ===================================================================== */}
-      {showResourcesSection && (
-        <section
-          id="practical-resources"
-          className="w-full bg-[#0C0C0C] text-white py-24 md:py-32 border-t border-white/[0.08]"
-        >
-          <div className="max-w-7xl mx-auto px-6 md:px-12">
-            {/* Header */}
-            <motion.div
-              {...revealUp(0)}
-              className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14"
-            >
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#fff] mb-3">
-                  Take Away and Use
-                </p>
-                <h2
-                  className="text-3xl sm:text-4xl md:text-[44px] leading-[1.08] tracking-[-0.03em] font-medium text-white"
-                  style={{ fontFamily: "var(--font-outfit), sans-serif" }}
-                >
-                  Practical resources
-                </h2>
-              </div>
-
-              <p className="text-sm sm:text-base text-[#a0a0a0] font-light max-w-md">
-                Concise guides, checklists, and curated reading lists built for
-                immediate application in research, policy, and creative work.
+      <section
+        id="practical-resources"
+        className="w-full bg-[#0C0C0C] text-white py-24 md:py-32 border-t border-white/[0.08]"
+      >
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          {/* Header */}
+          <motion.div
+            {...revealUp(0)}
+            className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14"
+          >
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#fff] mb-3">
+                Take Away and Use
               </p>
-            </motion.div>
+              <h2
+                className="text-3xl sm:text-4xl md:text-[44px] leading-[1.08] tracking-[-0.03em] font-medium text-white"
+                style={{ fontFamily: "var(--font-outfit), sans-serif" }}
+              >
+                Practical resources
+              </h2>
+            </div>
 
-            {/* 3-Column Architectural Resource Cards */}
-            {filteredResources.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-                {filteredResources.map((resource, idx) => (
-                  <motion.article
-                    key={resource.id}
-                    {...revealUp(idx * 0.07)}
-                    className="group relative rounded-2xl bg-[#121212] border border-white/[0.09] p-7 sm:p-8 flex flex-col justify-between min-h-[250px] overflow-hidden transition-all duration-400 hover:border-white/25 hover:bg-[#151515]"
-                  >
-                    {/* Top specular highlight */}
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 h-[1px] opacity-30 group-hover:opacity-100 transition-opacity duration-500"
-                      style={{
-                        background:
-                          "linear-gradient(90deg, transparent 5%, rgba(212,175,55,0.6) 50%, transparent 95%)",
-                      }}
-                    />
+            <p className="text-sm sm:text-base text-[#a0a0a0] font-light max-w-md">
+              Concise guides, checklists, and curated reading lists built for
+              immediate application in research, policy, and creative work.
+            </p>
+          </motion.div>
 
-                    <div>
-                      {/* Kind Badge + Status */}
-                      <div className="flex items-center justify-between gap-3 mb-6">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#fff]/30 bg-[#fff]/10 font-mono text-[10px] uppercase tracking-[0.18em] text-white/35">
-                          {resource.kind}
-                        </span>
+          {/* 3-Column Architectural Resource Cards */}
+          {filteredResources.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+              {filteredResources.map((resource, idx) => (
+                <motion.article
+                  key={resource.id}
+                  initial={
+                    prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }
+                  }
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.45,
+                    delay: idx * 0.05,
+                    ease: EASE,
+                  }}
+                  className="group relative rounded-2xl bg-[#121212] border border-white/[0.09] p-7 sm:p-8 flex flex-col justify-between min-h-[250px] overflow-hidden transition-all duration-400 hover:border-white/25 hover:bg-[#151515]"
+                >
+                  {/* Top specular highlight */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[1px] opacity-30 group-hover:opacity-100 transition-opacity duration-500"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, transparent 5%, rgba(212,175,55,0.6) 50%, transparent 95%)",
+                    }}
+                  />
 
-                        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">
-                          Coming soon
-                        </span>
-                      </div>
+                  <div>
+                    {/* Kind Badge + Status */}
+                    <div className="flex items-center justify-between gap-3 mb-6">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#fff]/30 bg-[#fff]/10 font-mono text-[10px] uppercase tracking-[0.18em] text-white/35">
+                        {resource.kind}
+                      </span>
 
-                      <h3
-                        className="text-xl sm:text-[22px] leading-snug tracking-[-0.02em] font-medium text-white mb-3"
-                        style={{
-                          fontFamily: "var(--font-outfit), sans-serif",
-                        }}
-                      >
-                        {resource.title}
-                      </h3>
-
-                      <p className="text-sm text-[#a0a0a0] font-light leading-relaxed">
-                        {resource.summary}
-                      </p>
-                    </div>
-
-                    {/* Footer Action */}
-                    <div className="mt-8 pt-5 border-t border-white/[0.08] flex items-center justify-between gap-4">
-                      <button
-                        type="button"
-                        onClick={() => openResourceDialog(resource)}
-                        className="group/btn inline-flex items-center gap-2 min-h-[36px] text-sm font-medium text-white hover:text-[#e5c76b] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white rounded-sm"
-                      >
-                        <span className="underline decoration-white/30 underline-offset-4 group-hover/btn:decoration-[#e5c76b]">
-                          {resource.actionLabel}
-                        </span>
-                        <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-                      </button>
-
-                      {/* Lens indicator dots */}
-                      {/* <span
-                        aria-hidden="true"
-                        className="flex items-center gap-1.5"
-                      >
-                        {resource.lenses.map((lensId) => {
-                          const lens = RICA_LENSES.find((l) => l.id === lensId);
-                          if (!lens) return null;
-                          return (
-                            <span
-                              key={lensId}
-                              className="w-1.5 h-1.5 rounded-full opacity-75"
-                              style={{ backgroundColor: lens.accent }}
-                            />
-                          );
-                        })}
+                      {/* <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">
+                        Coming soon
                       </span> */}
                     </div>
-                  </motion.article>
-                ))}
-              </div>
-            ) : (
-              <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <p className="text-sm text-[#a0a0a0] font-light">
-                  No resources match that lens filter yet.
-                </p>
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2 rounded-full bg-white text-[#0C0C0C] text-xs font-medium cursor-pointer"
-                >
-                  <span>Show all resources</span>
-                </button>
-              </div>
-            )}
-          </div>
-        </section>
-      )}
+
+                    <h3
+                      className="text-xl sm:text-[22px] leading-snug tracking-[-0.02em] font-medium text-white mb-3"
+                      style={{
+                        fontFamily: "var(--font-outfit), sans-serif",
+                      }}
+                    >
+                      {resource.title}
+                    </h3>
+
+                    <p className="text-sm text-[#a0a0a0] font-light leading-relaxed">
+                      {resource.summary}
+                    </p>
+                  </div>
+
+                  {/* Footer info */}
+                  <div className="mt-8 pt-5 border-t border-white/[0.08] flex items-center justify-between gap-4">
+                    <p
+                      className="group/btn inline-flex items-center gap-2 min-h-[36px] text-sm font-medium text-white  transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white rounded-sm"
+                    >
+                      <span className="decoration-white/30  group-hover/btn:decoration-[#e5c76b]">
+                        Coming soon
+                      </span>
+                    </p>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-sm border border-dashed border-white/15 bg-white/[0.02] p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <p className="text-sm text-[#a0a0a0] font-light">
+                No {activeLens?.name ?? ""} resources published yet.
+              </p>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2 rounded-sm bg-white text-[#0C0C0C] text-xs font-medium cursor-pointer"
+              >
+                <span>Show all resources</span>
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* =====================================================================
           SECTION 4: FROM THE IDEAS FORUM CALLOUT BANNER (LIGHT #FAFAFA)
@@ -1028,45 +946,28 @@ export default function RicaNotebookView() {
             </button>
           </div>
 
-          <blockquote className="rounded-xl border border-[#F5B26B]/25 bg-[#F5B26B]/[0.06] px-5 py-4 mb-6">
-            <p
-              className="text-lg sm:text-xl text-[#F5B26B] font-medium leading-snug"
-              style={{ fontFamily: "var(--font-outfit), sans-serif" }}
-            >
-              &ldquo;{FEATURED_REFLECTION.pullQuote}&rdquo;
-            </p>
-          </blockquote>
-
           <div className="space-y-4 text-sm sm:text-[15px] text-[#b5b5b5] font-light leading-relaxed mb-8">
             {FEATURED_REFLECTION.previewParagraphs?.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
           </div>
 
-          <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-            <span className="font-mono text-[11px] text-white/40">
-              Full essay publishes with the platform launch.
-            </span>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={closeReflectionDialog}
-                className="min-h-[42px] px-4 py-2 rounded-full border border-white/15 text-sm text-white/80 hover:text-white hover:border-white/30 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                Close
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  closeReflectionDialog();
-                  scrollToSection("notebook-updates");
-                }}
-                className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-full bg-white text-[#0C0C0C] text-sm font-medium hover:bg-[#eaeaea] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <span>Get notified</span>
-                <ArrowRightIcon className="w-4 h-4" />
-              </button>
-            </div>
+          <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-end gap-3">
+            <button
+              type="button"
+              onClick={closeReflectionDialog}
+              className="min-h-[42px] px-4 py-2 rounded-sm border border-white/15 text-sm text-white/80 hover:text-white hover:border-white/30 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Close
+            </button>
+            <Link
+              href={`/rica-platform/notebook/reflections/${FEATURED_REFLECTION.id}`}
+              onClick={closeReflectionDialog}
+              className="group inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-sm bg-white text-[#0C0C0C] text-sm font-medium hover:bg-[#eaeaea] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <span>Continue reading</span>
+              <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </Link>
           </div>
         </div>
       </dialog>

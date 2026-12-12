@@ -3,9 +3,16 @@
 import React from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { RICA_LENSES } from "./ricaData";
+import { RICA_LENSES, type RicaLensId } from "./ricaData";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+
+const SNAPSHOT_LENS_COLORS: Record<RicaLensId, string> = {
+  research: "#ba8852",
+  impact: "#ba8852",
+  creativity: "#ba8852",
+  activism: "#ba8852",
+};
 
 function ArrowRightIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -27,7 +34,7 @@ function ArrowRightIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 const SNAPSHOT_LINKS = [
   {
-    eyebrow: "Conversations & Exchange",
+    eyebrow: "",
     title: "RICA Ideas Forum",
     description:
       "Live and recorded discussions bringing researchers, practitioners, policymakers and creatives together.",
@@ -35,7 +42,7 @@ const SNAPSHOT_LINKS = [
     accent: "#93ADFF",
   },
   {
-    eyebrow: "Reflections & Resources",
+    eyebrow: "",
     title: "The RICA Notebook",
     description:
       "Reflections, notes and practical tools for translating research into impact and ideas to change.",
@@ -66,7 +73,7 @@ export default function RicaPlatformSnapshot() {
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-28 -right-24 w-80 h-80 rounded-full opacity-20 blur-[100px]"
-            style={{ backgroundColor: "#93ADFF" }}
+            style={{ backgroundColor: "#F5B26B" }}
           />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12">
@@ -95,7 +102,9 @@ export default function RicaPlatformSnapshot() {
                           ·
                         </span>
                       )}
-                      <span style={{ color: lens.accent }}>{lens.name}</span>
+                      <span style={{ color: SNAPSHOT_LENS_COLORS[lens.id] }}>
+                        {lens.name}
+                      </span>
                     </React.Fragment>
                   ))}
                 </p>
@@ -131,12 +140,12 @@ export default function RicaPlatformSnapshot() {
                   href={item.href}
                   className="group flex-1 p-8 sm:p-10 flex flex-col justify-center hover:bg-white/[0.03] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-white"
                 >
-                  <span
+                  {/* <span
                     className="font-mono text-[10px] uppercase tracking-[0.2em] mb-3"
                     style={{ color: item.accent }}
                   >
                     {item.eyebrow}
-                  </span>
+                  </span> */}
 
                   <div className="flex items-center justify-between gap-4 mb-2.5">
                     <h3

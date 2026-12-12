@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { poems } from "@/utils/poemData";
 import { researchPapersData } from "@/utils/researchPapers";
+import { reflections } from "@/utils/ricaReflectionsData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://boluajibola.com";
@@ -80,6 +81,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/rica-platform/notebook/reflections`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/work-with-me`,
       lastModified: new Date(),
       changeFrequency: "monthly",
@@ -130,5 +137,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }))
   );
 
-  return [...staticRoutes, ...poemRoutes, ...paperRoutes];
+  // Dynamic RICA Notebook reflection routes
+  const reflectionRoutes: MetadataRoute.Sitemap = reflections.map(
+    (reflection) => ({
+      url: `${baseUrl}/rica-platform/notebook/reflections/${reflection.id}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })
+  );
+
+  return [...staticRoutes, ...poemRoutes, ...paperRoutes, ...reflectionRoutes];
 }

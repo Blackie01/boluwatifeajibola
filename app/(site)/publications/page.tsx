@@ -1,7 +1,6 @@
 'use client'
 import React from 'react';
 import { motion } from 'framer-motion';
-import Link from 'next/link';
 import PageTitle from '@/components/PageTitle';
 
 const allPublications = [
@@ -35,8 +34,14 @@ const allPublications = [
     ]
   },
   {
-    category: "Development, Public Policy and Climate Governance",
+    category: "Development, Public Policy and Governance",
     items: [
+      {
+        title: "“What works” to make a safer town centre? Evidence for neighbourhood policing practice in England and Wales ",
+        source: "Rapid Evidence Assessment commissioned by the National Police Chiefs’ Council (NPCC).",
+        linkText: "Read publication",
+        href: "https://doi.org/10.15124/yao-mqfg-kj24"
+      },
       {
         title: "Nigeria’s Just Transition: Climate Ambition, Labour Agency, and Uneven Participation ",
         source: "Leeds Business School/Hans Böckler Foundation. ",
@@ -47,7 +52,13 @@ const allPublications = [
         title: "Examples of Just Transition Initiatives from across the globe ",
         source: "Policy note prepared for the UK Government’s Clean Energy Jobs Office. ",
         linkText: "Read publication",
-        href: "https://1drv.ms/b/c/0ad17e1d8c9278d2/IQDTPEEA86-yQ5nmChi6yz1eAeItxwbmR5vGkTz7mbljX7Y?e=hCrocT"
+        href: "/files/Policy-Insights-Just-Transition-Initiatives-from-across-the-globe.pdf"
+      },
+      {
+        title: "Labour and Just Transition in Nigeria: Between Fragmentation and Multi-Level Coordination",
+        source: "Nigeria Case Report / Leeds Business School/Hans Böckler Foundation.",
+        linkText: "Read publication",
+        href: "https://justtransition.leeds.ac.uk/wp-content/uploads/sites/169/2026/11/JT-COUNTRY-REPORT_NIGERIA_FINAL-2.pdf "
       }
     ]
   },
@@ -157,15 +168,21 @@ export default function PublicationsPage() {
                             </div>
                             
                             {item.linkText && (
-                              <Link target='_blank' href={item.href || "#"} className="inline-flex items-center gap-2 text-[#d4af37] hover:text-white transition-colors duration-300 text-[15px] group/link">
+                              <a
+                                target="_blank"
+                                rel={item.href?.startsWith("http") ? "noopener noreferrer" : undefined}
+                                href={item.href || "#"}
+                                className="inline-flex items-center gap-2 text-[#d4af37] hover:text-white transition-colors duration-300 text-[15px] group/link"
+                              >
                                 {item.linkText}
-                                <svg 
-                                  className="transform transition-transform duration-300 group-hover/link:translate-x-1" 
+                                <svg
+                                  aria-hidden="true"
+                                  className="transform transition-transform duration-300 group-hover/link:translate-x-1"
                                   width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
                                 >
                                   <path d="M5 12h14M12 5l7 7-7 7"/>
                                 </svg>
-                              </Link>
+                              </a>
                             )}
                           </motion.div>
                         ))}

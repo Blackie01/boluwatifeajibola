@@ -150,14 +150,16 @@ export default function RicaPlatformView() {
 
         className="relative w-full min-h-[78svh] sm:min-h-[84svh] bg-[#0C0C0C] text-white pt-32 sm:pt-36 md:pt-44 pb-24 md:pb-32 flex items-center justify-center overflow-hidden"
       >
-        {/* Subtle centered radial ambient glow (intensifies gently on hover or lens focus) */}
+        {/* Subtle centered radial ambient glow (warms to soft #F5B26B amber when swarm triggers) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[520px] md:w-[680px] h-[340px] sm:h-[420px] rounded-full blur-[130px] transition-all duration-700"
           style={{
             backgroundColor: activeLens
               ? activeLens.glow
-              : "rgba(255, 255, 255, 0.05)",
+              : isHeroHovered
+                ? "rgba(245, 178, 107, 0.22)"
+                : "rgba(255, 255, 255, 0.05)",
             opacity: isHeroHovered || activeLens ? 1 : 0.45,
           }}
         />
@@ -165,7 +167,7 @@ export default function RicaPlatformView() {
         {/* Responsive Magnetic Swarm of Dots: spread at rest, converges inward on hero hover */}
         <HeroDotSwarm
           converged={isHeroHovered}
-          accentHex={activeLens?.accent ?? null}
+          accentHex={activeLens?.accent ?? (isHeroHovered ? "#F5B26B" : null)}
         />
 
         <div 
@@ -202,7 +204,7 @@ export default function RicaPlatformView() {
             </motion.h1>
 
             {/* Four Lenses Sub-line */}
-            <motion.p
+            {/* <motion.p
               {...fadeUp(0.16)}
               className="flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3.5 gap-y-1 text-sm sm:text-base md:text-lg font-medium tracking-[0.01em] mb-7 sm:mb-8"
               style={{ fontFamily: "var(--font-outfit), sans-serif" }}
@@ -235,7 +237,7 @@ export default function RicaPlatformView() {
                   </React.Fragment>
                 );
               })}
-            </motion.p>
+            </motion.p> */}
 
             {/* Value Proposition Copy */}
             <motion.p
@@ -268,7 +270,7 @@ export default function RicaPlatformView() {
               >
                 <span>Join the launch event</span>
               </button> */}
-              <ActionText text="Join the launch event"/>
+              {/* <ActionText text="Join the launch event"/> */}
             </motion.div>
           </div>
         </div>
@@ -364,7 +366,7 @@ export default function RicaPlatformView() {
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-25 group-hover:opacity-45 transition-opacity duration-700 blur-[90px]"
-                style={{ backgroundColor: "#93ADFF" }}
+                style={{ backgroundColor: "#F5B26B" }}
               />
 
               <div className="relative z-10">
@@ -432,7 +434,16 @@ export default function RicaPlatformView() {
                   <span>Enter the Ideas Forum</span>
                   <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link> */}
-                <ActionText text="Enter the Ideas Forum" href="/rica-platform/ideas-forum"/>
+                {/* <ActionText text="Enter the Ideas Forum" href="/rica-platform/ideas-forum"/> */}
+                <Link
+                href={"/rica-platform/ideas-forum"}
+                      className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-sm bg-white text-[#0C0C0C] text-sm font-medium hover:bg-[#eaeaea] disabled:opacity-60 transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-0"
+                    >
+                      <span>
+                        Enter the Ideas Forum
+                      </span>
+                      <ArrowRightIcon className="w-4 h-4" />
+                    </Link>
                 <span
                   aria-hidden="true"
                   className="hidden sm:inline font-mono text-[11px] text-white/30"
@@ -510,7 +521,16 @@ export default function RicaPlatformView() {
                   <span>Open the Notebook</span>
                   <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link> */}
-                <ActionText text="Open the Notebook" href="/rica-platform/notebook"/>
+                {/* <ActionText text="Open the Notebook" href="/rica-platform/notebook"/> */}
+                 <Link
+                href={"/rica-platform/notebook"}
+                      className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-sm bg-white text-[#0C0C0C] text-sm font-medium hover:bg-[#eaeaea] disabled:opacity-60 transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-0"
+                    >
+                      <span>
+                        Open the Notebook
+                      </span>
+                      <ArrowRightIcon className="w-4 h-4" />
+                    </Link>
                 <span
                   aria-hidden="true"
                   className="hidden sm:inline font-mono text-[11px] text-white/30"

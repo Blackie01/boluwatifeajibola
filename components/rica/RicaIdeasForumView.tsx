@@ -387,7 +387,7 @@ export default function RicaIdeasForumView() {
               <p className="text-base sm:text-[17px] text-[#444444] leading-[1.75] font-light">
                 What happens when different ways of knowing, thinking and doing
                 come into conversation? The Forum engages and hosts researchers,
-                practitioners, policymakers, creatives and civic actors to
+                practitioners, policymakers, creatives, civic actors, and entrepreneurs to
                 explore knowledge creation, the evolution of ideas, and what it
                 takes for these to create change.
               </p>
@@ -406,7 +406,7 @@ export default function RicaIdeasForumView() {
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-25 blur-[90px]"
-              style={{ backgroundColor: "#93ADFF" }}
+              style={{ backgroundColor: "#F5B26B" }}
             />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch">
@@ -588,13 +588,15 @@ export default function RicaIdeasForumView() {
           {/* Closing Editorial Manifesto */}
           <motion.div
             {...revealUp(0.14)}
-            className="max-w-2xl border-l-2 border-[#0a0a0a] pl-6 py-1"
+            className="max-w-2xl"
           >
-            <p className="text-base sm:text-[17px] text-[#333333] leading-[1.7] font-light">
+                         <div className="p-5 rounded-none bg-black/[0.03]  border-black/80 flex flex-col gap-1.5">
+                <p className="text-sm md:text-[15px] font-medium text-[#222] leading-relaxed">
               Our ideas and attempts to shape the world should begin to speak to
               each other. They should begin to escape from the archives and the
               recycle bins, and get the credits that they deserve.
             </p>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -765,8 +767,8 @@ export default function RicaIdeasForumView() {
                     We will continue to take up questions from research,
                     practice, policy, creative expression and public life,
                     shaped by the people who take part. Researchers, students,
-                    practitioners, policymakers, creatives and community
-                    organisers are all welcome.
+                    practitioners, policymakers, creatives, community
+                    organisers, and entrepreneurs are all welcome.
                   </p>
                 </div>
 

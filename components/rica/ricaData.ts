@@ -23,9 +23,9 @@ export const RICA_LENSES: RicaLens[] = [
     description:
       "Investigating and understanding the problems and possibilities around us.",
     domain: "Inquiry & Evidence",
-    accent: "#93ADFF",
-    glow: "rgba(147, 173, 255, 0.22)",
-    borderTint: "rgba(147, 173, 255, 0.42)",
+    accent: "#F5B26B",
+    glow: "rgba(245, 178, 107, 0.22)",
+    borderTint: "rgba(245, 178, 107, 0.42)",
   },
   {
     id: "impact",
@@ -49,9 +49,9 @@ export const RICA_LENSES: RicaLens[] = [
     description:
       "Imagining alternatives through art, innovation and experiment.",
     domain: "Story & Experiment",
-    accent: "#C9A4FF",
-    glow: "rgba(201, 164, 255, 0.22)",
-    borderTint: "rgba(201, 164, 255, 0.42)",
+    accent: "#F5B26B",
+    glow: "rgba(245, 178, 107, 0.22)",
+    borderTint: "rgba(245, 178, 107, 0.42)",
   },
   {
     id: "activism",
@@ -62,9 +62,9 @@ export const RICA_LENSES: RicaLens[] = [
     description:
       "Questioning systems and exploring collective efforts to change them.",
     domain: "Collective Action",
-    accent: "#FF8DA1",
-    glow: "rgba(255, 141, 161, 0.22)",
-    borderTint: "rgba(255, 141, 161, 0.42)",
+    accent: "#F5B26B",
+    glow: "rgba(245, 178, 107, 0.22)",
+    borderTint: "rgba(245, 178, 107, 0.42)",
   },
 ];
 
@@ -77,10 +77,11 @@ export const RICA_LAUNCH_EVENT = {
 };
 
 export const RICA_FORUM_VOICES = [
-  { label: "Researchers", color: "#93ADFF" },
+  { label: "Researchers", color: "#F5B26B" },
   { label: "Practitioners", color: "#F5B26B" },
-  { label: "Creatives", color: "#C9A4FF" },
-  { label: "Policymakers", color: "#FF8DA1" },
+  { label: "Creatives", color: "#F5B26B" },
+  { label: "Policymakers", color: "#F5B26B" },
+  { label: "Entrepreneurs", color: "#F5B26B" },
 ];
 
 export interface ForumQualifier {
@@ -242,23 +243,23 @@ export interface NotebookResource {
 }
 
 export const FEATURED_REFLECTION: NotebookReflection = {
-  id: "research-impact-uncertain-times",
+  id: "how-do-you-create-research-impact-in-uncertain-times",
   lens: "impact",
   lensLabel: "Impact",
   accent: "#F5B26B",
   title: "How do you create research impact in uncertain times?",
   summary:
-    "Reflections on navigating shifting funding landscapes, institutional constraints, and public urgency without losing sight of why ideas matter.",
+    "Whether as a box to tick, a section to complete in a funding application, a means or an end, ‘impact’ has a way of presenting itself.",
   dateLabel: "December 2026",
   readTime: "4 min read",
   status: "published",
   featured: true,
   pullQuote:
-    "The future is taking shape while we are still discussing what it might look like.",
+    "The future stares us in the face. It presents questions that research can help us understand, and choices that evidence can guide us through. ",
   previewParagraphs: [
-    "Research impact rarely follows a linear pathway from publication to policy. In moments of economic, political, and institutional uncertainty, the gap between knowing something rigorously and seeing it inform real decisions can feel wider than ever.",
-    "Yet uncertainty does not suspend the need for credible evidence, imaginative framing, and sustained collaboration. Instead, it asks us to rethink how ideas travel — from closed seminars into living conversations with practitioners, policymakers, creatives, and communities.",
-    "This opening reflection in The RICA Notebook explores practical habits for keeping research credible, communicable, adaptable, and genuinely useful when conditions are in motion.",
+    "Whether as a box to tick, a section to complete in a funding application, a means or an end, ‘impact’ has a way of presenting itself.",
+    "Years invested in understanding societal problems, gathering evidence and imagining alternatives often reflect a quest for change. From posing questions to developing methodologies of inquiry, researchers work towards something: a contribution to how certain phenomena are understood, or an outcome with measurable, tangible benefits. For me, this possibility sits at the heart of impact: that what we learn might help someone live, act or think differently.",
+    "Yet we live in interesting times, when the world in which we hope to make that difference keeps evolving.",
   ],
 };
 
@@ -268,7 +269,7 @@ export const MORE_REFLECTIONS: NotebookReflection[] = [
     lens: "research",
     lensLabel: "Research",
     accent: "#93ADFF",
-    title: "'Who research help?' Prevailing assumptions about the value and future of academic research.",
+    title: '"Who research epp?" Prevailing assumptions about the value and future of academic research.',
     summary:
       "",
     dateLabel: "Forthcoming",
