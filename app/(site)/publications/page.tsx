@@ -35,7 +35,7 @@ const allPublications = [
     ]
   },
   {
-    category: "Development, Public Policy and Governance",
+    category: "Development, Public Policy and Climate Governance",
     items: [
       {
         title: "Nigeria’s Just Transition: Climate Ambition, Labour Agency, and Uneven Participation ",
