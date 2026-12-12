@@ -43,7 +43,7 @@ export default function AboutSnippet() {
 
   const aboutText = `What distinguishes me from the typical researcher, consultant, or R&D professional is not simply that I work across these different spaces. It is that I know how to connect them.
 
-I understand research from the inside because I produce it. I understand research development because I support proposals, funding pipelines, partnerships, and institutional strategy. I understand impact because I help evidence become useful beyond academia. And I understand audiences because I have spent years communicating through stages, music, poetry, panels, and public events.
+My perspective is shaped by experience across different sides of research and engagement. As a researcher, I understand the process of producing knowledge. Through my professional work, I have gained experience in research development, funding, partnerships, and institutional strategy, as well as the challenges of making research useful beyond academia. My years in music, poetry, public speaking, and event hosting have also sharpened my ability to connect with people, communicate ideas, and engage different audiences.
 
 That is my edge. Turning ideas into public value and social change.
 Bridging research, impact, creativity and activism (RICA).
