@@ -24,8 +24,8 @@ const MENU_ITEMS = [
     name: "resources",
     href: "",
     children: [
-      { name: "Conference Papers", href: "/conference-papers" },
       { name: "Publications", href: "/publications" },
+      { name: "Conference Papers", href: "/conference-papers" },
       { name: "Poetry", href: "/creative-practice/poems" },
     ],
   },

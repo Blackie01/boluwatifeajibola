@@ -1,4 +1,8 @@
 export const galleryImages = [
+  "https://github.com/user-attachments/assets/c19fd497-5f5a-4225-bc25-c516fd1e7bcf",
+  "https://github.com/user-attachments/assets/bb92e51f-64d7-4d48-b281-13397169bad3",
+  "https://github.com/user-attachments/assets/edf24740-aa72-4045-987a-7c3ef118042e",
+  
   "https://github.com/user-attachments/assets/c32b3830-da65-4051-935a-a8977fa0fb44",
   "https://github.com/user-attachments/assets/413ae969-6cc5-4eb8-9dbc-daa30dc4d815",
   "https://github.com/user-attachments/assets/4dd2ea5d-dc6a-4819-bb4c-8def5557bef6",

@@ -16,6 +16,7 @@ const orgLogos = [
   "/org-logos/hans.jpeg",
   "/org-logos/Taiwan Foundation for Democracy TFD.png",
   "/org-logos/Political Studies Association Early Career Network PSA ECN.webp",
+  "/org-logos/NPCC.png"
 ];
 
 // 12 logos.

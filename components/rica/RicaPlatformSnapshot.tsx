@@ -99,9 +99,10 @@ export default function RicaPlatformSnapshot() {
                 </p>
 
                 <p className="text-[#a0a0a0] text-base sm:text-[17px] font-light leading-relaxed max-w-xl mb-10">
-                  Conversations, reflections and practical resources on how
-                  ideas develop, what happens when different kinds of knowledge
-                  interact, and how ideas become change.
+                  The RICA Platform brings together conversations, reflections and practical resources at the intersection of Research, Impact, Creativity and Activism. 
+</p>
+<p className="text-[#a0a0a0] text-base sm:text-[17px] font-light leading-relaxed max-w-xl mb-10">
+It is a growing space for exploring how ideas develop, how the convergence of multidisciplinary knowledge can create possibilities, and how these ideas can translate to change. 
                 </p>
               </div>
 

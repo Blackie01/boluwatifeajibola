@@ -13,6 +13,7 @@ const phrases = [
   "LSE Firoz & Najma Lalji Scholar",
   "Award-Winning Creative",
   "Speaker & Facilitator",
+  "Convener, RICA Ideas Forum",
 ];
 
 function RevealText() {
