@@ -192,35 +192,50 @@ export default function RicaPlatformView() {
               </span>
             </motion.div> */}
 
-            {/* Four Big Words — Horizontal on md+, balanced 2×2 on mobile */}
+            {/* Main White Display Heading */}
             <motion.h1
-              {...fadeUp(0.12)}
-              className="flex flex-wrap md:flex-nowrap items-baseline justify-center max-w-[360px] sm:max-w-[520px] md:max-w-none gap-x-3 sm:gap-x-4 lg:gap-x-5 gap-y-1.5 text-[32px] sm:text-[42px] md:text-[clamp(2rem,4.1vw,4rem)] font-medium leading-[1.08] tracking-[-0.035em] mb-6 sm:mb-7"
+              {...fadeUp(0.1)}
+              className="text-[44px] sm:text-[60px] lg:text-[72px] font-medium leading-[1.04] tracking-[-0.036em] text-white mb-4 sm:mb-5"
               style={{ fontFamily: "var(--font-outfit), sans-serif" }}
             >
-              {RICA_LENSES.map((lens) => {
+              The RICA Platform
+            </motion.h1>
+
+            {/* Four Lenses Sub-line */}
+            <motion.p
+              {...fadeUp(0.16)}
+              className="flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3.5 gap-y-1 text-sm sm:text-base md:text-lg font-medium tracking-[0.01em] mb-7 sm:mb-8"
+              style={{ fontFamily: "var(--font-outfit), sans-serif" }}
+            >
+              {RICA_LENSES.map((lens, idx) => {
                 const isDimmed = hoveredLens !== null && hoveredLens !== lens.id;
                 const isFocused = hoveredLens === lens.id;
                 return (
-                  <span
-                    key={lens.id}
-                    onMouseEnter={() => setHoveredLens(lens.id)}
-                    onMouseLeave={() => setHoveredLens(null)}
-                    className="inline-block whitespace-nowrap cursor-default transition-all duration-300"
-                    style={{
-                      color: lens.accent,
-                      opacity: isDimmed ? 0.38 : 1,
-                      transform:
-                        isFocused && !prefersReducedMotion
-                          ? "translateY(-3px)"
-                          : "translateY(0px)",
-                    }}
-                  >
-                    {lens.name}.
-                  </span>
+                  <React.Fragment key={lens.id}>
+                    {idx > 0 && (
+                      <span aria-hidden="true" className="text-white/25 select-none">
+                        ·
+                      </span>
+                    )}
+                    <span
+                      onMouseEnter={() => setHoveredLens(lens.id)}
+                      onMouseLeave={() => setHoveredLens(null)}
+                      className="inline-block whitespace-nowrap cursor-default transition-all duration-300"
+                      style={{
+                        color: lens.accent,
+                        opacity: isDimmed ? 0.38 : 1,
+                        transform:
+                          isFocused && !prefersReducedMotion
+                            ? "translateY(-2px)"
+                            : "translateY(0px)",
+                      }}
+                    >
+                      {lens.name}
+                    </span>
+                  </React.Fragment>
                 );
               })}
-            </motion.h1>
+            </motion.p>
 
             {/* Value Proposition Copy */}
             <motion.p
