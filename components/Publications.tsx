@@ -1,10 +1,75 @@
 "use client";
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import ActionText from "./ActionText";
+
+const IDEAS_SLIDES = [
+  {
+    src: "/gallery/ideas-1.jpg",
+    alt: "Bolu Ajibola speaking on a university research panel discussion",
+    objectPosition: "object-center",
+  },
+  {
+    src: "/gallery/Slider1.jpg",
+    alt: "Bolu Ajibola with policing and community partners at Charter Walk",
+    objectPosition: "object-center",
+  },
+  {
+    src: "/gallery/ideas-2.jpg",
+    alt: "Bolu Ajibola facilitating a conference roundtable discussion",
+    objectPosition: "object-center",
+  },
+  {
+    src: "/gallery/Slider2.jpg",
+    alt: "Bolu Ajibola with project collaborators at a civic engagement meeting",
+    objectPosition: "object-[center_48%]",
+  },
+  {
+    src: "/gallery/ideas-3.jpg",
+    alt: "Bolu Ajibola featured on the LSE Student Education Panel",
+    objectPosition: "object-center",
+  },
+  {
+    src: "/gallery/Slider3.jpeg",
+    alt: "Bolu Ajibola with community and policing partners at a White Ribbon event",
+    objectPosition: "object-center",
+  },
+  {
+    src: "/gallery/ideas-4.jpg",
+    alt: "Bolu Ajibola presenting research at the Governance and Local Development Institute",
+    objectPosition: "object-center",
+  },
+];
 
 export default function Publications() {
   const containerRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    if (isPaused || isHovered || prefersReducedMotion) return;
+    const id = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % IDEAS_SLIDES.length);
+    }, 3500);
+    return () => window.clearInterval(id);
+  }, [isPaused, isHovered, prefersReducedMotion]);
+
+  const goPrev = () => {
+    setActiveSlide((prev) => (prev - 1 + IDEAS_SLIDES.length) % IDEAS_SLIDES.length);
+  };
+
+  const goNext = () => {
+    setActiveSlide((prev) => (prev + 1) % IDEAS_SLIDES.length);
+  };
 
   // Track scroll over this section to drive the cascading circuit border animation
   const { scrollYProgress } = useScroll({
@@ -78,26 +143,139 @@ export default function Publications() {
 
       {/* ROW 2: 66% | 33% */}
       <div className="flex flex-col xl:flex-row relative">
-        {/* Left 2/3 (Video) */}
-        <div className="w-full xl:w-2/3 grayscale relative border-b xl:border-b-0 border-white/10 xl:border-r aspect-video xl:aspect-auto xl:min-h-[600px] bg-[#111]">
-          <video
-            src="/home-video.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover opacity-80"
+        {/* Left 2/3 (Image Slider) */}
+        <div
+          className="w-full xl:w-2/3 relative border-b xl:border-b-0 border-white/10 xl:border-r aspect-video xl:aspect-auto xl:min-h-[600px] bg-[#111] overflow-hidden"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Ideas in Action photo highlights"
+        >
+          <AnimatePresence initial={false} mode="sync">
+            <motion.div
+              key={IDEAS_SLIDES[activeSlide].src}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 1.03 }
+              }
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 1, scale: 1 }
+              }
+              exit={{ opacity: 0 }}
+              transition={{
+                duration: prefersReducedMotion ? 0.2 : 0.85,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="absolute inset-0 grayscale"
+            >
+              <Image
+                src={IDEAS_SLIDES[activeSlide].src}
+                alt={IDEAS_SLIDES[activeSlide].alt}
+                fill
+                sizes="(max-width: 1280px) 100vw, 66vw"
+                className={`object-cover ${IDEAS_SLIDES[activeSlide].objectPosition} opacity-80`}
+                priority={activeSlide === 0}
+              />
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Subtle bottom gradient for control legibility */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 via-black/30 to-transparent z-10"
           />
+
+          {/* Minimal Slider Controls */}
+          <div className="absolute inset-x-0 bottom-0 z-20 px-5 sm:px-6 pb-4 sm:pb-5 flex items-center justify-between gap-4">
+            {/* Slide Indicators */}
+            <div className="flex items-center gap-1.5">
+              {IDEAS_SLIDES.map((slide, idx) => {
+                const isActive = idx === activeSlide;
+                return (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={`Show slide ${idx + 1} of ${IDEAS_SLIDES.length}`}
+                    aria-current={isActive ? "true" : undefined}
+                    className="py-2 px-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white rounded-sm"
+                  >
+                    <span
+                      className={`block h-[2px] transition-all duration-300 ${
+                        isActive ? "w-7 bg-white" : "w-3.5 bg-white/35 hover:bg-white/60"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Playback & Prev/Next Controls */}
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setIsPaused((prev) => !prev)}
+                aria-label={isPaused ? "Play slideshow" : "Pause slideshow"}
+                className="min-w-[32px] min-h-[32px] px-2.5 rounded-sm bg-black/55 backdrop-blur-sm border border-white/15 text-[11px] font-mono uppercase tracking-[0.14em] text-white/80 hover:text-white hover:border-white/35 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                {isPaused ? "Play" : "Pause"}
+              </button>
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous slide"
+                className="min-w-[32px] min-h-[32px] rounded-sm bg-black/55 backdrop-blur-sm border border-white/15 text-white/80 hover:text-white hover:border-white/35 flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <svg
+                  aria-hidden="true"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M10 3.5 5.5 8 10 12.5" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next slide"
+                className="min-w-[32px] min-h-[32px] rounded-sm bg-black/55 backdrop-blur-sm border border-white/15 text-white/80 hover:text-white hover:border-white/35 flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <svg
+                  aria-hidden="true"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M6 3.5 10.5 8 6 12.5" />
+                </svg>
+              </button>
+            </div>
+          </div>
 
           {/* Animated vertical drop (at 66vw) */}
           <motion.div
             style={{ scaleY: p4 }}
-            className="hidden xl:block absolute top-0 right-0 w-[1px] h-full bg-white origin-top z-10"
+            className="hidden xl:block absolute top-0 right-0 w-[1px] h-full bg-white origin-top z-30"
           />
           {/* Animated bottom horizontal (spreads left from 66vw) */}
           <motion.div
             style={{ scaleX: p5 }}
-            className="hidden xl:block absolute bottom-0 left-0 w-full h-[1px] bg-white origin-right z-10"
+            className="hidden xl:block absolute bottom-0 left-0 w-full h-[1px] bg-white origin-right z-30"
           />
         </div>
 
