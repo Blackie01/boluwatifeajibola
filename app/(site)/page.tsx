@@ -1,6 +1,7 @@
 import SelectedResearch from "@/components/SelectedResearch";
 import Publications from "@/components/Publications";
-import AwardsAndAffiliations from "@/components/AwardsAndAffiliations";
+// import AwardsAndAffiliations from "@/components/AwardsAndAffiliations";
+import RicaPlatformSnapshot from "@/components/rica/RicaPlatformSnapshot";
 import Testimonials from "@/components/Testimonials";
 import StatsMarquee from "@/components/StatsMarquee";
 import HeroSection from "@/components/HeroSection";
@@ -19,7 +20,8 @@ export default function Home() {
       <WorkGrid />
       <SelectedResearch />
       <Publications />
-      <AwardsAndAffiliations />
+      {/* <AwardsAndAffiliations /> */}
+      <RicaPlatformSnapshot />
       {/* <Testimonials /> */}
       <StatsMarquee />
     </div>
