@@ -54,7 +54,9 @@ export default function RicaPlatformSnapshot() {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <motion.div
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
+          initial={
+            prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 24 }
+          }
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-10% 0px" }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.75, ease: EASE }}
@@ -99,10 +101,14 @@ export default function RicaPlatformSnapshot() {
                 </p>
 
                 <p className="text-[#a0a0a0] text-base sm:text-[17px] font-light leading-relaxed max-w-xl mb-10">
-                  The RICA Platform brings together conversations, reflections and practical resources at the intersection of Research, Impact, Creativity and Activism. 
-</p>
-<p className="text-[#a0a0a0] text-base sm:text-[17px] font-light leading-relaxed max-w-xl mb-10">
-It is a growing space for exploring how ideas develop, how the convergence of multidisciplinary knowledge can create possibilities, and how these ideas can translate to change. 
+                  The RICA Platform brings together conversations, reflections
+                  and practical resources at the intersection of Research,
+                  Impact, Creativity and Activism.
+                </p>
+                <p className="text-[#a0a0a0] text-base sm:text-[17px] font-light leading-relaxed max-w-xl mb-10">
+                  It is a growing space for exploring how ideas develop, how the
+                  convergence of multidisciplinary knowledge can create
+                  possibilities, and how these ideas can translate to change.
                 </p>
               </div>
 
@@ -111,7 +117,7 @@ It is a growing space for exploring how ideas develop, how the convergence of mu
                   href="/rica-platform"
                   className="group inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-sm bg-white text-[#0C0C0C] text-sm font-medium tracking-[-0.01em] hover:bg-[#ededed] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
                 >
-                  <span>Explore the RICA Platform</span>
+                  <span>Launch the RICA Platform</span>
                   <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </Link>
               </div>
