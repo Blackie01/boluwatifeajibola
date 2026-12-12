@@ -20,8 +20,6 @@ const navLinks = [
 
 const socialLinks = [
   { name: "LinkedIn", href: "https://www.linkedin.com/in/boluajibola/" },
-  { name: "Twitter / X", href: "https://x.com/_boluajibola?s=11" },
-  { name: "Instagram", href: "https://www.instagram.com/_boluajibola/" },
 ];
 
 const pageContentMap: Record<
