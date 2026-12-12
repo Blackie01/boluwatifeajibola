@@ -6,7 +6,7 @@ import EditorialImage from "@/components/EditorialImage"
 import { galleryImages } from "@/utils/images"
 
 export default function Gallery(){
-    const aspectRatios = ["aspect-[4/5]", "aspect-square", "aspect-[3/4]", "aspect-[4/3]"];
+    const fallbackRatios = ["aspect-[3/4]", "aspect-[4/5]", "aspect-[2/3]", "aspect-[5/6]"];
 
     return (
         <main className="min-h-screen bg-[#0C0C0C] flex flex-col justify-start overflow-clip">
@@ -24,7 +24,7 @@ export default function Gallery(){
                 <div className="max-w-7xl mx-auto w-full">
                     <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
                         {galleryImages.map((src, index) => {
-                            const aspect = aspectRatios[index % aspectRatios.length];
+                            const fallbackAspect = fallbackRatios[index % fallbackRatios.length];
                             return (
                                 <motion.div
                                     key={index}
@@ -37,7 +37,9 @@ export default function Gallery(){
                                     <EditorialImage
                                         src={src}
                                         alt={`Gallery image ${index + 1}`}
-                                        aspectRatio={aspect}
+                                        aspectRatio={fallbackAspect}
+                                        objectPosition="object-top"
+                                        autoMasonry={true}
                                         className="border border-[#0a0a0a]/10 shadow-sm"
                                         enableFullView={true}
                                     />

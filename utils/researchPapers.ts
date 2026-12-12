@@ -4,6 +4,18 @@ export const researchPapersData = [
         papers: [
             {
                 id: 1,
+                title: "Testaments of Nigerian activists: From internalised narratives to democratic contestation",
+                conferenceName: "African Studies Association UK Conference",
+                location: "Durham, UK.",
+                url: "",
+                abstractParagraphs: [
+                    "How do narratives carry, interpret, and shape activists’ experiences of activism, mobilisation and state repression? Rhythms of democratic retreat manifesting as state repression of dissent, capture of institutions, and misgovernance constitute the origins of the exasperation of activists who continue to advocate for democratic renewal in Africa.",
+                    "Their energies are often propelled by narratives that have been carried through decades, political dispensations, and democratic evolutions. Against the backdrop of the Africanist literature on political socialisation and discourse, this study uncovers the biographical foundations of activist narratives of dissent and resistance.",
+                    "It adopts a life-story and biographical narrative approach to examine the life courses of individuals with sustained activism across movement and electoral realms in Nigeria. Their stories reveal the origins and internalisation of narratives, including how certain narratives have evolved over their life course.",
+                ]
+            },
+            {
+                id: 2,
                 title: "When the protector becomes the perpetrator: State coercion and moral shocks in Nigeria’s #EndSARS and Kenya’s #RejectFinanceBill movements",
                 conferenceName: "Conference of the Canadian Association of African Studies",
                 location: "Toronto, Canada",
@@ -15,7 +27,7 @@ export const researchPapersData = [
                 ]
             },
             {
-                id: 2,
+                id: 3,
                 title: "Youth in sustained action: Activist biographies at the intersection of development deadlock and developmental aspirations in Nigeria",
                 conferenceName: "Development Studies Association Conference",
                 location: "UK",
@@ -28,7 +40,7 @@ export const researchPapersData = [
                 ]
             },
             {
-                id: 3,
+                id: 4,
                 title: "Tracing activist trajectories between democratic origins and futures: A biographical approach.",
                 conferenceName: "Lagos Studies Association Conference",
                 location: "Lagos, Nigeria",

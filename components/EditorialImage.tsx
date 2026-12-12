@@ -7,6 +7,8 @@ interface EditorialImageProps {
   src: string;
   alt: string;
   aspectRatio?: string;
+  objectPosition?: string;
+  autoMasonry?: boolean;
   className?: string;
   enableFullView?: boolean;
 }
@@ -15,10 +17,35 @@ export default function EditorialImage({
   src, 
   alt, 
   aspectRatio = "aspect-[4/5]", 
+  objectPosition = "object-center",
+  autoMasonry = false,
   className = "",
   enableFullView = false
 }: EditorialImageProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [masonryRatio, setMasonryRatio] = useState<number | null>(null);
+
+  const handleImageLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    if (!autoMasonry) return;
+    const { naturalWidth, naturalHeight } = e.currentTarget;
+    if (!naturalWidth || !naturalHeight) return;
+
+    const naturalRatio = naturalWidth / naturalHeight;
+    let targetRatio: number;
+
+    if (naturalRatio < 0.92) {
+      // Portrait photos keep their full tall portrait length
+      targetRatio = Math.max(0.62, naturalRatio);
+    } else if (naturalRatio <= 1.15) {
+      // Square/near-square photos get a taller editorial vertical frame
+      targetRatio = 0.85;
+    } else {
+      // Landscape photos get extra vertical height for a richer masonry silhouette
+      targetRatio = Math.min(1.22, Math.max(0.95, naturalRatio * 0.72));
+    }
+
+    setMasonryRatio(targetRatio);
+  };
 
   // Close modal on escape key
   React.useEffect(() => {
@@ -34,7 +61,8 @@ export default function EditorialImage({
   return (
     <>
       <div 
-        className={`relative ${aspectRatio} w-full overflow-hidden rounded-sm group border border-[#2a2a2a] ${enableFullView ? 'cursor-pointer' : ''} ${className}`}
+        className={`relative ${masonryRatio ? "" : aspectRatio} w-full overflow-hidden rounded-sm group border border-[#2a2a2a] ${enableFullView ? 'cursor-pointer' : ''} ${className}`}
+        style={masonryRatio ? { aspectRatio: masonryRatio } : undefined}
         onClick={() => enableFullView && setIsModalOpen(true)}
       >
           <Image 
@@ -42,7 +70,8 @@ export default function EditorialImage({
             alt={alt} 
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover filter grayscale transition-all duration-700 ease-out scale-105 group-hover:scale-100"
+            onLoad={handleImageLoad}
+            className={`object-cover ${objectPosition} filter grayscale transition-all duration-700 ease-out scale-105 group-hover:scale-100`}
             // priority
             // unoptimized
             loading="lazy"
