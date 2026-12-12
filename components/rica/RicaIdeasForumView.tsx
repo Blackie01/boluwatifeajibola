@@ -387,9 +387,9 @@ export default function RicaIdeasForumView() {
               <p className="text-base sm:text-[17px] text-[#444444] leading-[1.75] font-light">
                 What happens when different ways of knowing, thinking and doing
                 come into conversation? The Forum engages and hosts researchers,
-                practitioners, policymakers, creatives, civic actors, and entrepreneurs to
-                explore knowledge creation, the evolution of ideas, and what it
-                takes for these to create change.
+                practitioners, policymakers, creatives, civic actors, and
+                entrepreneurs to explore knowledge creation, the evolution of
+                ideas, and what it takes for these to create change.
               </p>
             </motion.div>
           </div>
@@ -586,16 +586,13 @@ export default function RicaIdeasForumView() {
           </div>
 
           {/* Closing Editorial Manifesto */}
-          <motion.div
-            {...revealUp(0.14)}
-            className="max-w-2xl"
-          >
-                         <div className="p-5 rounded-none bg-black/[0.03]  border-black/80 flex flex-col gap-1.5">
-                <p className="text-sm md:text-[15px] font-medium text-[#222] leading-relaxed">
-              Our ideas and attempts to shape the world should begin to speak to
-              each other. They should begin to escape from the archives and the
-              recycle bins, and get the credits that they deserve.
-            </p>
+          <motion.div {...revealUp(0.14)} className="max-w-2xl">
+            <div className="p-5 rounded-none bg-black/[0.03]  border-black/80 flex flex-col gap-1.5">
+              <p className="text-base sm:text-lg text-[#555555] font-light leading-relaxed">
+                Our ideas and attempts to shape the world should begin to speak
+                to each other. They should begin to escape from the archives and
+                the recycle bins, and get the credits that they deserve.
+              </p>
             </div>
           </motion.div>
         </div>
