@@ -285,9 +285,9 @@ export default function RicaPlatformView() {
             </span> */}
 
             <p className="font-normal">
-              <span className="underline cursor-pointer">
+              <a target="_blank" href="https://york-ac-uk.zoom.us/j/93353934901?pwd=kvbeuBFxGz8aKsgT0Jmm7oqXprxf5i.1" className="underline cursor-pointer">
               Watch the launch event:
-              </span>
+              </a>
               <span className="font-medium">
                 {" "}{RICA_LAUNCH_EVENT.title}
               </span>

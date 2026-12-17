@@ -767,7 +767,7 @@ export default function RicaNotebookView() {
         className="w-full bg-[#0C0C0C] text-white pt-24 md:pt-32 border-t border-white/[0.08]"
       >
         <section
-          id="platform-updates"
+          id="notebook-updates"
           className="w-full bg-[#0C0C0C] text-white pb-24 md:pb-28"
         >
           <div className="max-w-7xl mx-auto px-6 md:px-12">
