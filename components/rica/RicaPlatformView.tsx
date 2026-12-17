@@ -293,13 +293,13 @@ export default function RicaPlatformView() {
               </span>
             </p>
 
-            <span aria-hidden="true" className="hidden md:inline text-white/25">
+            {/* <span aria-hidden="true" className="hidden md:inline text-white/25">
               ·
             </span>
 
             <span className="font-mono text-xs">
               {RICA_LAUNCH_EVENT.dateLabel}
-            </span>
+            </span> */}
           </div>
 
           {/* <button
