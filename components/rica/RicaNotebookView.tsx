@@ -763,7 +763,6 @@ export default function RicaNotebookView() {
           SECTION 5: CLOSING INBOX SUBSCRIPTION (CRISP WHITE)
          ===================================================================== */}
       <section
-        id="forum-updates"
         className="w-full bg-[#0C0C0C] text-white pt-24 md:pt-32 border-t border-white/[0.08]"
       >
         <section
