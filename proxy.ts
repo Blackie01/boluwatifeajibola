@@ -69,6 +69,6 @@ export function proxy(request: NextRequest) {
 export const config = {
   // Skip Next internals, metadata files and anything that looks like a static asset.
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|icon.png|robots.txt|sitemap.xml|.*\\.(?:png|jpe?g|gif|webp|avif|svg|ico|mp4|webm|mp3|pdf|txt|xml|json|woff2?)$).*)",
+    "/((?!api/|_next/static|_next/image|favicon.ico|icon.png|robots.txt|sitemap.xml|.*\\.(?:png|jpe?g|gif|webp|avif|svg|ico|mp4|webm|mp3|pdf|txt|xml|json|woff2?)$).*)",
   ],
 };

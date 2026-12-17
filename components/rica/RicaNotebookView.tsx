@@ -3,6 +3,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import { subscribeToRica } from "@/utils/ricaSubscribe";
 import {
   FEATURED_REFLECTION,
   MORE_REFLECTIONS,
@@ -133,42 +134,20 @@ export default function RicaNotebookView() {
     setStatus("submitting");
     setStatusMessage("");
 
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-
-    if (!accessKey) {
+    const result = await subscribeToRica(email, "The RICA Notebook");
+    if (result.ok) {
       setStatus("success");
-      setStatusMessage("You're subscribed to The RICA Notebook.");
+      setStatusMessage(
+        result.alreadySubscribed
+          ? "You're already subscribed to The RICA Notebook."
+          : "You're subscribed to The RICA Notebook.",
+      );
       setEmail("");
-      return;
-    }
-
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: "The RICA Notebook Subscription",
-          email: email.trim(),
-          message: `New RICA Notebook subscriber: ${email.trim()}`,
-        }),
-      });
-
-      const data = await res.json();
-      if (data.success) {
-        setStatus("success");
-        setStatusMessage("You're subscribed to The RICA Notebook.");
-        setEmail("");
-      } else {
-        setStatus("error");
-        setStatusMessage("Something went wrong. Please try again shortly.");
-      }
-    } catch {
+    } else {
       setStatus("error");
-      setStatusMessage("Unable to submit right now. Please try again shortly.");
+      setStatusMessage(
+        result.error || "Something went wrong. Please try again shortly.",
+      );
     }
   };
 
@@ -827,7 +806,7 @@ export default function RicaNotebookView() {
                 {/* Right Updates Form */}
                 <div className="lg:col-span-6">
                   <form
-                    // onSubmit={handleUpdatesSubmit}
+                    onSubmit={handleSubscribe}
                     className="flex flex-col gap-3"
                   >
                     <label

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import ActionText from "@/components/ActionText";
 import HeroDotSwarm from "./HeroDotSwarm";
+import { subscribeToRica } from "@/utils/ricaSubscribe";
 import {
   RICA_FORUM_VOICES,
   RICA_LAUNCH_EVENT,
@@ -89,42 +90,21 @@ export default function RicaPlatformView() {
     setStatus("submitting");
     setStatusMessage("");
 
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-
-    if (!accessKey) {
+    const result = await subscribeToRica(email, "RICA Platform");
+    if (result.ok) {
       setStatus("success");
-      setStatusMessage("You're on the list for RICA Platform updates.");
+      setStatusMessage(
+        result.alreadySubscribed
+          ? "You're already subscribed to RICA Platform updates."
+          : "You're subscribed to RICA Platform updates.",
+      );
       setEmail("");
-      return;
-    }
-
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: "RICA Platform Updates Subscription",
-          email: email.trim(),
-          message: `New RICA Platform updates subscriber: ${email.trim()}`,
-        }),
-      });
-
-      const data = await res.json();
-      if (data.success) {
-        setStatus("success");
-        setStatusMessage("You're subscribed to RICA Platform updates.");
-        setEmail("");
-      } else {
-        setStatus("error");
-        setStatusMessage("Something went wrong. Please try again or reach out via Contact.");
-      }
-    } catch {
+    } else {
       setStatus("error");
-      setStatusMessage("Unable to submit right now. Please try again shortly.");
+      setStatusMessage(
+        result.error ||
+          "Something went wrong. Please try again or reach out via Contact.",
+      );
     }
   };
 

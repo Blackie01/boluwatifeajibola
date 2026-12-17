@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import ActionText from "@/components/ActionText";
+import { subscribeToRica } from "@/utils/ricaSubscribe";
 import {
   AFTER_EVENT_ARTIFACTS,
   FORUM_LENS_SUMMARIES,
@@ -106,42 +107,20 @@ export default function RicaIdeasForumView() {
     setStatus("submitting");
     setStatusMessage("");
 
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-
-    if (!accessKey) {
+    const result = await subscribeToRica(email, "RICA Ideas Forum");
+    if (result.ok) {
       setStatus("success");
-      setStatusMessage("You're signed up for RICA Ideas Forum updates.");
+      setStatusMessage(
+        result.alreadySubscribed
+          ? "You're already signed up for RICA Ideas Forum updates."
+          : "You're signed up for RICA Ideas Forum updates.",
+      );
       setEmail("");
-      return;
-    }
-
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: "RICA Ideas Forum Updates Subscription",
-          email: email.trim(),
-          message: `New RICA Ideas Forum updates subscriber: ${email.trim()}`,
-        }),
-      });
-
-      const data = await res.json();
-      if (data.success) {
-        setStatus("success");
-        setStatusMessage("You're signed up for RICA Ideas Forum updates.");
-        setEmail("");
-      } else {
-        setStatus("error");
-        setStatusMessage("Something went wrong. Please try again shortly.");
-      }
-    } catch {
+    } else {
       setStatus("error");
-      setStatusMessage("Unable to submit right now. Please try again shortly.");
+      setStatusMessage(
+        result.error || "Something went wrong. Please try again shortly.",
+      );
     }
   };
 
@@ -782,7 +761,7 @@ export default function RicaIdeasForumView() {
                     selected resources.
                   </p>
                   <form
-                    // onSubmit={handleUpdatesSubmit}
+                    onSubmit={handleForumSignup}
                     className="flex flex-col gap-3"
                   >
                     <label
