@@ -208,12 +208,12 @@ export default function Contact() {
                 <a href="https://www.linkedin.com/in/boluajibola/" target="_blank" rel="noopener noreferrer" className="text-base text-[#444] hover:text-[#0a0a0a] transition-colors duration-300 w-max">
                   LinkedIn
                 </a>
-                <a href="https://x.com/_boluajibola?s=11" target="_blank" rel="noopener noreferrer" className="text-base text-[#444] hover:text-[#0a0a0a] transition-colors duration-300 w-max">
+                {/* <a href="https://x.com/_boluajibola?s=11" target="_blank" rel="noopener noreferrer" className="text-base text-[#444] hover:text-[#0a0a0a] transition-colors duration-300 w-max">
                   Twitter / X
                 </a>
                 <a href="https://www.instagram.com/_boluajibola/" target="_blank" rel="noopener noreferrer" className="text-base text-[#444] hover:text-[#0a0a0a] transition-colors duration-300 w-max">
                   Instagram
-                </a>
+                </a> */}
               </div>
             </div>
           </motion.div>
