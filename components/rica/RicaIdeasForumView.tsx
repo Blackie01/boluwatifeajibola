@@ -47,7 +47,25 @@ function PlayIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   );
 }
 
-function CloseIcon({ className = "w-4 h-4" }: { className?: string }) {
+function PauseIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      className={className}
+    >
+      <rect x="3.5" y="3" width="3" height="10" rx="0.75" />
+      <rect x="9.5" y="3" width="3" height="10" rx="0.75" />
+    </svg>
+  );
+}
+
+function VolumeMutedIcon({
+  className = "w-3.5 h-3.5",
+}: {
+  className?: string;
+}) {
   return (
     <svg
       aria-hidden="true"
@@ -57,8 +75,29 @@ function CloseIcon({ className = "w-4 h-4" }: { className?: string }) {
       stroke="currentColor"
       strokeWidth="1.5"
       strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      <path d="M4 4l8 8M12 4l-8 8" />
+      <path d="M8.5 3.5 5 6.25H2.75v3.5H5l3.5 2.75v-9Z" />
+      <path d="m11.5 6.25 3 3.5m0-3.5-3 3.5" />
+    </svg>
+  );
+}
+
+function VolumeOnIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      className={className}
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M8.5 3.5 5 6.25H2.75v3.5H5l3.5 2.75v-9Z" />
+      <path d="M11.25 5.75a3.25 3.25 0 0 1 0 4.5" />
+      <path d="M13 4a5.75 5.75 0 0 1 0 8" />
     </svg>
   );
 }
@@ -68,7 +107,9 @@ export default function RicaIdeasForumView() {
   const [selectedQualifierId, setSelectedQualifierId] = useState<string>(
     INAUGURAL_CONVERSATION.qualifiers[0].id,
   );
-  const recordingDialogRef = useRef<HTMLDialogElement>(null);
+  const videoIframeRef = useRef<HTMLIFrameElement>(null);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(!prefersReducedMotion);
+  const [isVideoMuted, setIsVideoMuted] = useState(true);
 
   // Forum updates signup state
   const [email, setEmail] = useState("");
@@ -82,12 +123,23 @@ export default function RicaIdeasForumView() {
       (q) => q.id === selectedQualifierId,
     ) ?? INAUGURAL_CONVERSATION.qualifiers[0];
 
-  const openRecordingDialog = () => {
-    recordingDialogRef.current?.showModal();
+  const sendPlayerCommand = (func: string) => {
+    videoIframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: "command", func, args: [] }),
+      "https://www.youtube.com",
+    );
   };
 
-  const closeRecordingDialog = () => {
-    recordingDialogRef.current?.close();
+  const toggleVideoPlayback = () => {
+    const next = !isVideoPlaying;
+    sendPlayerCommand(next ? "playVideo" : "pauseVideo");
+    setIsVideoPlaying(next);
+  };
+
+  const toggleVideoMute = () => {
+    const next = !isVideoMuted;
+    sendPlayerCommand(next ? "mute" : "unMute");
+    setIsVideoMuted(next);
   };
 
   const scrollToSection = (id: string) => {
@@ -401,97 +453,91 @@ export default function RicaIdeasForumView() {
                 />
               </div>
 
-              {/* Right Side: Focused Editorial Copy & Actions */}
-              <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 xl:p-14 flex flex-col justify-center">
-                {/* Guiding Question */}
-                <p
-                  className="text-2xl sm:text-[28px] lg:text-[32px] leading-[1.2] tracking-[-0.025em] font-medium text-white mb-8"
-                  style={{ fontFamily: "var(--font-outfit), sans-serif" }}
+              {/* Right Side: Full-Width Uncropped Auto-playing YouTube Video + Short Bottom Fade Overlay */}
+              <div className="relative lg:col-span-7 bg-black overflow-hidden flex flex-col justify-between">
+                {/* Sleek Top-Right Video Controls */}
+                <div
+                  role="group"
+                  aria-label="Preview video controls"
+                  className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 lg:top-4 lg:right-4 z-30 inline-flex items-center rounded-sm bg-[#0C0C0C]/70 backdrop-blur-md border border-white/15 divide-x divide-white/15 shadow-lg"
                 >
-                  {INAUGURAL_CONVERSATION.question}
-                </p>
-
-                {/* 5 Interactive Qualifiers */}
-                <div className="mb-8">
-                  <div
-                    role="group"
-                    aria-label="What promising ideas need to become change"
-                    className="flex flex-wrap gap-2 mb-3.5"
+                  <button
+                    type="button"
+                    onClick={toggleVideoPlayback}
+                    aria-label={isVideoPlaying ? "Pause preview video" : "Play preview video"}
+                    className="min-w-[36px] min-h-[36px] px-2.5 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    {INAUGURAL_CONVERSATION.qualifiers.map((q) => {
-                      const isSelected = q.id === selectedQualifierId;
-                      return (
-                        <button
-                          key={q.id}
-                          type="button"
-                          aria-pressed={isSelected}
-                          onClick={() => setSelectedQualifierId(q.id)}
-                          onMouseEnter={() => setSelectedQualifierId(q.id)}
-                          className={`min-h-[34px] px-3.5 py-1.5 rounded-sm text-xs sm:text-[13px] font-medium tracking-[-0.01em] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                            isSelected
-                              ? "bg-white text-[#0C0C0C]"
-                              : "bg-white/[0.04] text-white/75 border border-white/15 hover:bg-white/[0.09] hover:text-white"
-                          }`}
-                        >
-                          {q.label}
-                        </button>
-                      );
-                    })}
-                  </div>
+                    {isVideoPlaying ? (
+                      <PauseIcon className="w-3.5 h-3.5" />
+                    ) : (
+                      <PlayIcon className="w-3.5 h-3.5" />
+                    )}
+                  </button>
 
-                  {/* Concise Contextual Note for Active Qualifier */}
-                  <div className="min-h-[24px] flex items-center">
-                    <AnimatePresence mode="wait">
-                      <motion.p
-                        key={activeQualifier.id}
-                        initial={
-                          prefersReducedMotion
-                            ? { opacity: 1 }
-                            : { opacity: 0, y: 3 }
-                        }
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={
-                          prefersReducedMotion
-                            ? { opacity: 1 }
-                            : { opacity: 0, y: -3 }
-                        }
-                        transition={{
-                          duration: prefersReducedMotion ? 0 : 0.18,
-                        }}
-                        className="text-xs text-white/55"
-                      >
-                        {/* <span className="text-white/90">{activeQualifier.label}:</span>{" "} */}
-                        {activeQualifier.note}
-                      </motion.p>
-                    </AnimatePresence>
+                  <button
+                    type="button"
+                    onClick={toggleVideoMute}
+                    aria-label={isVideoMuted ? "Unmute preview video" : "Mute preview video"}
+                    className="min-w-[36px] min-h-[36px] px-2.5 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    {isVideoMuted ? (
+                      <VolumeMutedIcon className="w-3.5 h-3.5" />
+                    ) : (
+                      <VolumeOnIcon className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
+
+                {/* Full-width 16:9 YouTube embed flushed to the top (zero cropping or zoom) */}
+                <div className="relative block lg:flex lg:flex-1 lg:items-start lg:justify-center w-full bg-black pointer-events-none">
+                  <div className="relative w-full h-0 pt-[56.25%] lg:mt-[1px] overflow-hidden">
+                    <iframe
+                      ref={videoIframeRef}
+                      src={`https://www.youtube.com/embed/q8vyKcBX6xQ?si=OVCYqTY8yk-0Zt5H&autoplay=${prefersReducedMotion ? 0 : 1}&mute=1&loop=1&playlist=q8vyKcBX6xQ&playsinline=1&controls=0&modestbranding=1&rel=0&enablejsapi=1`}
+                      title="The Inaugural RICA Ideas Forum — Beyond Ideas: Turning Knowledge into Change in an Uncertain World"
+                      allow="autoplay; encrypted-media; picture-in-picture"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
+                      className="absolute inset-0 block w-full h-full max-w-full max-h-full border-0 lg:rounded-sm"
+                    />
                   </div>
                 </div>
 
-                {/* Follow-up Body */}
-                <p className="text-sm sm:text-base text-[#a0a0a0] font-light leading-relaxed mb-10">
-                  {INAUGURAL_CONVERSATION.body}
-                </p>
-
-                {/* CTA Row */}
-                <div className="flex flex-wrap items-center gap-6">
-                  <button
-                    type="button"
-                    onClick={openRecordingDialog}
-                    className="group inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 rounded-sm bg-white text-[#0C0C0C] text-sm font-medium tracking-[-0.01em] hover:bg-[#ededed] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+                {/* Stacked below video on mobile/tablet; short bottom black fade overlay on desktop */}
+                <div className="relative z-20 mt-0 lg:-mt-20 pt-4 pb-6 sm:pt-5 sm:pb-8 lg:pt-0 px-5 sm:px-6 lg:px-3 bg-[#0C0C0C] border-t border-white/[0.06] lg:border-t-0 lg:bg-transparent lg:bg-gradient-to-t from-[#0C0C0C] via-[#0C0C0C]/90 via-65% to-transparent">
+                  <p className="text-xs sm:text-sm text-white/80 mb-3.5 pb-0 pt-0 lg:mb-2.5 lg:pb-10 lg:pt-4">
+                    Opening Statement by Bolu Ajibola | Inaugural RICA Ideas Forum
+                    2026
+                  </p>
+                  <p
+                    className="text-base sm:text-lg lg:text-[20px] leading-[1.3] tracking-[-0.02em] font-medium text-white mb-4 max-w-2xl"
+                    style={{ fontFamily: "var(--font-outfit), sans-serif" }}
                   >
-                    <PlayIcon className="w-3.5 h-3.5" />
-                    <span>Watch the recording</span>
-                  </button>
+                    {INAUGURAL_CONVERSATION.question}
+                  </p>
 
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection("after-the-event")}
-                    className="group relative pb-1 text-sm text-[#a0a0a0] hover:text-white transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
-                  >
-                    <span>See post-event outputs</span>
-                    <span className="absolute left-0 bottom-0 w-full h-[1px] bg-[#a0a0a0]" />
-                    <span className="absolute left-0 bottom-0 w-0 h-[1px] bg-white transition-all duration-300 ease-out group-hover:w-full" />
-                  </button>
+                  {/* CTA Row */}
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-3.5 lg:gap-5">
+                    <a
+                      href="https://www.youtube.com/watch?v=4DM20VVxW_s"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2.5 min-h-[42px] px-5 py-2.5 rounded-sm bg-white text-[#0C0C0C] text-sm font-medium tracking-[-0.01em] hover:bg-[#ededed] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+                    >
+                      <PlayIcon className="w-3.5 h-3.5" />
+                      <span>Watch the full recording</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection("after-the-event")}
+                      className="group relative pb-1 text-sm text-white/80 hover:text-white transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+                    >
+                      <span>See post-event outputs</span>
+                      <span className="absolute left-0 bottom-0 w-full h-[1px] bg-white/50" />
+                      <span className="absolute left-0 bottom-0 w-0 h-[1px] bg-white transition-all duration-300 ease-out group-hover:w-full" />
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -833,86 +879,6 @@ export default function RicaIdeasForumView() {
         </section>
       </section>
 
-      {/* =====================================================================
-          NATIVE ACCESSIBLE DIALOG: INAUGURAL CONVERSATION RECORDING
-         ===================================================================== */}
-      <dialog
-        ref={recordingDialogRef}
-        aria-labelledby="forum-recording-dialog-title"
-        onClick={(e) => {
-          if (e.target === recordingDialogRef.current) {
-            closeRecordingDialog();
-          }
-        }}
-        className="m-auto w-[min(560px,calc(100vw-2rem))] rounded-2xl bg-[#111111] text-white border border-white/15 p-0 shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-md"
-      >
-        <div className="p-6 sm:p-8">
-          <div className="flex items-start justify-between gap-4 mb-5">
-            <div>
-              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#e5c76b] mb-2">
-                <span
-                  aria-hidden="true"
-                  className="w-1.5 h-1.5 rounded-full bg-[#d4af37]"
-                />
-                {INAUGURAL_CONVERSATION.eyebrow} ·{" "}
-                {INAUGURAL_CONVERSATION.dateLabel}
-              </span>
-              <h2
-                id="forum-recording-dialog-title"
-                className="text-2xl font-medium tracking-tight text-white leading-snug"
-                style={{ fontFamily: "var(--font-outfit), sans-serif" }}
-              >
-                {INAUGURAL_CONVERSATION.title}
-              </h2>
-            </div>
-
-            <button
-              type="button"
-              onClick={closeRecordingDialog}
-              aria-label="Close recording details"
-              className="min-w-[36px] min-h-[36px] rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/10 text-white/75 hover:text-white flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <CloseIcon />
-            </button>
-          </div>
-
-          <p className="text-sm sm:text-[15px] text-[#a0a0a0] font-light leading-relaxed mb-6">
-            {INAUGURAL_CONVERSATION.question}
-          </p>
-
-          <div className="rounded-xl border border-white/[0.08] bg-[#0C0C0C] p-4 mb-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45 mb-1.5">
-              Recording Status
-            </p>
-            <p className="text-sm text-white/80 font-light leading-relaxed">
-              The recording and discussion highlights will be published here
-              shortly after the inaugural session. Sign up for Forum updates to
-              receive the link as soon as it goes live.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-end gap-3">
-            <button
-              type="button"
-              onClick={closeRecordingDialog}
-              className="min-h-[42px] px-4 py-2 rounded-full border border-white/15 text-sm text-white/80 hover:text-white hover:border-white/30 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Close
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                closeRecordingDialog();
-                scrollToSection("forum-updates");
-              }}
-              className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-full bg-white text-[#0C0C0C] text-sm font-medium hover:bg-[#eaeaea] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <span>Get forum updates</span>
-              <ArrowRightIcon className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </dialog>
     </div>
   );
 }
