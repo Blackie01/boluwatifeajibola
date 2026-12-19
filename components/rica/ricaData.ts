@@ -187,34 +187,41 @@ export const FORUM_LENS_SUMMARIES = [
   },
 ];
 
-export const AFTER_EVENT_ARTIFACTS = [
+export interface AfterEventArtifact {
+  id: string;
+  index: string;
+  title: string;
+  actionLabel: string;
+  href: string;
+  external?: boolean;
+  detail: string;
+}
+
+export const AFTER_EVENT_ARTIFACTS: AfterEventArtifact[] = [
   {
     id: "recording",
     index: "01",
     title: "Recording",
-    status: "Coming soon",
+    actionLabel: "Watch recording",
+    href: "https://youtu.be/4DM20VVxW_s?si=zIepROymJD8BM_zY",
+    external: true,
     detail: "Full video and audio capture from the inaugural session.",
   },
   {
-    id: "highlights",
-    index: "02",
-    title: "Discussion highlights",
-    status: "Coming soon",
-    detail: "Curated provocations, questions, and moments of exchange.",
-  },
-  {
     id: "reflections",
-    index: "03",
+    index: "02",
     title: "Reflections",
-    status: "Coming soon",
+    actionLabel: "Read reflections",
+    href: "/rica-platform/notebook/reflections",
     detail:
       "Post-event essays and synthesis notes linked with The RICA Notebook.",
   },
   {
     id: "resources",
-    index: "04",
+    index: "03",
     title: "Resources",
-    status: "Coming soon",
+    actionLabel: "Explore resources",
+    href: "/rica-platform/notebook#practical-resources",
     detail:
       "Reading lists, frameworks, and practical tools shared by speakers.",
   },

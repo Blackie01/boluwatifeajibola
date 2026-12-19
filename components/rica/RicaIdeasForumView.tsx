@@ -602,35 +602,63 @@ export default function RicaIdeasForumView() {
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
-              {AFTER_EVENT_ARTIFACTS.map((artifact, idx) => (
-                <motion.article
-                  key={artifact.id}
-                  {...revealUp(idx * 0.06)}
-                  className="rounded-2xl border border-dashed border-black/15 bg-white/75 p-6 flex flex-col justify-between min-h-[168px] transition-colors duration-300 hover:border-black/30 hover:bg-white"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-6">
-                    <span className="font-mono text-[11px] tracking-[0.16em] text-[#888888]">
-                      {artifact.index}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/[0.04] font-mono text-[10px] uppercase tracking-[0.16em] text-[#666666]">
-                      {artifact.status}
-                    </span>
-                  </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+              {AFTER_EVENT_ARTIFACTS.map((artifact, idx) => {
+                const cardContent = (
+                  <>
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-6">
+                        <span className="font-mono text-[11px] tracking-[0.16em] text-[#888888]">
+                          {artifact.index}
+                        </span>
+                        <ArrowRightIcon className="w-4 h-4 text-[#0a0a0a]/40 group-hover:text-[#0a0a0a] transition-all duration-300 group-hover:translate-x-1" />
+                      </div>
 
-                  <div>
-                    <h3
-                      className="text-lg font-medium tracking-tight text-[#0a0a0a] mb-1.5"
-                      style={{ fontFamily: "var(--font-outfit), sans-serif" }}
-                    >
-                      {artifact.title}
-                    </h3>
-                    <p className="text-xs sm:text-[13px] text-[#666666] font-light leading-relaxed">
-                      {artifact.detail}
-                    </p>
-                  </div>
-                </motion.article>
-              ))}
+                      <h3
+                        className="text-xl font-medium tracking-tight text-[#0a0a0a] mb-2"
+                        style={{ fontFamily: "var(--font-outfit), sans-serif" }}
+                      >
+                        {artifact.title}
+                      </h3>
+                      <p className="text-sm text-[#666666] font-light leading-relaxed">
+                        {artifact.detail}
+                      </p>
+                    </div>
+
+                    <div className="mt-7 pt-4 border-t border-black/[0.06] flex items-center justify-between">
+                      <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#0a0a0a]/75 group-hover:text-[#0a0a0a] transition-colors">
+                        <span>{artifact.actionLabel}</span>
+                      </span>
+                    </div>
+                  </>
+                );
+
+                return (
+                  <motion.article
+                    key={artifact.id}
+                    {...revealUp(idx * 0.06)}
+                    className="group rounded-2xl border border-black/10 bg-white flex flex-col min-h-[210px] overflow-hidden transition-all duration-300 hover:border-black/25 hover:shadow-[0_18px_44px_-24px_rgba(0,0,0,0.14)]"
+                  >
+                    {artifact.external ? (
+                      <a
+                        href={artifact.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 p-6 sm:p-7 flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a0a0a] rounded-2xl"
+                      >
+                        {cardContent}
+                      </a>
+                    ) : (
+                      <Link
+                        href={artifact.href}
+                        className="flex-1 p-6 sm:p-7 flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a0a0a] rounded-2xl"
+                      >
+                        {cardContent}
+                      </Link>
+                    )}
+                  </motion.article>
+                );
+              })}
             </div>
           </div>
         </div>
