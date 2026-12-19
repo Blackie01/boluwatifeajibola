@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -47,69 +47,11 @@ function PlayIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   );
 }
 
-function PauseIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      fill="currentColor"
-      className={className}
-    >
-      <rect x="3.5" y="3" width="3" height="10" rx="0.75" />
-      <rect x="9.5" y="3" width="3" height="10" rx="0.75" />
-    </svg>
-  );
-}
-
-function VolumeMutedIcon({
-  className = "w-3.5 h-3.5",
-}: {
-  className?: string;
-}) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      fill="none"
-      className={className}
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M8.5 3.5 5 6.25H2.75v3.5H5l3.5 2.75v-9Z" />
-      <path d="m11.5 6.25 3 3.5m0-3.5-3 3.5" />
-    </svg>
-  );
-}
-
-function VolumeOnIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      fill="none"
-      className={className}
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M8.5 3.5 5 6.25H2.75v3.5H5l3.5 2.75v-9Z" />
-      <path d="M11.25 5.75a3.25 3.25 0 0 1 0 4.5" />
-      <path d="M13 4a5.75 5.75 0 0 1 0 8" />
-    </svg>
-  );
-}
-
 export default function RicaIdeasForumView() {
   const prefersReducedMotion = useReducedMotion();
   const [selectedQualifierId, setSelectedQualifierId] = useState<string>(
     INAUGURAL_CONVERSATION.qualifiers[0].id,
   );
-  const videoIframeRef = useRef<HTMLIFrameElement>(null);
-  const [isVideoPlaying, setIsVideoPlaying] = useState(!prefersReducedMotion);
-  const [isVideoMuted, setIsVideoMuted] = useState(true);
 
   // Forum updates signup state
   const [email, setEmail] = useState("");
@@ -122,25 +64,6 @@ export default function RicaIdeasForumView() {
     INAUGURAL_CONVERSATION.qualifiers.find(
       (q) => q.id === selectedQualifierId,
     ) ?? INAUGURAL_CONVERSATION.qualifiers[0];
-
-  const sendPlayerCommand = (func: string) => {
-    videoIframeRef.current?.contentWindow?.postMessage(
-      JSON.stringify({ event: "command", func, args: [] }),
-      "https://www.youtube.com",
-    );
-  };
-
-  const toggleVideoPlayback = () => {
-    const next = !isVideoPlaying;
-    sendPlayerCommand(next ? "playVideo" : "pauseVideo");
-    setIsVideoPlaying(next);
-  };
-
-  const toggleVideoMute = () => {
-    const next = !isVideoMuted;
-    sendPlayerCommand(next ? "mute" : "unMute");
-    setIsVideoMuted(next);
-  };
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -455,45 +378,11 @@ export default function RicaIdeasForumView() {
 
               {/* Right Side: Full-Width Uncropped Auto-playing YouTube Video + Short Bottom Fade Overlay */}
               <div className="relative lg:col-span-7 bg-black overflow-hidden flex flex-col justify-between">
-                {/* Sleek Top-Right Video Controls */}
-                <div
-                  role="group"
-                  aria-label="Preview video controls"
-                  className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 lg:top-4 lg:right-4 z-30 inline-flex items-center rounded-sm bg-[#0C0C0C]/70 backdrop-blur-md border border-white/15 divide-x divide-white/15 shadow-lg"
-                >
-                  <button
-                    type="button"
-                    onClick={toggleVideoPlayback}
-                    aria-label={isVideoPlaying ? "Pause preview video" : "Play preview video"}
-                    className="min-w-[36px] min-h-[36px] px-2.5 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  >
-                    {isVideoPlaying ? (
-                      <PauseIcon className="w-3.5 h-3.5" />
-                    ) : (
-                      <PlayIcon className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={toggleVideoMute}
-                    aria-label={isVideoMuted ? "Unmute preview video" : "Mute preview video"}
-                    className="min-w-[36px] min-h-[36px] px-2.5 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  >
-                    {isVideoMuted ? (
-                      <VolumeMutedIcon className="w-3.5 h-3.5" />
-                    ) : (
-                      <VolumeOnIcon className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                </div>
-
                 {/* Full-width 16:9 YouTube embed flushed to the top (zero cropping or zoom) */}
-                <div className="relative block lg:flex lg:flex-1 lg:items-start lg:justify-center w-full bg-black pointer-events-none">
+                <div className="relative block lg:flex lg:flex-1 lg:items-start lg:justify-center w-full bg-black">
                   <div className="relative w-full h-0 pt-[56.25%] lg:mt-[1px] overflow-hidden">
                     <iframe
-                      ref={videoIframeRef}
-                      src={`https://www.youtube.com/embed/q8vyKcBX6xQ?si=OVCYqTY8yk-0Zt5H&autoplay=${prefersReducedMotion ? 0 : 1}&mute=1&loop=1&playlist=q8vyKcBX6xQ&playsinline=1&controls=0&modestbranding=1&rel=0&enablejsapi=1`}
+                      src={`https://www.youtube.com/embed/q8vyKcBX6xQ?si=OVCYqTY8yk-0Zt5H&autoplay=${prefersReducedMotion ? 0 : 1}&mute=1&loop=1&playlist=q8vyKcBX6xQ&playsinline=1&controls=1&modestbranding=1&rel=0`}
                       title="The Inaugural RICA Ideas Forum — Beyond Ideas: Turning Knowledge into Change in an Uncertain World"
                       allow="autoplay; encrypted-media; picture-in-picture"
                       referrerPolicy="strict-origin-when-cross-origin"
