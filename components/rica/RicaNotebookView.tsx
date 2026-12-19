@@ -643,68 +643,108 @@ export default function RicaNotebookView() {
           {/* 3-Column Architectural Resource Cards */}
           {filteredResources.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-              {filteredResources.map((resource, idx) => (
-                <motion.article
-                  key={resource.id}
-                  initial={
-                    prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }
-                  }
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: prefersReducedMotion ? 0 : 0.45,
-                    delay: idx * 0.05,
-                    ease: EASE,
-                  }}
-                  className="group relative rounded-2xl bg-[#121212] border border-white/[0.09] p-7 sm:p-8 flex flex-col justify-between min-h-[250px] overflow-hidden transition-all duration-400 hover:border-white/25 hover:bg-[#151515]"
-                >
-                  {/* Top specular highlight */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-[1px] opacity-30 group-hover:opacity-100 transition-opacity duration-500"
-                    style={{
-                      background:
-                        "linear-gradient(90deg, transparent 5%, rgba(212,175,55,0.6) 50%, transparent 95%)",
-                    }}
-                  />
+              {filteredResources.map((resource, idx) => {
+                const isLink = Boolean(resource.href);
+                const hasModal = Boolean(
+                  resource.readingList && resource.readingList.length > 0,
+                );
+                const isAvailable = isLink || hasModal;
 
-                  <div>
-                    {/* Kind Badge + Status */}
-                    <div className="flex items-center justify-between gap-3 mb-6">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#fff]/30 bg-[#fff]/10 font-mono text-[10px] uppercase tracking-[0.18em] text-white/35">
-                        {resource.kind}
-                      </span>
+                const cardInner = (
+                  <>
+                    {/* Top specular highlight */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[1px] opacity-30 group-hover:opacity-100 transition-opacity duration-500"
+                      style={{
+                        background:
+                          "linear-gradient(90deg, transparent 5%, rgba(212,175,55,0.6) 50%, transparent 95%)",
+                      }}
+                    />
 
-                      {/* <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">
-                        Coming soon
-                      </span> */}
+                    <div>
+                      {/* Kind Badge + Status */}
+                      <div className="flex items-center justify-between gap-3 mb-6">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#fff]/30 bg-[#fff]/10 font-mono text-[10px] uppercase tracking-[0.18em] text-white/35">
+                          {resource.kind}
+                        </span>
+                      </div>
+
+                      <h3
+                        className="text-xl sm:text-[22px] leading-snug tracking-[-0.02em] font-medium text-white mb-3"
+                        style={{
+                          fontFamily: "var(--font-outfit), sans-serif",
+                        }}
+                      >
+                        {resource.title}
+                      </h3>
+
+                      <p className="text-sm text-[#a0a0a0] font-light leading-relaxed">
+                        {resource.summary}
+                      </p>
                     </div>
 
-                    <h3
-                      className="text-xl sm:text-[22px] leading-snug tracking-[-0.02em] font-medium text-white mb-3"
-                      style={{
-                        fontFamily: "var(--font-outfit), sans-serif",
-                      }}
-                    >
-                      {resource.title}
-                    </h3>
+                    {/* Footer info */}
+                    <div className="mt-8 pt-5 border-t border-white/[0.08] flex items-center justify-between gap-4">
+                      {isAvailable ? (
+                        <span className="inline-flex items-center gap-2 min-h-[36px] text-sm font-medium text-[#d4af37] group-hover:text-white transition-colors duration-300">
+                          <span>{resource.actionLabel}</span>
+                          <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                        </span>
+                      ) : (
+                        <p className="inline-flex items-center gap-2 min-h-[36px] text-sm font-medium text-white/60">
+                          <span>Coming soon</span>
+                        </p>
+                      )}
+                    </div>
+                  </>
+                );
 
-                    <p className="text-sm text-[#a0a0a0] font-light leading-relaxed">
-                      {resource.summary}
-                    </p>
-                  </div>
-
-                  {/* Footer info */}
-                  <div className="mt-8 pt-5 border-t border-white/[0.08] flex items-center justify-between gap-4">
-                    <p
-                      className="group/btn inline-flex items-center gap-2 min-h-[36px] text-sm font-medium text-white  transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white rounded-sm"
-                    >
-                      <span className="decoration-white/30  group-hover/btn:decoration-[#e5c76b]">
-                        Coming soon
-                      </span>
-                    </p>
-                  </div>
-                </motion.article>
-              ))}
+                return (
+                  <motion.article
+                    key={resource.id}
+                    initial={
+                      prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }
+                    }
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: prefersReducedMotion ? 0 : 0.45,
+                      delay: idx * 0.05,
+                      ease: EASE,
+                    }}
+                    className={`group relative rounded-2xl bg-[#121212] border border-white/[0.09] min-h-[250px] overflow-hidden transition-all duration-400 hover:border-white/25 hover:bg-[#151515] ${
+                      isAvailable
+                        ? "flex flex-col"
+                        : "p-7 sm:p-8 flex flex-col justify-between"
+                    }`}
+                  >
+                    {isLink && resource.href ? (
+                      <a
+                        href={resource.href}
+                        target="_blank"
+                        rel={
+                          resource.href.startsWith("http")
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
+                        className="flex-1 p-7 sm:p-8 flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white rounded-2xl"
+                      >
+                        {cardInner}
+                      </a>
+                    ) : hasModal ? (
+                      <button
+                        type="button"
+                        onClick={() => openResourceDialog(resource)}
+                        className="flex-1 w-full text-left p-7 sm:p-8 flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white rounded-2xl"
+                      >
+                        {cardInner}
+                      </button>
+                    ) : (
+                      cardInner
+                    )}
+                  </motion.article>
+                );
+              })}
             </div>
           ) : (
             <div className="rounded-sm border border-dashed border-white/15 bg-white/[0.02] p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -951,7 +991,7 @@ export default function RicaNotebookView() {
       </dialog>
 
       {/* =====================================================================
-          NATIVE ACCESSIBLE DIALOG: RESOURCE PREVIEW
+          NATIVE ACCESSIBLE DIALOG: RESOURCE / READING LIST READER
          ===================================================================== */}
       <dialog
         ref={resourceDialogRef}
@@ -961,17 +1001,19 @@ export default function RicaNotebookView() {
             closeResourceDialog();
           }
         }}
-        className="m-auto w-[min(540px,calc(100vw-2rem))] rounded-2xl bg-[#111111] text-white border border-white/15 p-0 shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-md"
+        className="m-auto w-[min(680px,calc(100vw-2rem))] max-h-[85vh] overflow-y-auto rounded-2xl bg-[#111111] text-white border border-white/15 p-0 shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-md"
       >
-        <div className="p-6 sm:p-8">
-          <div className="flex items-start justify-between gap-4 mb-5">
+        <div className="p-6 sm:p-9">
+          <div className="flex items-start justify-between gap-4 mb-6">
             <div>
-              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#e5c76b] mb-2">
-                {activeResource.kind} · Coming soon
-              </span>
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5B26B]">
+                  {activeResource.kind}
+                </span>
+              </div>
               <h2
                 id="resource-preview-title"
-                className="text-2xl font-medium tracking-tight text-white leading-snug"
+                className="text-2xl sm:text-3xl font-medium tracking-tight text-white leading-tight"
                 style={{ fontFamily: "var(--font-outfit), sans-serif" }}
               >
                 {activeResource.title}
@@ -981,35 +1023,51 @@ export default function RicaNotebookView() {
             <button
               type="button"
               onClick={closeResourceDialog}
-              aria-label="Close resource preview"
+              aria-label={`Close ${activeResource.kind.toLowerCase()}`}
               className="min-w-[36px] min-h-[36px] shrink-0 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/10 text-white/75 hover:text-white flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <CloseIcon />
             </button>
           </div>
 
-          <p className="text-sm sm:text-[15px] text-[#a0a0a0] font-light leading-relaxed mb-6">
-            {activeResource.previewDetail}
-          </p>
+          {activeResource.readingList &&
+          activeResource.readingList.length > 0 ? (
+            <div className="mb-8">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/45 mb-4">
+                Reading list:
+              </p>
+              <ol className="space-y-4">
+                {activeResource.readingList.map((item, i) => (
+                  <li
+                    key={item.title}
+                    className="flex items-start gap-3.5 text-sm sm:text-[15px] leading-relaxed pb-4 border-b border-white/[0.08] last:border-b-0 last:pb-0"
+                  >
+                    <span className="font-mono text-xs text-[#F5B26B] pt-0.5 shrink-0">
+                      {i + 1}.
+                    </span>
+                    <p className="text-[#b5b5b5] font-light">
+                      <span className="text-white font-medium">
+                        {item.title}
+                      </span>{" "}
+                      — {item.author}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : (
+            <p className="text-sm sm:text-[15px] text-[#b5b5b5] font-light leading-relaxed mb-8">
+              {activeResource.previewDetail}
+            </p>
+          )}
 
-          <div className="flex flex-wrap items-center justify-end gap-3">
+          <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-end gap-3">
             <button
               type="button"
               onClick={closeResourceDialog}
-              className="min-h-[42px] px-4 py-2 rounded-full border border-white/15 text-sm text-white/80 hover:text-white hover:border-white/30 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="min-h-[42px] px-4 py-2 rounded-sm border border-white/15 text-sm text-white/80 hover:text-white hover:border-white/30 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Close
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                closeResourceDialog();
-                scrollToSection("notebook-updates");
-              }}
-              className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-full bg-white text-[#0C0C0C] text-sm font-medium hover:bg-[#eaeaea] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <span>Notify me on release</span>
-              <ArrowRightIcon className="w-4 h-4" />
             </button>
           </div>
         </div>

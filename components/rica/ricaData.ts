@@ -136,14 +136,16 @@ export const FORUM_TENSIONS = [
   },
   {
     index: "02",
-    title: "Some evidence fail to get to the people with the relevant lever to take action",
+    title:
+      "Some evidence fail to get to the people with the relevant lever to take action",
     tag: "Translation & Reach",
     accent: "#F5B26B",
     tintBg: "rgba(245, 178, 107, 0.09)",
   },
   {
     index: "03",
-    title: "Creative work with potential to challenge assumptions often goes unrecognised",
+    title:
+      "Creative work with potential to challenge assumptions often goes unrecognised",
     tag: "Visibility & Credit",
     accent: "#C9A4FF",
     tintBg: "rgba(201, 164, 255, 0.08)",
@@ -205,14 +207,16 @@ export const AFTER_EVENT_ARTIFACTS = [
     index: "03",
     title: "Reflections",
     status: "Coming soon",
-    detail: "Post-event essays and synthesis notes linked with The RICA Notebook.",
+    detail:
+      "Post-event essays and synthesis notes linked with The RICA Notebook.",
   },
   {
     id: "resources",
     index: "04",
     title: "Resources",
     status: "Coming soon",
-    detail: "Reading lists, frameworks, and practical tools shared by speakers.",
+    detail:
+      "Reading lists, frameworks, and practical tools shared by speakers.",
   },
 ];
 
@@ -231,14 +235,21 @@ export interface NotebookReflection {
   previewParagraphs?: string[];
 }
 
+export interface ReadingListItem {
+  title: string;
+  author: string;
+}
+
 export interface NotebookResource {
   id: string;
-  kind: "Guide" | "Toolkit" | "Reading list";
-  actionLabel: "Download" | "Open";
+  kind: string;
+  actionLabel: string;
   lenses: RicaLensId[];
   title: string;
   summary: string;
-  status: "coming-soon";
+  status: "available" | "coming-soon";
+  href?: string;
+  readingList?: ReadingListItem[];
   previewDetail: string;
 }
 
@@ -269,9 +280,9 @@ export const MORE_REFLECTIONS: NotebookReflection[] = [
     lens: "research",
     lensLabel: "Research",
     accent: "#93ADFF",
-    title: '"Who research epp?" Prevailing assumptions about the value and future of academic research.',
-    summary:
-      "",
+    title:
+      '"Who research epp?" Prevailing assumptions about the value and future of academic research.',
+    summary: "",
     dateLabel: "Forthcoming",
     readTime: "Essay",
     status: "coming-soon",
@@ -281,9 +292,9 @@ export const MORE_REFLECTIONS: NotebookReflection[] = [
     lens: "creativity",
     lensLabel: "Creativity",
     accent: "#C9A4FF",
-    title: "What can music teach us about collaboration? A reflection on how music elements can be adapted to how we create meaningful outcomes",
-    summary:
-      "",
+    title:
+      "What can music teach us about collaboration? A reflection on how music elements can be adapted to how we create meaningful outcomes",
+    summary: "",
     dateLabel: "Forthcoming",
     readTime: "Essay",
     status: "coming-soon",
@@ -293,9 +304,9 @@ export const MORE_REFLECTIONS: NotebookReflection[] = [
     lens: "activism",
     lensLabel: "Activism",
     accent: "#FF8DA1",
-    title: "Celebrating changemakers: Tributes to lives that reveal what is possible",
-    summary:
-      "",
+    title:
+      "Celebrating changemakers: Tributes to lives that reveal what is possible",
+    summary: "",
     dateLabel: "Forthcoming",
     readTime: "Essay",
     status: "coming-soon",
@@ -305,37 +316,48 @@ export const MORE_REFLECTIONS: NotebookReflection[] = [
 export const NOTEBOOK_RESOURCES: NotebookResource[] = [
   {
     id: "impact-planning-guide",
-    kind: "Guide",
-    actionLabel: "Download",
+    kind: "Resource",
+    actionLabel: "Open Launchpad",
     lenses: ["impact", "research"],
-    title: "Research Impact Planning Guide",
-    summary:
-      "A practical tool for designing impact into research",
-    status: "coming-soon",
+    title: "RICA Idea Launchpad",
+    summary: "Seven questions to help you move from idea to action.",
+    status: "available",
+    href: "/files/RICA-Idea-Launchpad-V1.pdf",
     previewDetail:
       "A concise PDF guide covering stakeholder mapping, impact pathways, and evidencing change for grant proposals and research teams.",
   },
   {
     id: "public-engagement-checklist",
-    kind: "Toolkit",
-    actionLabel: "Download",
+    kind: "Guide",
+    actionLabel: "Open Guide",
     lenses: ["research", "creativity", "impact"],
-    title: "Ideas translation toolkit:",
-    summary:
-      " For navigating translational processes between ideas and change ",
-    status: "coming-soon",
+    title: "What to Expect on the Journey of an Idea",
+    summary: "A visual guide to navigating the future of ideas.",
+    status: "available",
+    href: "/files/RICA-Journey-of-an-Idea-Flight.pdf",
     previewDetail:
       "A one-page diagnostic checklist designed for researchers, practitioners, and civic leaders preparing a brief, workshop, or funding bid.",
   },
   {
     id: "rica-reading-list",
     kind: "Reading list",
-    actionLabel: "Open",
+    actionLabel: "Open Reading List",
     lenses: ["research", "impact", "creativity", "activism"],
     title: "Foundational RICA Reading List",
     summary:
-      "Curated essays, books, and creative works across research, impact, creativity, and activism.",
-    status: "coming-soon",
+      "Here are a few recommended readings for anyone interested in making change happen.",
+    status: "available",
+    readingList: [
+      {
+        title: "How Change Happens (Second Edition)",
+        author: "Duncan Green",
+      },
+      {
+        title:
+          "From Ideas to Impact: A Playbook for Influencing and Implementing Change in a Divided World",
+        author: "Michael Sheldrick",
+      },
+    ],
     previewDetail:
       "A living curated list spanning scholarship on governance, impact strategy, creative practice, and social movements.",
   },
