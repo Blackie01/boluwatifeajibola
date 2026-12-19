@@ -205,7 +205,7 @@ export const AFTER_EVENT_ARTIFACTS: AfterEventArtifact[] = [
     actionLabel: "Watch recording",
     href: "https://youtu.be/4DM20VVxW_s?si=zIepROymJD8BM_zY",
     external: true,
-    detail: "Full video and audio capture from the inaugural session.",
+    detail: "Full video from the inaugural session.",
   },
   {
     id: "reflections",
@@ -214,7 +214,7 @@ export const AFTER_EVENT_ARTIFACTS: AfterEventArtifact[] = [
     actionLabel: "Read reflections",
     href: "/rica-platform/notebook/reflections",
     detail:
-      "Post-event essays and synthesis notes linked with The RICA Notebook.",
+      "Personal perspectives on the questions at the heart of RICA.",
   },
   {
     id: "resources",
@@ -223,7 +223,7 @@ export const AFTER_EVENT_ARTIFACTS: AfterEventArtifact[] = [
     actionLabel: "Explore resources",
     href: "/rica-platform/notebook#practical-resources",
     detail:
-      "Reading lists, frameworks, and practical tools shared by speakers.",
+      "Practical tools to take your ideas forward.",
   },
 ];
 
