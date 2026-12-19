@@ -67,14 +67,6 @@ export default function RicaNotebookView() {
   >("idle");
   const [statusMessage, setStatusMessage] = useState("");
 
-  const activeLens = useMemo(
-    () =>
-      lensFilter
-        ? (RICA_LENSES.find((l) => l.id === lensFilter) ?? null)
-        : null,
-    [lensFilter],
-  );
-
   const showFeaturedReflection =
     lensFilter === null || lensFilter === FEATURED_REFLECTION.lens;
 
@@ -83,14 +75,6 @@ export default function RicaNotebookView() {
       lensFilter === null
         ? MORE_REFLECTIONS
         : MORE_REFLECTIONS.filter((item) => item.lens === lensFilter),
-    [lensFilter],
-  );
-
-  const filteredResources = useMemo(
-    () =>
-      lensFilter === null
-        ? NOTEBOOK_RESOURCES
-        : NOTEBOOK_RESOURCES.filter((res) => res.lenses.includes(lensFilter)),
     [lensFilter],
   );
 
@@ -641,9 +625,8 @@ export default function RicaNotebookView() {
           </motion.div>
 
           {/* 3-Column Architectural Resource Cards */}
-          {filteredResources.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-              {filteredResources.map((resource, idx) => {
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+            {NOTEBOOK_RESOURCES.map((resource, idx) => {
                 const isLink = Boolean(resource.href);
                 const hasModal = Boolean(
                   resource.readingList && resource.readingList.length > 0,
@@ -746,20 +729,6 @@ export default function RicaNotebookView() {
                 );
               })}
             </div>
-          ) : (
-            <div className="rounded-sm border border-dashed border-white/15 bg-white/[0.02] p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <p className="text-sm text-[#a0a0a0] font-light">
-                No {activeLens?.name ?? ""} resources published yet.
-              </p>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2 rounded-sm bg-white text-[#0C0C0C] text-xs font-medium cursor-pointer"
-              >
-                <span>Show all resources</span>
-              </button>
-            </div>
-          )}
         </div>
       </section>
 
