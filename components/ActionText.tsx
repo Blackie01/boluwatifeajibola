@@ -28,8 +28,14 @@ export default function ActionText({ text, href, theme = 'dark', target }: Actio
   const containerClasses = `group relative ${baseTextColor} ${hoverTextColor} transition-colors duration-300 ease-out ${hoverCursor} pb-1 inline-block`;
 
   if (href) {
+    const isExternalBlank = target === "_blank";
     return (
-      <Link target={target} href={href} className={containerClasses}>
+      <Link
+        target={target}
+        rel={isExternalBlank ? "noopener noreferrer" : undefined}
+        href={href}
+        className={containerClasses}
+      >
         {content}
       </Link>
     );

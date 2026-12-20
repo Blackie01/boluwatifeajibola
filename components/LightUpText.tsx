@@ -21,7 +21,7 @@ export default function LightUpText({
   inactiveColor = "#323435",
 }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLHeadingElement>(null);
+  const textRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     if (!textRef.current || !sectionRef.current) return;
@@ -61,7 +61,7 @@ export default function LightUpText({
       ref={sectionRef}
       className={`relative ${styles}`}
     >
-      <h2
+      <p
         ref={textRef}
         className={textClassName}
       >
@@ -70,7 +70,7 @@ export default function LightUpText({
             {word}{" "}
           </span>
         ))}
-      </h2>
+      </p>
     </div>
   );
 }

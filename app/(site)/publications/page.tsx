@@ -58,7 +58,7 @@ const allPublications = [
         title: "Labour and Just Transition in Nigeria: Between Fragmentation and Multi-Level Coordination",
         source: "Nigeria Case Report / Leeds Business School/Hans Böckler Foundation.",
         linkText: "Read publication",
-        href: "https://justtransition.leeds.ac.uk/wp-content/uploads/sites/169/2026/11/JT-COUNTRY-REPORT_NIGERIA_FINAL-2.pdf "
+        href: "https://justtransition.leeds.ac.uk/wp-content/uploads/sites/169/2026/11/JT-COUNTRY-REPORT_NIGERIA_FINAL-2.pdf"
       }
     ]
   },
@@ -124,7 +124,7 @@ const allPublications = [
 
 export default function PublicationsPage() {
     return (
-        <main className="min-h-screen bg-[#0C0C0C] text-white pt-60 pb-32 px-6 md:px-12 flex flex-col justify-start overflow-clip">
+        <div className="min-h-screen bg-[#0C0C0C] text-white pt-60 pb-32 px-6 md:px-12 flex flex-col justify-start overflow-clip">
             <div className="max-w-7xl mx-auto w-full">
                 <PageTitle
                     title="Publications"
@@ -136,7 +136,7 @@ export default function PublicationsPage() {
                     <div key={index} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
                       <div className="lg:col-span-4 h-full relative">
                         <div className="sticky top-32">
-                          <motion.h3 
+                          <motion.h2 
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-10% 0px" }}
@@ -145,7 +145,7 @@ export default function PublicationsPage() {
                             style={{ fontFamily: "var(--font-outfit), sans-serif" }}
                           >
                             {group.category}
-                          </motion.h3>
+                          </motion.h2>
                         </div>
                       </div>
                       
@@ -159,9 +159,9 @@ export default function PublicationsPage() {
                             transition={{ duration: 0.6, delay: pIndex * 0.1 }}
                             className="border-t border-white/10 pt-8 group"
                           >
-                            <h4 className="text-[20px] md:text-[24px] leading-tight font-medium text-gray-200 group-hover:text-white transition-colors duration-300 mb-4">
+                            <h3 className="text-[20px] md:text-[24px] leading-tight font-medium text-gray-200 group-hover:text-white transition-colors duration-300 mb-4">
                               {item.title}
-                            </h4>
+                            </h3>
                             
                             <div className="text-[#a0a0a0] text-[15px] mb-6 font-light">
                               {item.source}
@@ -191,6 +191,6 @@ export default function PublicationsPage() {
                   ))}
                 </div>
             </div>
-        </main>
+        </div>
     )
 }

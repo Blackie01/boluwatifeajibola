@@ -447,7 +447,12 @@ export default function RicaNotebookView() {
                     className="text-3xl sm:text-[36px] lg:text-[40px] leading-[1.08] tracking-[-0.03em] font-medium text-[#0a0a0a] mb-5"
                     style={{ fontFamily: "var(--font-outfit), sans-serif" }}
                   >
-                    {FEATURED_REFLECTION.title}
+                    <Link
+                      href={`/rica-platform/notebook/reflections/${FEATURED_REFLECTION.id}`}
+                      className="hover:opacity-75 transition-opacity"
+                    >
+                      {FEATURED_REFLECTION.title}
+                    </Link>
                   </h2>
 
                   {/* Date + Read time */}
@@ -457,7 +462,7 @@ export default function RicaNotebookView() {
                   </p>
                 </div>
 
-                <div>
+                <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={openReflectionDialog}
@@ -466,6 +471,12 @@ export default function RicaNotebookView() {
                     <span>Read the reflection</span>
                     <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </button>
+                  <Link
+                    href={`/rica-platform/notebook/reflections/${FEATURED_REFLECTION.id}`}
+                    className="inline-flex items-center gap-2 min-h-[46px] px-4 py-3 text-sm font-medium text-[#0a0a0a] underline decoration-black/25 underline-offset-4 hover:decoration-black transition-colors"
+                  >
+                    Open full article
+                  </Link>
                 </div>
               </div>
 
@@ -772,13 +783,10 @@ export default function RicaNotebookView() {
           SECTION 5: CLOSING INBOX SUBSCRIPTION (CRISP WHITE)
          ===================================================================== */}
       <section
-        className="w-full bg-[#0C0C0C] text-white pt-24 md:pt-32 border-t border-white/[0.08]"
+        id="notebook-updates"
+        className="w-full bg-[#0C0C0C] text-white pt-24 md:pt-32 pb-24 md:pb-28 border-t border-white/[0.08]"
       >
-        <section
-          id="notebook-updates"
-          className="w-full bg-[#0C0C0C] text-white pb-24 md:pb-28"
-        >
-          <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
             <motion.div
               {...revealUp(0)}
               className="relative rounded-2xl border border-white/[0.09] bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-8 sm:p-12 lg:p-16 overflow-hidden"
@@ -883,7 +891,6 @@ export default function RicaNotebookView() {
               </div>
             </motion.div>
           </div>
-        </section>
       </section>
 
       {/* =====================================================================

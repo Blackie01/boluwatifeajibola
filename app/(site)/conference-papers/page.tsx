@@ -5,6 +5,24 @@ import { motion } from "framer-motion"
 import PageTitle from "@/components/PageTitle"
 import EditorialImage from "@/components/EditorialImage"
 import { researchPapersData } from "@/utils/researchPapers"
+import { buildBreadcrumbJsonLd, PERSON_ID, SITE_URL } from "@/utils/seo"
+
+const conferencePapersJsonLd = [
+    buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Conference Papers", path: "/conference-papers" },
+    ]),
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}/conference-papers`,
+        name: "Conference Papers by Bolu Ajibola",
+        url: `${SITE_URL}/conference-papers`,
+        description:
+            "Conference papers and academic presentations by Bolu Ajibola on governance, democracy, social movements, and development.",
+        author: { "@id": PERSON_ID },
+    },
+];
 
 const galleryImages = [
     { src: "/conference-papers-images/CAAS 2026.jpeg", aspect: "aspect-[4/5]", alt: "CAAS 2026" },
@@ -18,7 +36,11 @@ const galleryImages = [
 
 export default function ConferencePapers(){
     return (
-        <main className="min-h-screen bg-[#0C0C0C] flex flex-col justify-start overflow-clip">
+        <div className="min-h-screen bg-[#0C0C0C] flex flex-col justify-start overflow-clip">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(conferencePapersJsonLd) }}
+            />
             <section className="text-white pt-60 pb-32 px-6 md:px-12 w-full">
                 <div className="max-w-7xl mx-auto w-full">
                     <PageTitle
@@ -126,6 +148,6 @@ export default function ConferencePapers(){
                     </div>
                 </div>
             </section>
-        </main>
+        </div>
     )
 }

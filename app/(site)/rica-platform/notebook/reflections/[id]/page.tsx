@@ -5,6 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import PageTitle from "@/components/PageTitle";
 import { getReflectionById, reflections } from "@/utils/ricaReflectionsData";
+import {
+  buildBreadcrumbJsonLd,
+  createPageMetadata,
+  PERSON_ID,
+  SITE_URL,
+  truncateDescription,
+} from "@/utils/seo";
 
 export function generateStaticParams() {
   return reflections.map((reflection) => ({
@@ -24,19 +31,21 @@ export async function generateMetadata({
     return { title: "Reflection Not Found" };
   }
 
-  return {
+  return createPageMetadata({
     title: reflection.title,
-    description: reflection.introParagraphs[0],
-    alternates: {
-      canonical: `/rica-platform/notebook/reflections/${reflection.id}`,
+    ogTitle: `${reflection.title} | The RICA Notebook`,
+    description: truncateDescription(reflection.introParagraphs[0]),
+    path: `/rica-platform/notebook/reflections/${reflection.id}`,
+    image: {
+      url: reflection.image,
+      width: 1024,
+      height: 682,
+      alt: reflection.title,
     },
-    openGraph: {
-      title: `${reflection.title} | The RICA Notebook`,
-      description: reflection.introParagraphs[0],
-      url: `/rica-platform/notebook/reflections/${reflection.id}`,
-      images: [reflection.image],
-    },
-  };
+    type: "article",
+    publishedTime: reflection.datePublished,
+    authors: [reflection.author],
+  });
 }
 
 export default async function ReflectionDetailPage({
@@ -51,8 +60,61 @@ export default async function ReflectionDetailPage({
     notFound();
   }
 
+  const pageUrl = `${SITE_URL}/rica-platform/notebook/reflections/${reflection.id}`;
+  const articleBodyText = reflection.blocks
+    .map((block) =>
+      block.type === "heading"
+        ? block.text
+        : block.segments
+            .map((seg) => (seg.type === "link" ? seg.label : seg.value))
+            .join(""),
+    )
+    .join(" ");
+  const wordCount = articleBodyText.trim().split(/\s+/).length;
+
+  const jsonLd = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "RICA Platform", path: "/rica-platform" },
+      { name: "The RICA Notebook", path: "/rica-platform/notebook" },
+      { name: "Reflections", path: "/rica-platform/notebook/reflections" },
+      {
+        name: reflection.title,
+        path: `/rica-platform/notebook/reflections/${reflection.id}`,
+      },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": pageUrl,
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": pageUrl,
+      },
+      headline: reflection.title,
+      description: reflection.introParagraphs[0],
+      image: `${SITE_URL}${reflection.image}`,
+      datePublished: reflection.datePublished,
+      dateModified: reflection.datePublished,
+      author: { "@id": PERSON_ID },
+      publisher: { "@id": PERSON_ID },
+      articleSection: reflection.lensLabel,
+      inLanguage: "en-GB",
+      wordCount,
+      isPartOf: {
+        "@type": "Blog",
+        "@id": `${SITE_URL}/rica-platform/notebook`,
+        name: "The RICA Notebook",
+      },
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-[#0C0C0C] text-white pt-60 flex flex-col justify-start overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="max-w-7xl mx-auto w-full px-6 md:px-12">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8 md:mb-12">
           <Link

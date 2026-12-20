@@ -40,7 +40,7 @@ export const researchPapersData = [
                 ]
             },
             {
-                id: 4,
+                id: 18,
                 title: "Tracing activist trajectories between democratic origins and futures: A biographical approach.",
                 conferenceName: "Lagos Studies Association Conference",
                 location: "Lagos, Nigeria",

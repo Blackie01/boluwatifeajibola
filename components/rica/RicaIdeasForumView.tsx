@@ -384,6 +384,7 @@ export default function RicaIdeasForumView() {
                     <iframe
                       src={`https://www.youtube.com/embed/q8vyKcBX6xQ?si=OVCYqTY8yk-0Zt5H&autoplay=${prefersReducedMotion ? 0 : 1}&mute=1&loop=1&playlist=q8vyKcBX6xQ&playsinline=1&controls=1&modestbranding=1&rel=0`}
                       title="The Inaugural RICA Ideas Forum — Beyond Ideas: Turning Knowledge into Change in an Uncertain World"
+                      loading="lazy"
                       allow="autoplay; encrypted-media; picture-in-picture"
                       referrerPolicy="strict-origin-when-cross-origin"
                       allowFullScreen
@@ -669,13 +670,9 @@ export default function RicaIdeasForumView() {
          ===================================================================== */}
       <section
         id="forum-updates"
-        className="w-full bg-[#0C0C0C] text-white pt-24 md:pt-32 border-t border-white/[0.08]"
+        className="w-full bg-[#0C0C0C] text-white pt-24 md:pt-32 pb-24 md:pb-28 border-t border-white/[0.08]"
       >
-        <section
-          id="platform-updates"
-          className="w-full bg-[#0C0C0C] text-white pb-24 md:pb-28"
-        >
-          <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div id="platform-updates" className="max-w-7xl mx-auto px-6 md:px-12">
             <motion.div
               {...revealUp(0)}
               className="relative rounded-2xl border border-white/[0.09] bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-8 sm:p-12 lg:p-16 overflow-hidden"
@@ -792,8 +789,7 @@ export default function RicaIdeasForumView() {
                 </div>
               </div>
             </motion.div>
-          </div>
-        </section>
+        </div>
       </section>
 
     </div>

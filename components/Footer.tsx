@@ -10,11 +10,15 @@ const navLinks = [
   { name: "Gallery", href: "/gallery" },
   { name: "Research", href: "/research" },
   { name: "Publications", href: "/publications" },
+  { name: "Conference Papers", href: "/conference-papers" },
   { name: "Creative Practice", href: "/creative-practice" },
+  { name: "Poetry", href: "/creative-practice/poems" },
   { name: "Research & Development", href: "/research-and-development" },
   { name: "Impact & Engagement", href: "/impact-and-engagement" },
   { name: "Speaking & Events", href: "/speaking-and-events" },
   { name: "RICA Platform", href: "/rica-platform" },
+  { name: "RICA Ideas Forum", href: "/rica-platform/ideas-forum" },
+  { name: "The RICA Notebook", href: "/rica-platform/notebook" },
   { name: "Work With Me", href: "/work-with-me" },
 ];
 
@@ -160,11 +164,11 @@ export default function Footer() {
           </div>
         }
       </section>
-      <footer className="w-full bg-[#0C0C0C] text-white pt-24 pb-8 px-6 md:px-12 lg:px-24 border-t border-white/10 relative z-50 mt-auto">
+      <footer className="w-full bg-[#0C0C0C] text-white pt-24 pb-8 px-6 md:px-12 xl:px-24 border-t border-white/10 relative z-50 mt-auto">
         <div className="max-w-7xl mx-auto flex flex-col gap-16 md:gap-24">
           {/* Top Section */}
-          <div className="flex flex-col md:flex-row justify-between items-start gap-12 md:gap-20">
-            <div className="flex flex-col gap-6 max-w-sm">
+          <div className="flex flex-col lg:flex-row justify-between items-start gap-12 xl:gap-20">
+            <div className="flex flex-col gap-6 max-w-sm lg:max-w-xs xl:max-w-sm">
               <Link href="/" className="inline-block">
                 <h3
                   className="text-2xl md:text-3xl font-medium tracking-tight"
@@ -193,7 +197,7 @@ export default function Footer() {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-12 sm:gap-24 w-full md:w-auto">
+            <div className="flex flex-col sm:flex-row gap-12 sm:gap-16 xl:gap-24 w-full lg:w-auto lg:shrink-0">
               {/* Links Column (Split into 2 columns) */}
               <div className="flex flex-col gap-4">
                 <h4
@@ -202,7 +206,7 @@ export default function Footer() {
                 >
                   Explore
                 </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-[repeat(2,minmax(max-content,1fr))] gap-x-8 xl:gap-x-12 gap-y-3.5">
                   {navLinks.map((link) => (
                     <Link
                       key={link.name}

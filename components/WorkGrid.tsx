@@ -78,7 +78,6 @@ export default function WorkGrid() {
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className={`object-cover ${item.objectPosition} filter grayscale transition-all duration-700 ease-out ${item.imageScale ?? "scale-105 group-hover:scale-100"}`}
-                  priority
                 />
               </div>
               

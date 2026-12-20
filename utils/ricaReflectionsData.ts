@@ -15,6 +15,7 @@ export interface ReflectionPost {
   lens: RicaLensId;
   lensLabel: string;
   accent: string;
+  datePublished: string;
   dateLabel: string;
   readTime: string;
   image: string;
@@ -33,6 +34,7 @@ export const reflections: ReflectionPost[] = [
     lens: "impact",
     lensLabel: "Impact",
     accent: "#F5B26B",
+    datePublished: "2026-12-04",
     dateLabel: "4th December 2026",
     readTime: "4 min read",
     image: "/rica/research-impact-uncertain-times.jpg",

@@ -60,7 +60,7 @@ export default function Contact() {
   };
 
   return (
-    <main className="min-h-screen bg-[#fbfbfb] text-[#0a0a0a] pt-32 md:pt-48 pb-24 px-6 md:px-12 lg:px-24">
+    <div className="min-h-screen bg-[#fbfbfb] text-[#0a0a0a] pt-32 md:pt-48 pb-24 px-6 md:px-12 lg:px-24">
       <div className="max-w-7xl mx-auto">
         
         {/* Header Section */}
@@ -220,6 +220,6 @@ export default function Contact() {
 
         </div>
       </div>
-    </main>
+    </div>
   )
 }

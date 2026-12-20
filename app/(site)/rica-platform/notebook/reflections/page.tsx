@@ -3,10 +3,40 @@ import Link from "next/link";
 import Image from "next/image";
 import PageTitle from "@/components/PageTitle";
 import { reflections } from "@/utils/ricaReflectionsData";
+import { buildBreadcrumbJsonLd, PERSON_ID, SITE_URL } from "@/utils/seo";
+
+const jsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "RICA Platform", path: "/rica-platform" },
+    { name: "The RICA Notebook", path: "/rica-platform/notebook" },
+    { name: "Reflections", path: "/rica-platform/notebook/reflections" },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Reflections — The RICA Notebook",
+    url: `${SITE_URL}/rica-platform/notebook/reflections`,
+    author: { "@id": PERSON_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: reflections.map((reflection, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: `${SITE_URL}/rica-platform/notebook/reflections/${reflection.id}`,
+        name: reflection.title,
+      })),
+    },
+  },
+];
 
 export default function ReflectionsIndexPage() {
   return (
     <div className="min-h-screen bg-[#0C0C0C] text-white pt-60 pb-32 flex flex-col justify-start">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="max-w-7xl mx-auto w-full px-6 md:px-12">
         <Link
           href="/rica-platform/notebook"
@@ -52,7 +82,8 @@ export default function ReflectionsIndexPage() {
               {/* Text Content */}
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#a0a0a0] mb-2">
-                  {reflection.author} · {reflection.dateLabel} · {reflection.readTime}
+                  {reflection.author} · {reflection.dateLabel} ·{" "}
+                  {reflection.readTime}
                 </p>
                 <h2
                   className="text-xl md:text-2xl text-white font-medium leading-snug group-hover:text-[#d4af37] transition-colors duration-300"

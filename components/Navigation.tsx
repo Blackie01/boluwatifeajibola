@@ -109,27 +109,58 @@ export default function Navigation() {
   const hasChildren = activeItem && activeItem.children.length > 0;
 
   return (
-    <nav className="fixed backdrop-blur-md top-0 left-0 right-0 z-[100] pt-6 px-6 md:px-12 flex justify-between items-center pointer-events-none">
+    <nav
+      aria-label="Primary navigation"
+      className="fixed backdrop-blur-md top-0 left-0 right-0 z-[100] pt-6 px-6 md:px-12 flex justify-between items-center pointer-events-none"
+    >
       {/* Logo */}
       <Link
         href="/"
+        aria-label="Bolu Ajibola — Home"
         className="pointer-events-auto mt-2 relative w-[250px] h-[50px] block"
       >
         <Image
           src="/logo-black-bg-preview-2.png"
-          alt="BoluAjibola Logo"
+          alt="Bolu Ajibola"
           fill
           priority
+          sizes="250px"
           className={`object-contain object-left transition-opacity duration-500 ease-in-out ${isLightBg ? "opacity-0" : "opacity-100"}`}
         />
         <Image
           src="/logo-white-bg-preview-2.png"
-          alt="BoluAjibola Logo"
+          alt=""
+          aria-hidden="true"
           fill
           priority
+          sizes="250px"
           className={`object-contain object-left transition-opacity duration-500 ease-in-out ${isLightBg ? "opacity-100" : "opacity-0"}`}
         />
       </Link>
+
+      {/* Crawl-accessible & screen-reader navigation tree when visual menu is collapsed */}
+      {!isOpen && (
+        <ul className="sr-only">
+          {MENU_ITEMS.map((item) => (
+            <li key={`sr-${item.name}`}>
+              {item.href ? (
+                <Link href={item.href}>{item.name}</Link>
+              ) : (
+                <span>{item.name}</span>
+              )}
+              {item.children.length > 0 && (
+                <ul>
+                  {item.children.map((child) => (
+                    <li key={`sr-${child.href}`}>
+                      <Link href={child.href}>{child.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
 
       {/* Right Section: Popover + Hamburger */}
       <div
@@ -149,24 +180,41 @@ export default function Navigation() {
               >
                 {/* Main Menu Bar */}
                 <div className="bg-[#111111]/90 backdrop-blur-md border border-white/10 rounded-full flex items-center p-1 shadow-2xl relative h-10">
-                  {MENU_ITEMS.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onClick={() => {
-                        if (item.href) {
+                  {MENU_ITEMS.map((item) =>
+                    item.href ? (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => {
                           setIsOpen(false);
                           setHoveredTab(null);
+                        }}
+                        className={`relative px-5 py-1.5 cursor-pointer text-sm hover:text-white transition-colors capitalize whitespace-nowrap z-10 flex items-center h-full ${
+                          isActiveLink(item.href)
+                            ? "text-white font-medium"
+                            : "text-[#a0a0a0]"
+                        }`}
+                        onMouseEnter={() => setHoveredTab(item.name)}
+                      >
+                        {item.name}
+                      </Link>
+                    ) : (
+                      <button
+                        key={item.name}
+                        type="button"
+                        aria-expanded={hoveredTab === item.name}
+                        onClick={() =>
+                          setHoveredTab(
+                            hoveredTab === item.name ? null : item.name,
+                          )
                         }
-                      }}
-                      className={`relative px-5 py-1.5 cursor-pointer text-sm hover:text-white transition-colors capitalize whitespace-nowrap z-10 flex items-center h-full ${
-                        isActiveLink(item.href) ? "text-white font-medium" : "text-[#a0a0a0]"
-                      }`}
-                      onMouseEnter={() => setHoveredTab(item.name)}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
+                        className="relative px-5 py-1.5 cursor-pointer text-sm text-[#a0a0a0] hover:text-white transition-colors capitalize whitespace-nowrap z-10 flex items-center h-full"
+                        onMouseEnter={() => setHoveredTab(item.name)}
+                      >
+                        {item.name}
+                      </button>
+                    ),
+                  )}
 
                   {/* Animated active background pill for hovered item */}
                   <AnimatePresence>
@@ -337,7 +385,10 @@ export default function Navigation() {
         </div>
 
         {/* Hamburger Icon */}
-        <div
+        <button
+          type="button"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
           className="w-10 h-10 bg-[#111111]/90 backdrop-blur-md border border-white/10 rounded-full flex flex-col items-center justify-center gap-[5px] cursor-pointer shadow-lg shrink-0 relative z-30"
           onMouseEnter={() => {
             if (typeof window !== "undefined" && window.innerWidth >= 1024) {
@@ -345,9 +396,7 @@ export default function Navigation() {
             }
           }}
           onClick={() => {
-            if (typeof window !== "undefined" && window.innerWidth < 1024) {
-              setIsOpen(!isOpen);
-            }
+            setIsOpen(!isOpen);
           }}
         >
           <motion.span
@@ -367,7 +416,7 @@ export default function Navigation() {
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="w-4 h-[1px] bg-white block"
           />
-        </div>
+        </button>
       </div>
     </nav>
   );

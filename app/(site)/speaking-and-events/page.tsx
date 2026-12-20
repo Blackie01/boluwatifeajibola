@@ -9,18 +9,19 @@ import SummarySectionDisplay from "@/components/SummarySectionDisplay";
 
 export default function SpeakingAndEvents() {
   return (
-    <main className="min-h-screen bg-[#0C0C0C]">
+    <div className="min-h-screen bg-[#0C0C0C]">
       {/* Full Screen Hero Section */}
       <section className="relative w-full h-[100svh] overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 w-full h-full">
           <Image
             src="/bsharp-events-hero.jpg"
-            alt="Events Hero"
+            alt="Bolu Ajibola speaking on stage at a public event"
             fill
+            sizes="100vw"
             className="object-cover object-[center_25%]"
             priority
-            quality={100}
+            quality={85}
           />
           {/* Optional subtle gradient to ensure the background isn't too overpowering if needed, but keeping it mostly clear */}
           <div className="absolute inset-0 bg-black/10" />
@@ -32,50 +33,25 @@ export default function SpeakingAndEvents() {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full"
+            className="w-full mb-2 md:mb-0"
           >
-            {/* Mobile Text (joined) */}
-            <div className="block md:hidden text-left mb-2">
-              <p className="text-[#fff]/60 font-bold uppercase text-[28px] leading-[1.1] tracking-tight">
-                Speaking & Events
-              </p>
-              <h1
-                className="text-base text-[#a0a0a0] font-light leading-[1.3] tracking-wide mt-2"
-                style={{ fontFamily: "var(--font-outfit)" }}
-              >
-                Ideas need a stage and the right person to hold the room
-              </h1>
-            </div>
+            <h1 className="text-[#fff]/60 md:mb-2 font-bold uppercase text-[28px] md:text-[50px] leading-[1.1] md:leading-[60px] tracking-tight flex items-end justify-start md:justify-between gap-2">
+              <span>Speaking &amp;</span>
+              <span>Events</span>
+            </h1>
 
-            {/* Desktop Text (split) */}
-            <div className="hidden md:flex w-full items-end justify-between">
-              {/* Left side text */}
-              <div className="text-left">
-                <p className="text-[#fff]/60 mb-2 font-bold uppercase text-[50px] leading-[60px] tracking-tight">
-                  Speaking &
-                </p>
-                <h1
-                  className="text-[30px] text-[#a0a0a0] font-light leading-[1.2] tracking-wide"
-                  style={{ fontFamily: "var(--font-outfit)" }}
-                >
-                  Ideas need <br />a stage
-                </h1>
-              </div>
-
-              {/* Right side text */}
-              <div className="text-right">
-                <p className="text-[#fff]/60 mb-2 font-bold uppercase text-[50px] leading-[60px] tracking-tight">
-                  Events
-                </p>
-                <h1
-                  className="text-[30px] text-[#a0a0a0] font-light leading-[1.2] tracking-wide"
-                  style={{ fontFamily: "var(--font-outfit)" }}
-                >
-                  and the right person <br />
-                  to hold the room
-                </h1>
-              </div>
-            </div>
+            <p
+              className="mt-2 md:mt-0 text-base md:text-[30px] text-[#a0a0a0] font-light leading-[1.3] md:leading-[1.2] tracking-wide flex flex-col md:flex-row md:items-end md:justify-between"
+              style={{ fontFamily: "var(--font-outfit)" }}
+            >
+              <span className="md:text-left">
+                Ideas need <br className="hidden md:inline" />a stage
+              </span>{" "}
+              <span className="md:text-right">
+                and the right person <br className="hidden md:inline" />
+                to hold the room
+              </span>
+            </p>
           </motion.div>
         </div>
       </section>
@@ -164,7 +140,7 @@ export default function SpeakingAndEvents() {
             <div className="w-[65%] h-full">
               <EditorialImage
                 src="/speak/speak-1.jpeg"
-                alt="Speaking and Events 1"
+                alt="Bolu Ajibola moderating a panel discussion"
                 aspectRatio="h-full"
                 className="border-0 rounded-none w-full"
               />
@@ -172,7 +148,7 @@ export default function SpeakingAndEvents() {
             <div className="w-[35%] h-full">
               <EditorialImage
                 src="/speak/speak-3.jpeg"
-                alt="Speaking and Events 2"
+                alt="Bolu Ajibola hosting a public speaking engagement"
                 aspectRatio="h-full"
                 className="border-0 rounded-none w-full"
               />
@@ -266,6 +242,6 @@ export default function SpeakingAndEvents() {
       </section>
 
       <FutureInvitationsSection />
-    </main>
+    </div>
   );
 }

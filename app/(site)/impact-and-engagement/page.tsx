@@ -18,7 +18,7 @@ import ActionText from "@/components/ActionText";
 
 export default function ImpactAndEngagement() {
   return (
-    <main className="min-h-screen bg-[#0C0C0C] text-white pt-60 flex flex-col justify-start overflow-clip">
+    <div className="min-h-screen bg-[#0C0C0C] text-white pt-60 flex flex-col justify-start overflow-clip">
       <div className="max-w-7xl mx-auto w-full px-6 md:px-12 pb-32">
         {/* Intro Section */}
         <PageTitle
@@ -128,6 +128,6 @@ export default function ImpactAndEngagement() {
       </div>
 
       {/* <ImpactCTA /> */}
-    </main>
+    </div>
   );
 }

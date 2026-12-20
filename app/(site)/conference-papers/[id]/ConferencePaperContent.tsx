@@ -22,7 +22,7 @@ export default function ConferencePaperContent({
   paperYear,
 }: ConferencePaperContentProps) {
   return (
-    <main className="min-h-screen bg-[#0C0C0C] text-white pt-48 pb-32 px-6 md:px-12 flex flex-col justify-start overflow-clip">
+    <div className="min-h-screen bg-[#0C0C0C] text-white pt-48 pb-32 px-6 md:px-12 flex flex-col justify-start overflow-clip">
       <div className="max-w-4xl mx-auto w-full">
         <Link
           href="/conference-papers"
@@ -118,6 +118,6 @@ export default function ConferencePaperContent({
           </motion.div>
         )}
       </div>
-    </main>
+    </div>
   );
 }

@@ -10,7 +10,7 @@ import ResearchFuturesPoster from "@/components/ResearchFuturesPoster"
 
 export default function ResearchAndDevelopmentPage() {
     return (
-        <main className="min-h-screen bg-[#0C0C0C] text-white pt-60 flex flex-col justify-start overflow-clip">
+        <div className="min-h-screen bg-[#0C0C0C] text-white pt-60 flex flex-col justify-start overflow-clip">
             <div className="max-w-7xl mx-auto w-full px-6 md:px-12">
                 <PageTitle
                     title="Research & Development (R&D)"
@@ -134,6 +134,6 @@ export default function ResearchAndDevelopmentPage() {
             <TransferableValue />
             
             <ResearchFuturesPoster />
-        </main>
+        </div>
     )
 }

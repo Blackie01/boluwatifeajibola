@@ -46,7 +46,7 @@ export default function ResearchPage() {
     }
   };
   return (
-    <main className={`min-h-screen text-white pt-60 flex flex-col justify-start overflow-x-clip relative`}>
+    <div className={`min-h-screen text-white pt-60 flex flex-col justify-start overflow-x-clip relative`}>
       <div className={`hidden md:block fixed right-0 top-[30vh] z-50 p-6 pr-8`}>
         <h3 className={`${activeSection === "" ? "text-white" : "text-black"} text-right text-xs tracking-wider uppercase mb-8 transition-colors duration-300`}>
           On this page
@@ -210,6 +210,6 @@ export default function ResearchPage() {
           <ResearchConferencePapers theme="light" />
         </div>
       </div>
-    </main>
+    </div>
   );
 }

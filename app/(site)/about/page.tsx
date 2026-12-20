@@ -12,7 +12,7 @@ import EditorialImage from "@/components/EditorialImage"
 
 export default function About() {
   return (
-    <main className="min-h-screen bg-[#0C0C0C] text-white pt-60 flex flex-col justify-start overflow-x-hidden">
+    <div className="min-h-screen bg-[#0C0C0C] text-white pt-60 flex flex-col justify-start overflow-x-hidden">
       <div className="max-w-7xl mx-auto w-full px-6 md:px-12 pb-32">
         {/* Intro Section */}
         <PageTitle
@@ -34,7 +34,7 @@ export default function About() {
               transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="w-full lg:w-[85%] lg:max-w-[280px]"
             >
-              <EditorialImage src="/about-image-2.jpg" alt="Philosophy" aspectRatio="aspect-[3.8/5]" />
+              <EditorialImage src="/about-image-2.jpg" alt="Portrait of Bolu Ajibola" aspectRatio="aspect-[3.8/5]" />
             </motion.div>
 
              <div className="flex items-center gap-6 text-[#a0a0a0]">
@@ -86,6 +86,6 @@ export default function About() {
 
       </div>
       <MembershipsSection />
-    </main>
+    </div>
   )
 }

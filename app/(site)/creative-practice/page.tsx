@@ -10,18 +10,19 @@ import CreativeCollaborationsSection from "@/components/CreativeCollaborationsSe
 
 export default function CreativePractice() {
   return (
-    <main className="min-h-screen bg-[#0C0C0C]">
+    <div className="min-h-screen bg-[#0C0C0C]">
       {/* Full Screen Hero Section */}
       <section className="relative w-full h-[100svh] overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 w-full h-full">
           <Image
             src="/bsharp-creative-hero.jpg"
-            alt="Creative Practice Hero"
+            alt="Bolu Ajibola performing spoken word and music"
             fill
+            sizes="100vw"
             className="object-cover object-[center_25%]"
             priority
-            quality={100}
+            quality={85}
           />
           {/* Optional subtle gradient to ensure the background isn't too overpowering if needed, but keeping it mostly clear */}
           <div className="absolute inset-0 bg-black/10" />
@@ -33,52 +34,28 @@ export default function CreativePractice() {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full"
+            className="w-full mb-2 md:mb-0"
           >
-            {/* Mobile Text (joined) */}
-            <div className="block md:hidden text-left mb-2">
-              <p className="text-[#fff] font-bold uppercase text-[28px] leading-[1.1] tracking-tight">
-                Creative Practice
-              </p>
-              <h1
-                className="text-base text-white/80 font-light leading-[1.3] tracking-wide mt-2"
-                style={{ fontFamily: "var(--font-outfit)" }}
-              >
-                Creativity processes experiences and communicates convictions
+            <h1 className="text-[#fff] font-bold uppercase text-[28px] md:text-[50px] leading-[1.1] md:leading-[60px] tracking-tight flex items-end justify-start md:justify-between gap-2">
+              <span>Creative</span>
+              <span>Practice</span>
+            </h1>
+
+            <p
+              className="mt-2 md:mt-0 text-base md:text-[20px] text-white/80 font-light leading-[1.3] md:leading-[1.2] tracking-wide flex flex-col md:flex-row md:items-end md:justify-between"
+              style={{ fontFamily: "var(--font-outfit)" }}
+            >
+              <span className="md:text-left">
+                Creativity processes{" "}
+                <br className="hidden md:inline" />
+                experiences
+              </span>{" "}
+              <span className="md:text-right">
+                and communicates convictions{" "}
+                <br className="hidden md:inline" />
                 with emotions
-              </h1>
-            </div>
-
-            {/* Desktop Text (split) */}
-            <div className="hidden md:flex w-full items-end justify-between">
-              {/* Left side text */}
-              <div className="text-left">
-                <p className="text-[#fff] font-bold uppercase text-[50px] leading-[60px] tracking-tight">
-                  Creative
-                </p>
-                <h1
-                  className="text-[20px] text-white/80 font-light leading-[1.2] tracking-wide"
-                  style={{ fontFamily: "var(--font-outfit)" }}
-                >
-                  Creativity processes <br />
-                  experiences
-                </h1>
-              </div>
-
-              {/* Right side text */}
-              <div className="text-right">
-                <p className="text-[#fff] font-bold uppercase text-[50px] leading-[60px] tracking-tight">
-                  Practice
-                </p>
-                <h1
-                  className="text-[20px] text-white/80 font-light leading-[1.2] tracking-wide"
-                  style={{ fontFamily: "var(--font-outfit)" }}
-                >
-                  and communicates convictions <br />
-                  with emotions
-                </h1>
-              </div>
-            </div>
+              </span>
+            </p>
           </motion.div>
         </div>
       </section>
@@ -174,13 +151,14 @@ export default function CreativePractice() {
             aspectRatio="aspect-[4/5] lg:aspect-[3/4]"
             videoEmbed={
               <iframe
-                className="absolute -top-[48px] left-0 w-full h-[calc(100%+48px)] rounded-sm object-cover"
+                className="absolute -top-[48px] left-0 w-full h-[calc(100%+48px)] rounded-sm object-cover border-0"
                 src="https://www.youtube.com/embed/QhEpiF9pudA"
+                title="Spoken Word and Poetry Performance by Bolu Ajibola"
                 width="1440"
                 height="900"
-                frameBorder="0"
-                scrolling="no"
+                loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
               ></iframe>
             }
@@ -294,8 +272,9 @@ export default function CreativePractice() {
               </div>
               <ActionText
                 text="Explore NaijaPolitoons"
-                href="https://www.instagram.com/npolitoons?igsh=MWJoZzZ5ZWtxMnhtbA=="
+                href="https://www.instagram.com/npolitoons"
                 theme="light"
+                target="_blank"
               />
             </div>
 
@@ -407,6 +386,6 @@ export default function CreativePractice() {
 
       <CreativeMilestones />
       <CreativeCollaborationsSection />
-    </main>
+    </div>
   );
 }

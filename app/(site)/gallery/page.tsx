@@ -9,7 +9,7 @@ export default function Gallery(){
     const fallbackRatios = ["aspect-[3/4]", "aspect-[4/5]", "aspect-[2/3]", "aspect-[5/6]"];
 
     return (
-        <main className="min-h-screen bg-[#0C0C0C] flex flex-col justify-start overflow-clip">
+        <div className="min-h-screen bg-[#0C0C0C] flex flex-col justify-start overflow-clip">
             <section className="text-white pt-60 pb-32 px-6 md:px-12 w-full">
                 <div className="max-w-7xl mx-auto w-full">
                     <PageTitle
@@ -36,7 +36,7 @@ export default function Gallery(){
                                 >
                                     <EditorialImage
                                         src={src}
-                                        alt={`Gallery image ${index + 1}`}
+                                        alt={`Bolu Ajibola — research, speaking, and creative practice photo ${index + 1}`}
                                         aspectRatio={fallbackAspect}
                                         objectPosition="object-top"
                                         autoMasonry={true}
@@ -49,6 +49,6 @@ export default function Gallery(){
                     </div>
                 </div>
             </section>
-        </main>
+        </div>
     )
 }

@@ -232,7 +232,7 @@ export default function SelectedResearch() {
 
               <div>
                 <ActionText
-                  href="https://doi.org/10.15124/yao-mqfg-kj24 "
+                  href="https://doi.org/10.15124/yao-mqfg-kj24"
                   text="Read report"
                   theme="light"
                   target="_blank"

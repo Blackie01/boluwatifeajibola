@@ -13,7 +13,7 @@ import SelectedExperienceSection from "@/components/SelectedExperienceSection"
 
 export default function WorkWithMe() {
   return (
-    <main className="min-h-screen bg-[#0C0C0C] text-white pt-60 flex flex-col justify-start">
+    <div className="min-h-screen bg-[#0C0C0C] text-white pt-60 flex flex-col justify-start">
       <div className="max-w-7xl mx-auto w-full px-6 md:px-12 pb-32">
         {/* Section 1: Page Title Header */}
         <PageTitle
@@ -79,6 +79,6 @@ export default function WorkWithMe() {
 
       {/* Section 8: Selected Experience (White Background Architectural Bento Grid) */}
       <SelectedExperienceSection />
-    </main>
+    </div>
   )
 }

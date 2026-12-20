@@ -107,9 +107,10 @@ export default function HeroSection() {
         >
           <Image
             src="/heroImage-nobg.png"
-            alt="Boluwatife Ajibola"
+            alt="Bolu Ajibola — Researcher, Creative Practitioner & R&D Professional"
             fill
             priority
+            sizes="(max-width: 768px) 100vw, 75vw"
             className="object-contain object-right md:object-right-bottom"
           />
         </motion.div>
@@ -136,7 +137,10 @@ export default function HeroSection() {
             className="text-white text-[28px] md:text-5xl font-medium leading-[1.1] tracking-tight mb-3 md:mb-6 min-h-[68px] md:min-h-[110px] flex flex-col justify-end"
             style={{ fontFamily: "var(--font-outfit), sans-serif" }}
           >
-            <span className="sr-only">Researcher, Creative & Research Development Professional</span>
+            <span className="sr-only">
+              Bolu Ajibola — Researcher, Creative &amp; Research Development
+              Professional
+            </span>
             <div aria-hidden="true">
               <RevealText />
             </div>
