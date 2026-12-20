@@ -1,14 +1,18 @@
-import SelectedResearch from "@/components/SelectedResearch";
-import Publications from "@/components/Publications";
-// import AwardsAndAffiliations from "@/components/AwardsAndAffiliations";
-import RicaPlatformSnapshot from "@/components/rica/RicaPlatformSnapshot";
-import Testimonials from "@/components/Testimonials";
-import StatsMarquee from "@/components/StatsMarquee";
+import dynamic from "next/dynamic";
 import HeroSection from "@/components/HeroSection";
 import LogoStrip from "@/components/LogoStrip";
 import AboutSnippet from "@/components/AboutSnippet";
 import WorkGrid from "@/components/WorkGrid";
-import AboutSectionGrid from "@/components/AboutSectionGrid";
+
+// Code-split below-the-fold interactive sections while keeping SSR HTML intact for SEO
+const SelectedResearch = dynamic(
+  () => import("@/components/SelectedResearch"),
+);
+const Publications = dynamic(() => import("@/components/Publications"));
+const RicaPlatformSnapshot = dynamic(
+  () => import("@/components/rica/RicaPlatformSnapshot"),
+);
+const StatsMarquee = dynamic(() => import("@/components/StatsMarquee"));
 
 export default function Home() {
   return (
@@ -16,13 +20,10 @@ export default function Home() {
       <HeroSection />
       <LogoStrip />
       <AboutSnippet />
-      {/* <AboutSectionGrid/> */}
       <WorkGrid />
       <SelectedResearch />
       <Publications />
-      {/* <AwardsAndAffiliations /> */}
       <RicaPlatformSnapshot />
-      {/* <Testimonials /> */}
       <StatsMarquee />
     </div>
   );

@@ -1,7 +1,7 @@
 "use client";
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
-import { motion, useAnimate } from "framer-motion";
+import { useAnimate, useInView } from "framer-motion";
 
 const orgLogos = [
   { src: "/org-logos/university-of-leeds.png", alt: "University of Leeds" },
@@ -46,52 +46,52 @@ const orgLogos = [
   },
 ];
 
-// 12 logos.
-// We want to slide 2 items at a time.
-// LCM of 2 and 12 is 12. So we need to travel 12 items to seamlessly reset.
-// That is 6 steps of 2 items.
-// We need extra copies at the end so the screen isn't empty when we reach item 12.
-// 12 + 6 (visible) = 18 items minimum. 4 copies of orgLogos = 48 items.
-const duplicatedLogos = Array(4).fill(orgLogos).flat();
+// 2 copies (26 items) is enough for seamless looping across 6 visible desktop slots
+// while halving DOM nodes and image elements compared to 4 copies.
+const duplicatedLogos = [...orgLogos, ...orgLogos];
+const TOTAL_ITEMS = duplicatedLogos.length;
+const UNIQUE_COUNT = orgLogos.length;
 
 export default function LogoStrip() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [scope, animate] = useAnimate();
+  const isInView = useInView(sectionRef);
 
   useEffect(() => {
+    if (!isInView) return;
     let isMounted = true;
+
     const runAnimation = async () => {
+      const steps = [2, 4, 6, 8, 10, 12, UNIQUE_COUNT];
       while (isMounted) {
-        // 6 steps. Each step moves 2 items.
-        for (let i = 1; i <= 6; i++) {
-          await new Promise((r) => setTimeout(r, 2500)); // Pause for 2.5s
-          if (!isMounted) return;
-          // 48 items total. Moving 2 items = (2 / 48) * 100%
+        for (const count of steps) {
+          await new Promise((r) => setTimeout(r, 2500));
+          if (!isMounted || !scope.current) return;
           await animate(
             scope.current,
-            { x: `-${((i * 2) / 48) * 100}%` },
+            { x: `-${(count / TOTAL_ITEMS) * 100}%` },
             { duration: 0.8, ease: "easeInOut" },
           );
         }
-        if (!isMounted) return;
-        // Instantly reset to 0%
+        if (!isMounted || !scope.current) return;
         await animate(scope.current, { x: "0%" }, { duration: 0 });
       }
     };
+
     runAnimation();
     return () => {
       isMounted = false;
     };
-  }, [animate]);
+  }, [animate, isInView, scope]);
 
   return (
-    <section className="w-full md:w-[90%] mx-auto bg-[#0C0C0C] py-8 pb-16 relative overflow-hidden">
-      {/* Fade edges */}
-      {/* <div className="absolute top-0 left-0 w-16 md:w-32 h-full bg-gradient-to-r from-[#0C0C0C] to-transparent z-10 pointer-events-none" />
-      <div className="absolute top-0 right-0 w-16 md:w-32 h-full bg-gradient-to-l from-[#0C0C0C] to-transparent z-10 pointer-events-none" /> */}
-
+    <section
+      ref={sectionRef}
+      className="w-full md:w-[90%] mx-auto bg-[#0C0C0C] py-8 pb-16 relative overflow-hidden"
+    >
       <div ref={scope} className="flex items-center w-max">
         {duplicatedLogos.map((logo, index) => {
-          const isDuplicate = index >= orgLogos.length;
+          const isDuplicate = index >= UNIQUE_COUNT;
           return (
             <div
               key={index}
@@ -103,6 +103,8 @@ export default function LogoStrip() {
                 alt={isDuplicate ? "" : logo.alt}
                 width={200}
                 height={100}
+                sizes="(max-width: 768px) 50vw, 15vw"
+                loading="lazy"
                 className="max-w-full max-h-full object-contain grayscale invert mix-blend-screen opacity-90 transition-all duration-300"
               />
             </div>
@@ -112,4 +114,3 @@ export default function LogoStrip() {
     </section>
   );
 }
-// grayscale invert mix-blend-screen

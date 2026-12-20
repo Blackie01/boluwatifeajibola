@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import ActionText from "@/components/ActionText";
 import { subscribeToRica } from "@/utils/ricaSubscribe";
 import {
@@ -49,6 +49,11 @@ function PlayIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
 
 export default function RicaIdeasForumView() {
   const prefersReducedMotion = useReducedMotion();
+  const videoSectionRef = useRef<HTMLDivElement>(null);
+  const isVideoNearView = useInView(videoSectionRef, {
+    once: true,
+    margin: "300px 0px",
+  });
   const [selectedQualifierId, setSelectedQualifierId] = useState<string>(
     INAUGURAL_CONVERSATION.qualifiers[0].id,
   );
@@ -100,10 +105,10 @@ export default function RicaIdeasForumView() {
   };
 
   const fadeUp = (delay = 0) => ({
-    initial: prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 },
-    animate: { opacity: 1, y: 0 },
+    initial: prefersReducedMotion ? { y: 0 } : { y: 14 },
+    animate: { y: 0 },
     transition: {
-      duration: prefersReducedMotion ? 0 : 0.75,
+      duration: prefersReducedMotion ? 0 : 0.65,
       delay,
       ease: EASE,
     },
@@ -377,19 +382,24 @@ export default function RicaIdeasForumView() {
               </div>
 
               {/* Right Side: Full-Width Uncropped Auto-playing YouTube Video + Short Bottom Fade Overlay */}
-              <div className="relative lg:col-span-7 bg-black overflow-hidden flex flex-col justify-between">
+              <div
+                ref={videoSectionRef}
+                className="relative lg:col-span-7 bg-black overflow-hidden flex flex-col justify-between"
+              >
                 {/* Full-width 16:9 YouTube embed flushed to the top (zero cropping or zoom) */}
                 <div className="relative block lg:flex lg:flex-1 lg:items-start lg:justify-center w-full bg-black">
-                  <div className="relative w-full h-0 pt-[56.25%] lg:mt-[1px] overflow-hidden">
-                    <iframe
-                      src={`https://www.youtube.com/embed/q8vyKcBX6xQ?si=OVCYqTY8yk-0Zt5H&autoplay=${prefersReducedMotion ? 0 : 1}&mute=1&loop=1&playlist=q8vyKcBX6xQ&playsinline=1&controls=1&modestbranding=1&rel=0`}
-                      title="The Inaugural RICA Ideas Forum — Beyond Ideas: Turning Knowledge into Change in an Uncertain World"
-                      loading="lazy"
-                      allow="autoplay; encrypted-media; picture-in-picture"
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      allowFullScreen
-                      className="absolute inset-0 block w-full h-full max-w-full max-h-full border-0 lg:rounded-sm"
-                    />
+                  <div className="relative w-full h-0 pt-[56.25%] lg:mt-[1px] overflow-hidden bg-[#0C0C0C]">
+                    {isVideoNearView && (
+                      <iframe
+                        src={`https://www.youtube.com/embed/q8vyKcBX6xQ?si=OVCYqTY8yk-0Zt5H&autoplay=${prefersReducedMotion ? 0 : 1}&mute=1&loop=1&playlist=q8vyKcBX6xQ&playsinline=1&controls=1&modestbranding=1&rel=0`}
+                        title="The Inaugural RICA Ideas Forum — Beyond Ideas: Turning Knowledge into Change in an Uncertain World"
+                        loading="lazy"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        className="absolute inset-0 block w-full h-full max-w-full max-h-full border-0 lg:rounded-sm"
+                      />
+                    )}
                   </div>
                 </div>
 

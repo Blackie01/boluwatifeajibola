@@ -4,6 +4,7 @@ import Image from "next/image";
 import {
   AnimatePresence,
   motion,
+  useInView,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -50,18 +51,19 @@ const IDEAS_SLIDES = [
 
 export default function Publications() {
   const containerRef = useRef<HTMLElement>(null);
+  const isInView = useInView(containerRef, { margin: "200px 0px" });
   const prefersReducedMotion = useReducedMotion();
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
-    if (isPaused || isHovered || prefersReducedMotion) return;
+    if (!isInView || isPaused || isHovered || prefersReducedMotion) return;
     const id = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % IDEAS_SLIDES.length);
     }, 3500);
     return () => window.clearInterval(id);
-  }, [isPaused, isHovered, prefersReducedMotion]);
+  }, [isInView, isPaused, isHovered, prefersReducedMotion]);
 
   const goPrev = () => {
     setActiveSlide((prev) => (prev - 1 + IDEAS_SLIDES.length) % IDEAS_SLIDES.length);
@@ -177,8 +179,8 @@ export default function Publications() {
                 alt={IDEAS_SLIDES[activeSlide].alt}
                 fill
                 sizes="(max-width: 1280px) 100vw, 66vw"
+                loading="lazy"
                 className={`object-cover ${IDEAS_SLIDES[activeSlide].objectPosition} opacity-80`}
-                priority={activeSlide === 0}
               />
             </motion.div>
           </AnimatePresence>

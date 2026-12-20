@@ -1,9 +1,6 @@
 "use client";
-import React, { useRef, useEffect } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
 type Props = {
   text: string;
@@ -13,6 +10,29 @@ type Props = {
   inactiveColor?: string;
 };
 
+interface WordProps {
+  word: string;
+  progress: MotionValue<number>;
+  range: [number, number];
+  activeColor: string;
+  inactiveColor: string;
+}
+
+function LightUpWord({
+  word,
+  progress,
+  range,
+  activeColor,
+  inactiveColor,
+}: WordProps) {
+  const color = useTransform(progress, range, [inactiveColor, activeColor]);
+  return (
+    <motion.span className="about-word" style={{ color }}>
+      {word}{" "}
+    </motion.span>
+  );
+}
+
 export default function LightUpText({
   text,
   styles = "",
@@ -21,55 +41,32 @@ export default function LightUpText({
   inactiveColor = "#323435",
 }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLParagraphElement>(null);
 
-  useEffect(() => {
-    if (!textRef.current || !sectionRef.current) return;
-
-    const words = textRef.current.querySelectorAll(".about-word");
-
-    // Build a timeline with staggered word lighting
-    const tl = gsap.timeline();
-    tl.fromTo(
-      words,
-      { color: inactiveColor },
-      {
-        color: activeColor,
-        stagger: 0.1, // each word's light-up is offset within the timeline
-        ease: "none",
-      },
-    );
-
-    // Scrub the entire timeline against scroll progress
-    ScrollTrigger.create({
-      trigger: sectionRef.current,
-      start: "top 70%", // when section top hits 70% from viewport top
-      end: "bottom 80%", // when section bottom hits 80% from viewport top
-      scrub: 1,
-      animation: tl,
-    });
-
-    return () => {
-      ScrollTrigger.getAll().forEach((t) => t.kill());
-    };
-  }, [activeColor, inactiveColor]);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 70%", "end 80%"],
+  });
 
   const words = text.split(" ");
+  const total = words.length;
 
   return (
-    <div
-      ref={sectionRef}
-      className={`relative ${styles}`}
-    >
-      <p
-        ref={textRef}
-        className={textClassName}
-      >
-        {words.map((word, i) => (
-          <span key={i} className="about-word" style={{ color: inactiveColor }}>
-            {word}{" "}
-          </span>
-        ))}
+    <div ref={sectionRef} className={`relative ${styles}`}>
+      <p className={textClassName}>
+        {words.map((word, i) => {
+          const start = i / total;
+          const end = Math.min(1, start + 1 / total);
+          return (
+            <LightUpWord
+              key={i}
+              word={word}
+              progress={scrollYProgress}
+              range={[start, end]}
+              activeColor={activeColor}
+              inactiveColor={inactiveColor}
+            />
+          );
+        })}
       </p>
     </div>
   );

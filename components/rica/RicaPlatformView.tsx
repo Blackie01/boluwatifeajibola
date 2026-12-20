@@ -109,9 +109,9 @@ export default function RicaPlatformView() {
   };
 
   const fadeUp = (delay = 0) => ({
-    initial: prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: prefersReducedMotion ? 0 : 0.75, delay, ease: EASE },
+    initial: prefersReducedMotion ? { y: 0 } : { y: 14 },
+    animate: { y: 0 },
+    transition: { duration: prefersReducedMotion ? 0 : 0.65, delay, ease: EASE },
   });
 
   const revealUp = (delay = 0) => ({

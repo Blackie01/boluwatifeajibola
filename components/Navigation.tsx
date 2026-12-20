@@ -46,16 +46,25 @@ export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [hoveredTab, setHoveredTab] = useState<string | null>(null);
   const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
-  const [isLightBg, setIsLightBg] = useState(false);
+  const startsLight = pathname === "/contact";
+  const [isLightBg, setIsLightBg] = useState(startsLight);
 
   const isActiveLink = (href: string) =>
     href !== "" && (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
 
   useEffect(() => {
+    setIsLightBg(pathname === "/contact");
     let ticking = false;
 
     const checkBackground = () => {
-      // Pick a point near the logo but in the pointer-events-none area (e.g. x=10)
+      // At the top of the page, derive theme without forcing layout reflow.
+      if (window.scrollY < 4) {
+        setIsLightBg(pathname === "/contact");
+        ticking = false;
+        return;
+      }
+
+      // Pick a point near the logo in the pointer-events-none area (e.g. x=10)
       // to pierce through the nav and hit the background section.
       const el = document.elementFromPoint(10, 40);
       let isLight = false;
@@ -89,11 +98,12 @@ export default function Navigation() {
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    const rafId = window.requestAnimationFrame(checkBackground);
+    if (window.scrollY >= 4) {
+      window.requestAnimationFrame(checkBackground);
+    }
 
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.cancelAnimationFrame(rafId);
     };
   }, [pathname]);
 
@@ -123,7 +133,7 @@ export default function Navigation() {
           src="/logo-black-bg-preview-2.png"
           alt="Bolu Ajibola"
           fill
-          priority
+          priority={!startsLight}
           sizes="250px"
           className={`object-contain object-left transition-opacity duration-500 ease-in-out ${isLightBg ? "opacity-0" : "opacity-100"}`}
         />
@@ -132,7 +142,7 @@ export default function Navigation() {
           alt=""
           aria-hidden="true"
           fill
-          priority
+          priority={startsLight}
           sizes="250px"
           className={`object-contain object-left transition-opacity duration-500 ease-in-out ${isLightBg ? "opacity-100" : "opacity-0"}`}
         />
