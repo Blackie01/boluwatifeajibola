@@ -428,15 +428,14 @@ export default function RicaIdeasForumView() {
                       <span>Watch the full recording</span>
                     </a>
 
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection("after-the-event")}
+                    <Link
+                      href="/rica-platform/notebook#practical-resources"
                       className="group relative pb-1 text-sm text-white/80 hover:text-white transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
                     >
                       <span>See post-event outputs</span>
                       <span className="absolute left-0 bottom-0 w-full h-[1px] bg-white/50" />
                       <span className="absolute left-0 bottom-0 w-0 h-[1px] bg-white transition-all duration-300 ease-out group-hover:w-full" />
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>

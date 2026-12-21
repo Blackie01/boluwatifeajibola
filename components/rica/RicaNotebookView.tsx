@@ -609,7 +609,7 @@ export default function RicaNotebookView() {
          ===================================================================== */}
       <section
         id="practical-resources"
-        className="w-full bg-[#0C0C0C] text-white py-24 md:py-32 border-t border-white/[0.08]"
+        className="w-full bg-[#0C0C0C] text-white py-24 md:py-32 border-t border-white/[0.08] scroll-mt-20"
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           {/* Header */}
